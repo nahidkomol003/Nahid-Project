@@ -1,195 +1,351 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { Counter, HeroSequence, Reveal, RevealGroup } from "@/components/motion";
+import {
+  achievements,
+  aiSystems,
+  consulting,
+  education,
+  experience,
+  profile,
+  skills,
+  stats,
+} from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
-const stats = [
-  { value: "10+", label: "Years in SaaS & WordPress" },
-  { value: "14+", label: "Brands scaled" },
-  { value: "700+", label: "Articles published" },
-  { value: "500+", label: "Google rankings earned" },
-];
-
-const services = [
-  {
-    title: "AI-driven organic strategy",
-    body: "SEO, AEO and GEO built as one system — topical clusters that own a niche instead of scattered posts.",
-    meta: "10+ projects",
-  },
-  {
-    title: "Content systems & planning",
-    body: "Content ecosystems with topic clusters, funnel mapping, and performance-focused publishing calendars.",
-    meta: "1000+ pieces",
-  },
-  {
-    title: "Product marketing consultancy",
-    body: "Positioning, messaging, feature education, GTM strategy and multi-channel campaigns.",
-    meta: "5+ engagements",
-  },
-  {
-    title: "Documentation & product content",
-    body: "In-depth, beginner-friendly documentation and tutorials trusted by 1000+ clients and companies.",
-    meta: "All formats",
-  },
-];
-
-const experience = [
-  {
-    role: "Product Marketing Strategist",
-    org: "ZOYEQ",
-    period: "2025 — Present",
-    result:
-      "Led a campaign generating $100K in revenue and engaging 2,000+ customers, owning positioning, messaging, landing pages and feature launches.",
-  },
-  {
-    role: "Digital Growth Strategist",
-    org: "Arraytics",
-    period: "2025 — 2026",
-    result:
-      "Grew organic clicks 70% (4.1K → 7K) across WordPress plugins and SaaS products, and improved lead conversions by 40%.",
-  },
-  {
-    role: "Sr. Content Strategist",
-    org: "FunnelKit",
-    period: "2024 — 2025",
-    result:
-      "Increased blog traffic 25% and improved product discoverability through topic clusters and onboarding documentation.",
-  },
-  {
-    role: "Sr. Content Marketer & Editor",
-    org: "weDevs",
-    period: "2019 — 2024",
-    result:
-      "Published 700+ articles across Dokan, WP ERP, Happy Addons and FlyWP — 500+ rankings and 20+ featured snippets.",
-  },
-  {
-    role: "SEO & Content Executive",
-    org: "Uttara Infotech",
-    period: "2015 — 2019",
-    result:
-      "Ran SEO, content and paid for 15+ client sites, generating 25% of the agency's monthly revenue through paid social.",
-  },
-];
+export const metadata: Metadata = {
+  title: `${profile.name} — ${profile.role}`,
+  description: profile.summary,
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const posts = await getPostSummaries(3);
 
   return (
     <main>
-      <section className="mx-auto max-w-5xl px-6 pb-16 pt-20 sm:pt-28">
-        <p className="label">Product Marketer &amp; GTM Strategist</p>
-        <h1 className="mt-5 max-w-3xl text-[38px] font-semibold leading-[1.1] tracking-tight text-balance sm:text-[52px]">
-          I turn scattered ideas into content systems that compound.
-        </h1>
-        <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">
-          Full-stack product marketing strategist with 10+ years in SaaS and
-          WordPress. I&apos;ve worked with 14+ brands and scaled their organic
-          growth by 10X through clear messaging, structured content, and smart
-          execution.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <a
-            href="mailto:nahidsharif626@gmail.com"
-            className="rounded bg-ink px-5 py-2.5 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
-          >
-            Book a call
-          </a>
-          <Link
-            href="/blog"
-            className="rounded border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-ink"
-          >
-            Read the blog
-          </Link>
-        </div>
+      {/* ---------------- hero ---------------- */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
+        />
+        <HeroSequence className="relative mx-auto max-w-5xl px-6 pb-20 pt-24 sm:pt-32">
+          <p className="label">
+            {profile.role} <span className="text-faint">·</span> {profile.focus}
+          </p>
+          <h1 className="mt-6 max-w-4xl text-[40px] font-semibold leading-[1.06] tracking-[-0.03em] text-balance sm:text-[62px]">
+            I build the content systems
+            <br className="hidden sm:block" /> that make products{" "}
+            <span className="text-accent">compound.</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-[18px] leading-relaxed text-muted">
+            {profile.summary}
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-md bg-ink px-5 py-3 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
+            >
+              Work with me
+            </a>
+            <Link
+              href="/blog"
+              className="rounded-md border border-line px-5 py-3 text-[14px] font-medium transition-colors hover:border-ink"
+            >
+              Read the blog
+            </Link>
+          </div>
+          <div className="label mt-10 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span>{profile.location}</span>
+            <span aria-hidden="true">/</span>
+            <a href={`mailto:${profile.email}`} className="transition-colors hover:text-ink">
+              {profile.email}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-ink"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </HeroSequence>
       </section>
 
-      <section className="border-y border-line bg-surface">
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
+      {/* ---------------- proof ---------------- */}
+      <section className="border-b border-line bg-surface">
+        <RevealGroup
+          className="mx-auto grid max-w-5xl grid-cols-2 gap-px bg-line sm:grid-cols-4"
+          stagger={0.06}
+        >
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-surface px-6 py-7">
-              <p className="text-[30px] font-semibold tracking-tight tabular-nums">
-                {stat.value}
+            <div key={stat.label} className="bg-surface px-6 py-8">
+              <p className="text-[32px] font-semibold tracking-tight tabular-nums">
+                <Counter
+                  value={stat.value}
+                  prefix={stat.prefix ?? ""}
+                  suffix={stat.suffix ?? ""}
+                />
               </p>
-              <p className="mt-1 text-[13px] leading-snug text-muted">
+              <p className="mt-1.5 text-[13px] leading-snug text-muted">
                 {stat.label}
               </p>
             </div>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="label">What I do</h2>
-        <div className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-          {services.map((service) => (
-            <div key={service.title} className="border-t border-line pt-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-[17px] font-semibold tracking-tight">
-                  {service.title}
-                </h3>
-                <span className="label shrink-0">{service.meta}</span>
-              </div>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
-                {service.body}
+      {/* ---------------- AI systems ---------------- */}
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <Reveal>
+          <p className="label text-accent">Differentiator</p>
+          <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
+            {aiSystems.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">
+            {aiSystems.lede}
+          </p>
+        </Reveal>
+
+        <RevealGroup className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+          {aiSystems.items.map((item) => (
+            <div key={item.title} className="bg-surface p-7">
+              <h3 className="text-[16px] font-semibold tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">
+                {item.body}
               </p>
             </div>
           ))}
+        </RevealGroup>
+
+        <Reveal className="mt-8">
+          <div className="flex flex-wrap gap-2">
+            {aiSystems.stack.map((tool) => (
+              <span
+                key={tool}
+                className="rounded border border-line bg-surface px-2.5 py-1 font-mono text-[11.5px] text-muted"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------------- experience ---------------- */}
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <Reveal>
+            <p className="label">Experience</p>
+            <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
+              Ten years, shipped
+            </h2>
+          </Reveal>
+
+          <div className="mt-12">
+            {experience.map((job) => (
+              <Reveal key={job.org}>
+                <div className="grid gap-4 border-t border-line py-9 sm:grid-cols-[210px_1fr] sm:gap-10">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="text-[17px] font-semibold tracking-tight">
+                        {job.org}
+                      </h3>
+                      {job.current && (
+                        <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent-ink">
+                          Now
+                        </span>
+                      )}
+                    </div>
+                    <p className="label mt-2">{job.meta}</p>
+                  </div>
+                  <div>
+                    <p className="text-[15.5px] font-medium">{job.role}</p>
+                    <ul className="mt-3 space-y-2">
+                      {job.points.map((point) => (
+                        <li
+                          key={point}
+                          className="grid grid-cols-[14px_1fr] text-[15px] leading-relaxed text-muted"
+                        >
+                          <span aria-hidden="true" className="text-faint">
+                            —
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 pb-20">
-        <h2 className="label">Where I&apos;ve worked</h2>
-        <div className="mt-8">
-          {experience.map((job) => (
+      {/* ---------------- consulting ---------------- */}
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <Reveal>
+          <p className="label">Consulting</p>
+          <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
+            Brought in to fix growth
+          </h2>
+        </Reveal>
+
+        <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">
+          {consulting.map((project) => (
             <div
-              key={job.org}
-              className="grid gap-2 border-t border-line py-6 sm:grid-cols-[180px_1fr] sm:gap-8"
+              key={project.org}
+              className="flex flex-col rounded-lg border border-line bg-surface p-7 transition-colors hover:border-faint"
             >
-              <div>
-                <p className="text-[15px] font-semibold tracking-tight">
-                  {job.org}
-                </p>
-                <p className="label mt-1">{job.period}</p>
+              <h3 className="text-[17px] font-semibold tracking-tight">
+                {project.org}
+              </h3>
+              <p className="label mt-1.5">{project.kind}</p>
+              <p className="mt-5 text-[15px] font-medium text-accent">
+                {project.headline}
+              </p>
+              <ul className="mt-4 flex-1 space-y-2.5">
+                {project.points.map((point) => (
+                  <li
+                    key={point}
+                    className="text-[14.5px] leading-relaxed text-muted"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <p className="label mt-6 border-t border-line pt-4">
+                {project.period}
+              </p>
+            </div>
+          ))}
+        </RevealGroup>
+      </section>
+
+      {/* ---------------- achievements ---------------- */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <Reveal>
+            <p className="label">Selected results</p>
+          </Reveal>
+          <RevealGroup className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+            {achievements.map((item) => (
+              <div
+                key={item}
+                className="grid grid-cols-[18px_1fr] gap-1 border-t border-line pt-5"
+              >
+                <span aria-hidden="true" className="text-accent">
+                  ↗
+                </span>
+                <p className="text-[15px] leading-relaxed">{item}</p>
               </div>
-              <div>
-                <p className="text-[15px] font-medium">{job.role}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                  {job.result}
-                </p>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* ---------------- skills ---------------- */}
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <Reveal>
+          <p className="label">Toolkit</p>
+        </Reveal>
+        <RevealGroup className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((cluster) => (
+            <div key={cluster.group} className="border-t border-line pt-5">
+              <h3 className="label text-ink">{cluster.group}</h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {cluster.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded bg-sunk px-2 py-1 text-[12.5px] text-muted"
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
-        </div>
+        </RevealGroup>
+
+        <Reveal className="mt-12 border-t border-line pt-6">
+          <p className="text-[14.5px] text-muted">
+            <span className="font-medium text-ink">{education.degree}</span>,{" "}
+            {education.school} · {education.period}
+            <span className="mx-2 text-faint">|</span>
+            {education.languages}
+          </p>
+        </Reveal>
       </section>
 
+      {/* ---------------- writing ---------------- */}
       {posts.length > 0 && (
-        <section className="mx-auto max-w-5xl px-6 pb-4">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="label">Latest writing</h2>
-            <Link
-              href="/blog"
-              className="text-[13px] font-medium text-accent transition-opacity hover:opacity-80"
-            >
-              All posts →
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-8 sm:grid-cols-3">
-            {posts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blog/${post.slug}`}
-                className="group border-t border-line pt-6"
-              >
-                <p className="label">{formatDate(post.date)}</p>
-                <h3 className="mt-2.5 text-[16px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
-                  {post.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
-                  {post.excerpt}
-                </p>
-              </Link>
-            ))}
+        <section className="border-t border-line bg-surface">
+          <div className="mx-auto max-w-5xl px-6 py-24">
+            <Reveal>
+              <div className="flex items-baseline justify-between gap-4">
+                <div>
+                  <p className="label">Writing</p>
+                  <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
+                    Latest from the blog
+                  </h2>
+                </div>
+                <Link
+                  href="/blog"
+                  className="shrink-0 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+                >
+                  All posts →
+                </Link>
+              </div>
+            </Reveal>
+
+            <RevealGroup className="mt-12 grid gap-8 sm:grid-cols-3">
+              {posts.map((post) => (
+                <Link
+                  key={post.id}
+                  href={`/blog/${post.slug}`}
+                  className="group border-t border-line pt-6"
+                >
+                  <p className="label">{formatDate(post.date)}</p>
+                  <h3 className="mt-3 text-[16.5px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2.5 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
+                    {post.excerpt}
+                  </p>
+                </Link>
+              ))}
+            </RevealGroup>
           </div>
         </section>
       )}
+
+      {/* ---------------- contact ---------------- */}
+      <section className="mx-auto max-w-5xl px-6 py-28">
+        <Reveal className="text-center">
+          <h2 className="mx-auto max-w-2xl text-[32px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[42px]">
+            Need positioning, content, or a growth system that holds up?
+          </h2>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-md bg-ink px-6 py-3 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
+            >
+              {profile.email}
+            </a>
+            <a
+              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              className="rounded-md border border-line px-6 py-3 text-[14px] font-medium transition-colors hover:border-ink"
+            >
+              {profile.phone}
+            </a>
+          </div>
+        </Reveal>
+      </section>
     </main>
   );
 }

@@ -1,0 +1,183 @@
+/**
+ * Everything the homepage says about Nahid, in one place.
+ * Edit here — the page reads from this file.
+ */
+
+export const profile = {
+  name: "Nahid Komol",
+  role: "Product Marketer & GTM Strategist",
+  focus: "SaaS & WordPress",
+  email: "nahidsharif626@gmail.com",
+  phone: "+880 1841116473",
+  location: "Dhaka, Bangladesh",
+  linkedin: "https://linkedin.com/in/nahid-sharif",
+  summary:
+    "Product marketer and GTM strategist with 10+ years in SaaS and WordPress. I own product positioning, drive organic growth, and run full-funnel execution across launches, SEO, content, and paid — turning technical features into narratives that convert.",
+};
+
+export const stats = [
+  { value: 100, prefix: "$", suffix: "K", label: "Campaign revenue led at ZOYEQ" },
+  { value: 700, suffix: "+", label: "Technical articles published" },
+  { value: 500, suffix: "+", label: "Articles ranked on Google" },
+  { value: 10, suffix: "+", label: "Years in SaaS & WordPress" },
+];
+
+export const aiSystems = {
+  title: "AI-powered marketing systems",
+  lede: "Not prompts — orchestrated systems that replace hours of manual work with repeatable pipelines.",
+  items: [
+    {
+      title: "Agentic GPT & Claude workflows",
+      body: "Multi-step marketing automation: content research pipelines, campaign brief generation, competitor data collection.",
+    },
+    {
+      title: "Automated technical SEO audits",
+      body: "Crawl analysis, content gap identification, and prioritized fix recommendations — a structured system replacing manual review.",
+    },
+    {
+      title: "Full content production pipeline",
+      body: "Keyword clustering, topical map generation, brief creation, first-draft optimization, and SERP intent alignment.",
+    },
+    {
+      title: "GA4 + GSC inside Claude Code",
+      body: "Connected via analytics-MCP for real-time marketing data queries with no manual export step.",
+    },
+  ],
+  stack: [
+    "Claude Skills", "Claude Code", "Agentic GPTs", "n8n", "Composio",
+    "Perplexity", "Gamma", "Genspark", "NotebookLM", "Krea",
+  ],
+};
+
+export const experience = [
+  {
+    role: "Sr. Marketing Manager",
+    org: "Wealcoder",
+    meta: "On-site · Jul 2026 — Present",
+    current: true,
+    points: [
+      "Own full marketing strategy across Animation Addons, BricksFly and MotionKit — SEO, content, social, email and paid.",
+      "Lead and grow the marketing team; set OKRs and task structures that keep execution aligned to business goals.",
+      "Drive roadmap marketing — launch timelines, feature messaging and GTM plans across all active products.",
+      "Oversee Meta and Google Ads; track ROAS and optimize targeting and creative on performance data.",
+    ],
+  },
+  {
+    role: "Product Marketer",
+    org: "ZOYEQ",
+    meta: "On-site · Mar 2025 — Jun 2026",
+    points: [
+      "Led an end-to-end January campaign generating $100K in sales and engaging 2,000+ customers.",
+      "Owned product positioning and messaging — translating feature detail into value propositions that drive acquisition and retention.",
+      "Built and managed all website copy, landing pages and product content across every touchpoint.",
+      "Built AI-powered content workflows that cut production time without losing output quality.",
+    ],
+  },
+  {
+    role: "Senior Content Marketer & Strategist",
+    org: "FunnelKit",
+    meta: "Remote · 2024 — 2025",
+    points: [
+      "Grew blog traffic 25% in 4 months through SEO content on automation, funnels, WooCommerce and WordPress.",
+      "Built topic clusters and topical authority maps that unlocked new long-tail rankings.",
+      "Spotted and helped resolve 20+ product UX issues found during content reviews.",
+    ],
+  },
+  {
+    role: "Senior Content Marketer & Editor",
+    org: "weDevs",
+    meta: "Hybrid · 2019 — 2024",
+    points: [
+      "Authored 700+ technical articles: 500+ ranked on Google, 20+ Featured Snippets captured.",
+      "Grew domain authority to AS 36 with 7.2K monthly traffic (+19%) and 8.9K ranking keywords.",
+      "Produced 200+ marketing and tutorial videos generating 50K+ views and 30% watch-time growth.",
+      "Named Employee of the Year. Also held sole ownership of FlyWP marketing in 2024.",
+    ],
+  },
+  {
+    role: "Content Marketer & Technical SEO Executive",
+    org: "Uttara Infotech",
+    meta: "In-house · 2015 — 2019",
+    points: [
+      "Managed technical SEO across 15+ client websites simultaneously.",
+      "Generated ~25% of agency revenue from Facebook Ads in a single month.",
+    ],
+  },
+];
+
+export const consulting = [
+  {
+    org: "Arraytics",
+    kind: "WordPress & SaaS · Contract",
+    period: "Apr 2025 — Jan 2026",
+    headline: "70% organic click growth",
+    points: [
+      "Grew monthly organic clicks 4.1K → 7K through SEO execution and SERP optimization.",
+      "20+ blog posts drove 100% of the site's organic traffic; $1K direct revenue from a single launch post.",
+      "Led technical remediation for Themewinter — full Core Web Vitals pass from 2s+ load.",
+    ],
+  },
+  {
+    org: "Shopidevs",
+    kind: "eCommerce SaaS · Consulting",
+    period: "2026",
+    headline: "~50% organic click increase",
+    points: [
+      "Restructured topic clusters and mapped content to buyer intent stages.",
+      "Reduced technical SEO errors — crawl issues, broken links, indexability blockers.",
+    ],
+  },
+  {
+    org: "Egenslab",
+    kind: "WordPress Plugins · Consulting",
+    period: "2025 — 2026",
+    headline: "Positioning & content direction",
+    points: [
+      "Developed positioning, messaging and content direction for the plugin portfolio.",
+      "Ran a content and SEO audit, then implemented the ranking and on-page fixes.",
+    ],
+  },
+];
+
+export const achievements = [
+  "Led a $100K January sales campaign end-to-end, engaging 2,000+ customers",
+  "Grew organic clicks ~70% (4.1K → 7K) at Arraytics",
+  "$1K from a single launch blog; $2K from a single content piece — direct attribution",
+  "Full Core Web Vitals pass for Themewinter, down from 2s+ page load",
+  "500+ articles ranked, 20+ Featured Snippets, Employee of the Year",
+  "WordPress Community contributor — Patterns, Training, Photos, Translation",
+];
+
+export const skills = [
+  {
+    group: "Core",
+    items: ["Product Positioning", "GTM Strategy", "Content Strategy", "SEO (AIO/AEO/GEO)", "UX Writing", "Funnel Marketing", "OKR Planning"],
+  },
+  {
+    group: "Analytics",
+    items: ["GA4", "Search Console", "Microsoft Clarity", "Looker Studio"],
+  },
+  {
+    group: "SEO",
+    items: ["Semrush", "Ahrefs", "ScreamingFrog", "SiteGuru", "Plerdy", "Semdash"],
+  },
+  {
+    group: "Stack",
+    items: ["WordPress", "WooCommerce", "Gutenberg", "Bricks", "Elementor", "FluentCRM"],
+  },
+  {
+    group: "Paid & Social",
+    items: ["Google Ads", "Meta Ads", "CoSchedule", "Buffer", "Typefully"],
+  },
+  {
+    group: "Design & Video",
+    items: ["Figma", "Adobe XD", "Canva AI", "ScreenFlow", "Tella"],
+  },
+];
+
+export const education = {
+  degree: "Bachelor of Science",
+  school: "Dhaka College, Dhaka",
+  period: "2014 — 2018",
+  languages: "Bangla (native) · English (bilingual) · Hindi & Urdu (conversational)",
+};
