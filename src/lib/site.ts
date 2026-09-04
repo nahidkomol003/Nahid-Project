@@ -1,8 +1,8 @@
 // Single source of truth for site-wide constants.
 export const siteConfig = {
-  name: "Site Name",
+  name: "Nahid Komol",
   // Short line used as the default meta description and OG description.
-  description: "One-line description of the site.",
+  description: "Product Marketer and GTM Strategist — 10+ years in SaaS and WordPress.",
   url: resolveSiteUrl(),
   locale: "en_US",
 } as const;
