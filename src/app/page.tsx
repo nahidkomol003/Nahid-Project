@@ -11,6 +11,8 @@ import {
   skills,
   stats,
 } from "@/lib/career";
+import { WorkCard } from "@/components/work-grid";
+import { archive, productWork, writing } from "@/lib/work";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
@@ -135,6 +137,53 @@ export default async function Home() {
             ))}
           </div>
         </Reveal>
+      </section>
+
+
+      {/* ---------------- selected work ---------------- */}
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <Reveal>
+            <p className="label">Selected work</p>
+            <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
+              Published for the brands that hired me
+            </h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">
+              Live pieces across six SaaS and WordPress companies — ranking
+              articles, product documentation, and landing page copy.
+            </p>
+          </Reveal>
+
+          <RevealGroup className="mt-12 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+            {writing.map((item, i) => (
+              <WorkCard key={item.url} item={item} priority={i < 3} />
+            ))}
+          </RevealGroup>
+
+          <Reveal className="mt-10">
+            <a
+              href={archive.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+            >
+              {archive.label} →
+            </a>
+          </Reveal>
+
+          <Reveal className="mt-24">
+            <p className="label">Product &amp; landing pages</p>
+            <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
+              Copy that ships with the product
+            </h2>
+          </Reveal>
+
+          <RevealGroup className="mt-12 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+            {productWork.map((item) => (
+              <WorkCard key={item.url} item={item} />
+            ))}
+          </RevealGroup>
+        </div>
       </section>
 
       {/* ---------------- experience ---------------- */}
