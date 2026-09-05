@@ -12,7 +12,7 @@ import {
   stats,
 } from "@/lib/career";
 import { WorkCard } from "@/components/work-grid";
-import { archive, productWork, writing } from "@/lib/work";
+import { totalPieces, writing } from "@/lib/work";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
@@ -144,45 +144,36 @@ export default async function Home() {
       <section className="border-t border-line bg-surface">
         <div className="mx-auto max-w-5xl px-6 py-24">
           <Reveal>
-            <p className="label">Selected work</p>
-            <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
-              Published for the brands that hired me
-            </h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">
-              Live pieces across six SaaS and WordPress companies — ranking
-              articles, product documentation, and landing page copy.
-            </p>
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <p className="label">Selected work</p>
+                <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
+                  Published for the brands that hired me
+                </h2>
+              </div>
+              <Link
+                href="/portfolio"
+                className="hidden shrink-0 text-[14px] font-medium text-accent transition-opacity hover:opacity-80 sm:block"
+              >
+                See all work →
+              </Link>
+            </div>
           </Reveal>
 
           <RevealGroup className="mt-12 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-            {writing.map((item, i) => (
+            {writing.slice(0, 6).map((item, i) => (
               <WorkCard key={item.url} item={item} priority={i < 3} />
             ))}
           </RevealGroup>
 
-          <Reveal className="mt-10">
-            <a
-              href={archive.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+          <Reveal className="mt-12">
+            <Link
+              href="/portfolio"
+              className="inline-block rounded-md border border-line px-5 py-3 text-[14px] font-medium transition-colors hover:border-ink"
             >
-              {archive.label} →
-            </a>
+              See all {totalPieces} pieces →
+            </Link>
           </Reveal>
-
-          <Reveal className="mt-24">
-            <p className="label">Product &amp; landing pages</p>
-            <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
-              Copy that ships with the product
-            </h2>
-          </Reveal>
-
-          <RevealGroup className="mt-12 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-            {productWork.map((item) => (
-              <WorkCard key={item.url} item={item} />
-            ))}
-          </RevealGroup>
         </div>
       </section>
 

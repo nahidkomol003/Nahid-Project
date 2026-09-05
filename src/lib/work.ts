@@ -154,3 +154,53 @@ export const archive = {
   label: "32 more articles published at weDevs",
   url: "https://wedevs.com/author/nahidsharif626/",
 };
+
+/** Long-tail archive: everything published during the weDevs years. */
+export const wedevsArchive: { title: string; url: string }[] = [
+  { title: "How To Use WooCommerce Product Table on Your Online Store", url: "https://wedevs.com/blog/155762/how-to-add-woocommerce-product-table/" },
+  { title: "How to create online Database with weForms for free!", url: "https://wedevs.com/blog/191545/create-online-database-with-weforms-for-free/" },
+  { title: "Best WordPress SMS plugin For Small-Medium Business", url: "https://wedevs.com/blog/225795/how-to-enable-wordpress-sms-notification-plugin/" },
+  { title: "YouTube Marketing Strategy: 9 Proven Tips for Beginners", url: "https://wedevs.com/blog/233430/youtube-marketing-strategy/" },
+  { title: "How to make a review page on WordPress using Happy Addons", url: "https://wedevs.com/blog/235721/how-to-make-a-review-page-on-wordpress/" },
+  { title: "Manage Files, Documents & Duplicate Projects with WP Project Manager", url: "https://wedevs.com/blog/238467/how-to-manage-files-documents-duplicate-projects-with-wp-project-manager/" },
+  { title: "Free WordPress Form Builder That will Ease Your Email Marketing Task", url: "https://wedevs.com/blog/239673/wordpress-form-builder-for-email-marketing/" },
+  { title: "How To design a Blog with Happy Addons & Elementor", url: "https://wedevs.com/blog/245570/how-to-design-a-blog-with-elementor/" },
+  { title: "Customize WordPress Login Page in 10 Minutes", url: "https://wedevs.com/blog/256497/customize-wordpress-login-page/" },
+  { title: "How To Utilize HTML Email Template Builder in Email Marketing", url: "https://wedevs.com/blog/262738/how-to-utilize-html-email-template-builder/" },
+  { title: "Best WordPress Frontend Content Editors weDevs", url: "https://wedevs.com/blog/280719/wordpress-frontend-content-editor-with-wp-user-frontend/" },
+  { title: "How to create an online shop with Dokan on WordPress", url: "https://wedevs.com/blog/298981/create-online-shop-with-dokan/" },
+  { title: "How To Create a Nonprofit Website & Generate Donations", url: "https://wedevs.com/blog/308746/how-to-create-a-nonprofit-website-using-wp-user-frontend/" },
+  { title: "Right Way to Use Pop-ups on Your Website to Increase Sales", url: "https://wedevs.com/blog/315764/how-to-use-popups-on-ecommerce-websites-to-boost-sales/" },
+  { title: "How to Create a Website for Free in 5 Simple Steps", url: "https://wedevs.com/blog/324773/how-to-create-a-website-for-free/" },
+  { title: "Meet The Best WooCommerce POS System", url: "https://wedevs.com/blog/339994/pos-system-review-wepos/" },
+  { title: "How To Customize Your WooCommerce Store Using Happy Addons", url: "https://wedevs.com/blog/352018/how-to-customize-woocommerce-shop-page/" },
+  { title: "Activate LiveChat App on Your Marketplace Using WhatsApp & TawkTo", url: "https://wedevs.com/blog/354127/introducing-tawkto-and-whatsapp-livechat-app/" },
+  { title: "Most Common eCommerce Marketplace Issues in WordPress", url: "https://wedevs.com/blog/354965/ecommerce-marketplace-issues-wordpress-dokan/" },
+  { title: "Customize Dokan Marketplace Using Besa Theme (3 Easy Steps)", url: "https://wedevs.com/blog/355409/customize-dokan-marketplace-using-besa-theme/" },
+  { title: "eCommerce Business Tips For New Entrepreneurs", url: "https://wedevs.com/blog/363880/ecommerce-business-tips-for-new-entrepreneurs/" },
+  { title: "An Easy Guide for Marketplace Owners to Get More Sales Using Dokan Live Chat Module", url: "https://wedevs.com/blog/365038/tips-for-closing-sales-with-live-chat/" },
+  { title: "How to Allow Your Users Manage Comments from Frontend in WordPress", url: "https://wedevs.com/blog/369870/how-to-use-comments-manager-module/" },
+  { title: "5 Proven Neuromarketing Strategies You Should Know About", url: "https://wedevs.com/blog/375567/neuromarketing-strategies-for-marketers/" },
+  { title: "6 Best Free Membership Management Software", url: "https://wedevs.com/blog/378005/best-free-membership-management-software/" },
+  { title: "How To Create a Travel Accessories Website with WordPress", url: "https://wedevs.com/blog/383581/how-to-create-travel-accessories-website-wordpress/" },
+  { title: "Table Rate Shipping to Optimize Marketplace Shipping Options", url: "https://wedevs.com/blog/387522/table-rate-shipping-for-woocommerce-marketplace/" },
+  { title: "How To Create Coupon Codes in WordPress (4 Simple Steps)", url: "https://wedevs.com/blog/390967/how-to-create-coupon-codes-in-wordpress/" },
+  { title: "How to Use WhatsApp for Marketing: 10 Strategies to Follow", url: "https://wedevs.com/blog/479452/how-to-use-whatsapp-for-marketing/" },
+  { title: "Introducing weDocs Pro- Best Documentation plugin for WordPress", url: "https://wedevs.com/blog/482283/documentation-plugin-for-wordpress/" },
+  { title: "Introducing FlyWP: A Customizable Managed WordPress Cloud Hosting Solution", url: "https://wedevs.com/blog/482646/server-management-solution-for-wordpress/" },
+  { title: "Introducing InboxWP - WordPress Transactional Email Sender", url: "https://wedevs.com/blog/483538/inboxwp-wordpress-transactional-email-plugin/" },
+];
+
+
+/**
+ * Two weDevs pieces are featured above and also appear in the archive list.
+ * Derive both the archive display list and the headline count from the data so
+ * nothing is shown twice and the number can never drift from reality.
+ */
+const featuredUrls = new Set([...writing, ...productWork].map((item) => item.url));
+
+export const archiveOnly = wedevsArchive.filter((item) => !featuredUrls.has(item.url));
+
+export const totalPieces = new Set(
+  [...writing, ...productWork, ...wedevsArchive].map((item) => item.url),
+).size;
