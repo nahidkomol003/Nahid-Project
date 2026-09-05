@@ -1,6 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Counter, HeroSequence, Reveal, RevealGroup } from "@/components/motion";
+import {
+  Counter,
+  HoverWorkList,
+  Magnetic,
+  Marquee,
+  Reveal,
+  RevealGroup,
+  SplitHeading,
+  SplitLines,
+} from "@/components/motion";
 import {
   achievements,
   aiSystems,
@@ -11,7 +20,6 @@ import {
   skills,
   stats,
 } from "@/lib/career";
-import { WorkCard } from "@/components/work-grid";
 import { totalPieces, writing } from "@/lib/work";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
@@ -21,78 +29,108 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const brands = [
+  "Wealcoder",
+  "ZOYEQ",
+  "FunnelKit",
+  "weDevs",
+  "Themewinter",
+  "Appsero",
+  "HappyAddons",
+  "FlyWP",
+  "Arraytics",
+  "Egens Lab",
+];
+
 export default async function Home() {
   const posts = await getPostSummaries(3);
 
   return (
     <main>
-      {/* ---------------- hero ---------------- */}
-      <section className="relative overflow-hidden border-b border-line">
+      {/* ================= hero ================= */}
+      <section className="relative flex min-h-[88vh] items-center overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
+          className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]"
         />
-        <HeroSequence className="relative mx-auto max-w-5xl px-6 pb-20 pt-24 sm:pt-32">
-          <p className="label">
-            {profile.role} <span className="text-faint">·</span> {profile.focus}
-          </p>
-          <h1 className="mt-6 max-w-4xl text-[40px] font-semibold leading-[1.06] tracking-[-0.03em] text-balance sm:text-[62px]">
-            I build the content systems
-            <br className="hidden sm:block" /> that make products{" "}
-            <span className="text-accent">compound.</span>
-          </h1>
-          <p className="mt-7 max-w-2xl text-[18px] leading-relaxed text-muted">
+
+        <div className="relative mx-auto w-full max-w-6xl px-6 py-24">
+          <Reveal>
+            <p className="label">
+              {profile.name} <span className="text-faint">·</span> {profile.role}
+            </p>
+          </Reveal>
+
+          <SplitHeading
+            as="h1"
+            immediate
+            className="font-display mt-8 max-w-[15ch] text-[52px] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] sm:text-[86px] lg:text-[108px]"
+          >
+            Content systems that compound
+          </SplitHeading>
+
+          <SplitLines
+            immediate
+            className="mt-9 max-w-xl text-[17px] leading-relaxed text-muted sm:text-[19px]"
+          >
             {profile.summary}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="rounded-md bg-ink px-5 py-3 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
-            >
-              Work with me
-            </a>
-            <Link
-              href="/blog"
-              className="rounded-md border border-line px-5 py-3 text-[14px] font-medium transition-colors hover:border-ink"
-            >
-              Read the blog
-            </Link>
-          </div>
-          <div className="label mt-10 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span>{profile.location}</span>
-            <span aria-hidden="true">/</span>
-            <a href={`mailto:${profile.email}`} className="transition-colors hover:text-ink">
-              {profile.email}
-            </a>
-            <span aria-hidden="true">/</span>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </HeroSequence>
+          </SplitLines>
+
+          <Reveal delay={0.6} className="mt-11 flex flex-wrap items-center gap-4">
+            <Magnetic className="inline-block">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-block rounded-full bg-ink px-7 py-3.5 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
+              >
+                Work with me
+              </a>
+            </Magnetic>
+            <Magnetic className="inline-block">
+              <Link
+                href="/portfolio"
+                className="inline-block rounded-full border border-line px-7 py-3.5 text-[14px] font-medium transition-colors hover:border-ink"
+              >
+                See {totalPieces} pieces
+              </Link>
+            </Magnetic>
+          </Reveal>
+
+          <Reveal delay={0.8}>
+            <div className="label mt-16 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="flex items-center gap-2">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+                {profile.location}
+              </span>
+              <span aria-hidden="true">/</span>
+              <span>10+ years</span>
+              <span aria-hidden="true">/</span>
+              <span>SaaS &amp; WordPress</span>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      {/* ---------------- proof ---------------- */}
+      {/* ================= brand marquee ================= */}
       <section className="border-b border-line bg-surface">
+        <Marquee items={brands} />
+      </section>
+
+      {/* ================= numbers ================= */}
+      <section className="border-b border-line">
         <RevealGroup
-          className="mx-auto grid max-w-5xl grid-cols-2 gap-px bg-line sm:grid-cols-4"
+          className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line sm:grid-cols-4"
           stagger={0.06}
         >
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-surface px-6 py-8">
-              <p className="text-[32px] font-semibold tracking-tight tabular-nums">
+            <div key={stat.label} className="bg-paper px-7 py-10">
+              <p className="font-display text-[40px] font-bold tracking-[-0.03em] tabular-nums sm:text-[52px]">
                 <Counter
                   value={stat.value}
                   prefix={stat.prefix ?? ""}
                   suffix={stat.suffix ?? ""}
                 />
               </p>
-              <p className="mt-1.5 text-[13px] leading-snug text-muted">
+              <p className="mt-2 text-[13px] leading-snug text-muted">
                 {stat.label}
               </p>
             </div>
@@ -100,291 +138,291 @@ export default async function Home() {
         </RevealGroup>
       </section>
 
-      {/* ---------------- AI systems ---------------- */}
-      <section className="mx-auto max-w-5xl px-6 py-24">
-        <Reveal>
-          <p className="label text-accent">Differentiator</p>
-          <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
-            {aiSystems.title}
-          </h2>
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">
-            {aiSystems.lede}
-          </p>
-        </Reveal>
-
-        <RevealGroup className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-          {aiSystems.items.map((item) => (
-            <div key={item.title} className="bg-surface p-7">
-              <h3 className="text-[16px] font-semibold tracking-tight">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </RevealGroup>
-
-        <Reveal className="mt-8">
-          <div className="flex flex-wrap gap-2">
-            {aiSystems.stack.map((tool) => (
-              <span
-                key={tool}
-                className="rounded border border-line bg-surface px-2.5 py-1 font-mono text-[11.5px] text-muted"
-              >
-                {tool}
-              </span>
-            ))}
+      {/* ================= selected work ================= */}
+      <section className="mx-auto max-w-6xl px-6 py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Reveal>
+              <p className="label">Selected work</p>
+            </Reveal>
+            <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+              Published under their brand
+            </SplitHeading>
           </div>
-        </Reveal>
-      </section>
-
-
-      {/* ---------------- selected work ---------------- */}
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-5xl px-6 py-24">
           <Reveal>
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <p className="label">Selected work</p>
-                <h2 className="mt-4 max-w-2xl text-[30px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[38px]">
-                  Published for the brands that hired me
-                </h2>
-              </div>
-              <Link
-                href="/portfolio"
-                className="hidden shrink-0 text-[14px] font-medium text-accent transition-opacity hover:opacity-80 sm:block"
-              >
-                See all work →
-              </Link>
-            </div>
-          </Reveal>
-
-          <RevealGroup className="mt-12 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-            {writing.slice(0, 6).map((item, i) => (
-              <WorkCard key={item.url} item={item} priority={i < 3} />
-            ))}
-          </RevealGroup>
-
-          <Reveal className="mt-12">
             <Link
               href="/portfolio"
-              className="inline-block rounded-md border border-line px-5 py-3 text-[14px] font-medium transition-colors hover:border-ink"
+              className="text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
             >
-              See all {totalPieces} pieces →
+              All {totalPieces} pieces →
             </Link>
           </Reveal>
         </div>
-      </section>
 
-      {/* ---------------- experience ---------------- */}
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-5xl px-6 py-24">
-          <Reveal>
-            <p className="label">Experience</p>
-            <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
-              Ten years, shipped
-            </h2>
-          </Reveal>
-
-          <div className="mt-12">
-            {experience.map((job) => (
-              <Reveal key={job.org}>
-                <div className="grid gap-4 border-t border-line py-9 sm:grid-cols-[210px_1fr] sm:gap-10">
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <h3 className="text-[17px] font-semibold tracking-tight">
-                        {job.org}
-                      </h3>
-                      {job.current && (
-                        <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent-ink">
-                          Now
-                        </span>
-                      )}
-                    </div>
-                    <p className="label mt-2">{job.meta}</p>
-                  </div>
-                  <div>
-                    <p className="text-[15.5px] font-medium">{job.role}</p>
-                    <ul className="mt-3 space-y-2">
-                      {job.points.map((point) => (
-                        <li
-                          key={point}
-                          className="grid grid-cols-[14px_1fr] text-[15px] leading-relaxed text-muted"
-                        >
-                          <span aria-hidden="true" className="text-faint">
-                            —
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        <div className="mt-14">
+          <HoverWorkList items={writing.slice(0, 6)} />
         </div>
       </section>
 
-      {/* ---------------- consulting ---------------- */}
-      <section className="mx-auto max-w-5xl px-6 py-24">
-        <Reveal>
-          <p className="label">Consulting</p>
-          <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
-            Brought in to fix growth
-          </h2>
-        </Reveal>
+      {/* ================= AI systems ================= */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-28">
+          <Reveal>
+            <p className="label text-accent">Differentiator</p>
+          </Reveal>
+          <SplitHeading className="font-display mt-5 max-w-[18ch] text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+            AI-powered marketing systems
+          </SplitHeading>
+          <SplitLines className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
+            {aiSystems.lede}
+          </SplitLines>
 
-        <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">
-          {consulting.map((project) => (
-            <div
-              key={project.org}
-              className="flex flex-col rounded-lg border border-line bg-surface p-7 transition-colors hover:border-faint"
-            >
-              <h3 className="text-[17px] font-semibold tracking-tight">
-                {project.org}
-              </h3>
-              <p className="label mt-1.5">{project.kind}</p>
-              <p className="mt-5 text-[15px] font-medium text-accent">
-                {project.headline}
-              </p>
-              <ul className="mt-4 flex-1 space-y-2.5">
-                {project.points.map((point) => (
-                  <li
-                    key={point}
-                    className="text-[14.5px] leading-relaxed text-muted"
-                  >
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <p className="label mt-6 border-t border-line pt-4">
-                {project.period}
-              </p>
+          <RevealGroup className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+            {aiSystems.items.map((item) => (
+              <div
+                key={item.title}
+                className="group bg-paper p-8 transition-colors hover:bg-surface"
+              >
+                <h3 className="text-[17px] font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </RevealGroup>
+
+          <Reveal className="mt-8">
+            <div className="flex flex-wrap gap-2">
+              {aiSystems.stack.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-full border border-line px-3 py-1.5 font-mono text-[11.5px] text-muted"
+                >
+                  {tool}
+                </span>
+              ))}
             </div>
-          ))}
-        </RevealGroup>
+          </Reveal>
+        </div>
       </section>
 
-      {/* ---------------- achievements ---------------- */}
+      {/* ================= experience ================= */}
+      <section className="mx-auto max-w-6xl px-6 py-28">
+        <Reveal>
+          <p className="label">Experience</p>
+        </Reveal>
+        <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+          Ten years, shipped
+        </SplitHeading>
+
+        <div className="mt-14">
+          {experience.map((job) => (
+            <Reveal key={job.org}>
+              <div className="grid gap-5 border-t border-line py-10 sm:grid-cols-[240px_1fr] sm:gap-12">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="font-display text-[22px] font-bold tracking-[-0.02em]">
+                      {job.org}
+                    </h3>
+                    {job.current && (
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent-ink">
+                        Now
+                      </span>
+                    )}
+                  </div>
+                  <p className="label mt-2">{job.meta}</p>
+                </div>
+                <div>
+                  <p className="text-[16px] font-medium">{job.role}</p>
+                  <ul className="mt-4 space-y-2.5">
+                    {job.points.map((point) => (
+                      <li
+                        key={point}
+                        className="grid grid-cols-[16px_1fr] text-[15px] leading-relaxed text-muted"
+                      >
+                        <span aria-hidden="true" className="text-faint">
+                          —
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= consulting ================= */}
       <section className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-5xl px-6 py-24">
+        <div className="mx-auto max-w-6xl px-6 py-28">
           <Reveal>
-            <p className="label">Selected results</p>
+            <p className="label">Consulting</p>
           </Reveal>
-          <RevealGroup className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-            {achievements.map((item) => (
+          <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+            Brought in to fix growth
+          </SplitHeading>
+
+          <RevealGroup className="mt-14 grid gap-7 md:grid-cols-3">
+            {consulting.map((project) => (
               <div
-                key={item}
-                className="grid grid-cols-[18px_1fr] gap-1 border-t border-line pt-5"
+                key={project.org}
+                className="flex flex-col rounded-xl border border-line bg-paper p-8 transition-colors hover:border-faint"
               >
-                <span aria-hidden="true" className="text-accent">
-                  ↗
-                </span>
-                <p className="text-[15px] leading-relaxed">{item}</p>
+                <h3 className="font-display text-[22px] font-bold tracking-[-0.02em]">
+                  {project.org}
+                </h3>
+                <p className="label mt-2">{project.kind}</p>
+                <p className="mt-6 text-[16px] font-semibold text-accent">
+                  {project.headline}
+                </p>
+                <ul className="mt-4 flex-1 space-y-3">
+                  {project.points.map((point) => (
+                    <li
+                      key={point}
+                      className="text-[14.5px] leading-relaxed text-muted"
+                    >
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <p className="label mt-7 border-t border-line pt-4">
+                  {project.period}
+                </p>
               </div>
             ))}
           </RevealGroup>
         </div>
       </section>
 
-      {/* ---------------- skills ---------------- */}
-      <section className="mx-auto max-w-5xl px-6 py-24">
+      {/* ================= results ================= */}
+      <section className="mx-auto max-w-6xl px-6 py-28">
         <Reveal>
-          <p className="label">Toolkit</p>
+          <p className="label">Selected results</p>
         </Reveal>
-        <RevealGroup className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((cluster) => (
-            <div key={cluster.group} className="border-t border-line pt-5">
-              <h3 className="label text-ink">{cluster.group}</h3>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {cluster.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded bg-sunk px-2 py-1 text-[12.5px] text-muted"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+        <RevealGroup className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+          {achievements.map((item) => (
+            <div
+              key={item}
+              className="grid grid-cols-[22px_1fr] gap-1 border-t border-line pt-6"
+            >
+              <span aria-hidden="true" className="text-accent">
+                ↗
+              </span>
+              <p className="text-[15.5px] leading-relaxed">{item}</p>
             </div>
           ))}
         </RevealGroup>
-
-        <Reveal className="mt-12 border-t border-line pt-6">
-          <p className="text-[14.5px] text-muted">
-            <span className="font-medium text-ink">{education.degree}</span>,{" "}
-            {education.school} · {education.period}
-            <span className="mx-2 text-faint">|</span>
-            {education.languages}
-          </p>
-        </Reveal>
       </section>
 
-      {/* ---------------- writing ---------------- */}
-      {posts.length > 0 && (
-        <section className="border-t border-line bg-surface">
-          <div className="mx-auto max-w-5xl px-6 py-24">
-            <Reveal>
-              <div className="flex items-baseline justify-between gap-4">
-                <div>
-                  <p className="label">Writing</p>
-                  <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] sm:text-[38px]">
-                    Latest from the blog
-                  </h2>
+      {/* ================= toolkit ================= */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-28">
+          <Reveal>
+            <p className="label">Toolkit</p>
+          </Reveal>
+          <RevealGroup className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((cluster) => (
+              <div key={cluster.group} className="border-t border-line pt-6">
+                <h3 className="label text-ink">{cluster.group}</h3>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {cluster.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded bg-sunk px-2.5 py-1 text-[12.5px] text-muted"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
-                <Link
-                  href="/blog"
-                  className="shrink-0 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
-                >
-                  All posts →
-                </Link>
               </div>
-            </Reveal>
+            ))}
+          </RevealGroup>
 
-            <RevealGroup className="mt-12 grid gap-8 sm:grid-cols-3">
-              {posts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/blog/${post.slug}`}
-                  className="group border-t border-line pt-6"
-                >
-                  <p className="label">{formatDate(post.date)}</p>
-                  <h3 className="mt-3 text-[16.5px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2.5 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
-                    {post.excerpt}
-                  </p>
-                </Link>
-              ))}
-            </RevealGroup>
+          <Reveal className="mt-14 border-t border-line pt-7">
+            <p className="text-[14.5px] text-muted">
+              <span className="font-medium text-ink">{education.degree}</span>,{" "}
+              {education.school} · {education.period}
+              <span className="mx-2 text-faint">|</span>
+              {education.languages}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= writing ================= */}
+      {posts.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="label">Writing</p>
+              </Reveal>
+              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+                From the blog
+              </SplitHeading>
+            </div>
+            <Reveal>
+              <Link
+                href="/blog"
+                className="text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+              >
+                All posts →
+              </Link>
+            </Reveal>
           </div>
+
+          <RevealGroup className="mt-14 grid gap-10 sm:grid-cols-3">
+            {posts.map((post) => (
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="group border-t border-line pt-6"
+              >
+                <p className="label">{formatDate(post.date)}</p>
+                <h3 className="mt-3 text-[17px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
+                  {post.title}
+                </h3>
+                <p className="mt-3 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
+                  {post.excerpt}
+                </p>
+              </Link>
+            ))}
+          </RevealGroup>
         </section>
       )}
 
-      {/* ---------------- contact ---------------- */}
-      <section className="mx-auto max-w-5xl px-6 py-28">
-        <Reveal className="text-center">
-          <h2 className="mx-auto max-w-2xl text-[32px] font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-[42px]">
-            Need positioning, content, or a growth system that holds up?
-          </h2>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="rounded-md bg-ink px-6 py-3 text-[14px] font-medium text-paper transition-opacity hover:opacity-85"
-            >
-              {profile.email}
-            </a>
-            <a
-              href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="rounded-md border border-line px-6 py-3 text-[14px] font-medium transition-colors hover:border-ink"
-            >
-              {profile.phone}
-            </a>
-          </div>
-        </Reveal>
+      {/* ================= contact ================= */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-6 py-32 text-center">
+          <SplitHeading className="font-display mx-auto max-w-[16ch] text-[38px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] sm:text-[68px]">
+            Let&apos;s build something that ranks
+          </SplitHeading>
+
+          <Reveal delay={0.2}>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+              <Magnetic className="inline-block" strength={0.45}>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-block rounded-full bg-ink px-8 py-4 text-[15px] font-medium text-paper transition-opacity hover:opacity-85"
+                >
+                  {profile.email}
+                </a>
+              </Magnetic>
+              <Magnetic className="inline-block" strength={0.45}>
+                <a
+                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
+                  className="inline-block rounded-full border border-line px-8 py-4 text-[15px] font-medium transition-colors hover:border-ink"
+                >
+                  {profile.phone}
+                </a>
+              </Magnetic>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </main>
   );
