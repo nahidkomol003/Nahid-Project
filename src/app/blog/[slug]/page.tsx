@@ -85,6 +85,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             width={post.image.width}
             height={post.image.height}
             priority
+            sizes="(max-width: 768px) 100vw, 720px"
             className="mt-10 w-full rounded-lg border border-line object-cover"
           />
         )}

@@ -41,7 +41,11 @@ export default async function BlogIndex() {
 
       <Link
         href={`/blog/${lead.slug}`}
-        className="group mt-14 grid gap-7 border-t border-line pt-10 md:grid-cols-2 md:gap-10"
+        className={`group mt-14 grid gap-7 border-t border-line pt-10 md:gap-10 ${
+          // Without an image the second column would render as a blank half-row,
+          // so the lead card collapses to a single readable column instead.
+          lead.image ? "md:grid-cols-2" : "max-w-2xl"
+        }`}
       >
         {lead.image && (
           <div className="overflow-hidden rounded-lg border border-line bg-sunk">
@@ -51,6 +55,7 @@ export default async function BlogIndex() {
               width={lead.image.width}
               height={lead.image.height}
               priority
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
           </div>
@@ -84,6 +89,7 @@ export default async function BlogIndex() {
                     alt={post.image.alt}
                     width={post.image.width}
                     height={post.image.height}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>

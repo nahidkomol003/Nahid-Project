@@ -463,6 +463,7 @@ export function HoverWorkList({ items }: { items: HoverItem[] }) {
             alt=""
             width={680}
             height={440}
+            sizes="340px"
             className="h-full w-full object-cover"
           />
         )}
