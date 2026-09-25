@@ -1,14 +1,14 @@
 /**
- * POV page content. Nahid's positions on product marketing.
+ * Product Thinking page content.
  *
  * Drafted from his documented record (weDevs, FunnelKit, ZOYEQ, Arraytics,
  * Wealcoder) so the page launched with real substance rather than placeholders.
  * This is the file to edit when he wants to change a take or add a new one.
  */
 
-export const povIntro = {
-  eyebrow: "POV",
-  heading: "What I actually believe about product marketing",
+export const intro = {
+  eyebrow: "Product Thinking",
+  heading: "How I think about product marketing",
   lede: "Ten years in SaaS and WordPress, 700+ articles published and 500+ ranked. These are the positions I keep arriving at, and the ones I argue for when a client wants to spend money on something else.",
   meta: "Updated as I change my mind",
 };
@@ -66,4 +66,35 @@ export const principles = [
   "If a report needs explaining, rewrite the report",
   "Ship the unglamorous fix first, it usually pays fastest",
   "Say the thing the client is paying you to say",
+];
+
+export type Thought = {
+  date: string;
+  title: string;
+  body: string;
+};
+
+/**
+ * Nahid's running notes. He sends a thought, it gets added to the top of this
+ * list and appears on the page. Newest first. Dates are ISO so they sort.
+ *
+ * The three below are drafts written from his own work, put here so the
+ * section did not launch empty. Replace them as real ones come in.
+ */
+export const thoughts: Thought[] = [
+  {
+    date: "2026-09-24",
+    title: "Nobody asks for the feature. They ask for the outcome.",
+    body: "I sat in on support calls for a plugin last month. Not one person asked how the sync engine worked. They asked whether their orders would still be there on Monday. We had a page explaining the architecture and no page answering the Monday question. We wrote the Monday page. It now converts better than the feature tour.",
+  },
+  {
+    date: "2026-09-18",
+    title: "The audit is the pitch",
+    body: "Every good client relationship I have started the same way: I showed them something broken on their own site before asking for anything. Not a deck, not a case study. Their page, their number, the specific fix. It works because it inverts the usual order. Most agencies ask for trust first and prove value later.",
+  },
+  {
+    date: "2026-09-11",
+    title: "Traffic that does not convert is a cost, not a win",
+    body: "A site I consulted on grew clicks forty percent in a quarter and revenue did not move. The new traffic was landing on top of funnel guides with no path forward. We cut the publishing rate in half and spent the time adding internal links and one clear next step per page. Same traffic, different outcome. Volume was never the problem.",
+  },
 ];

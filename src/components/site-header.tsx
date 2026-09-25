@@ -5,7 +5,7 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/digital-services", label: "What I Do" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/pov", label: "POV" },
+  { href: "/product-thinking", label: "Product Thinking" },
   { href: "/blog", label: "Blog" },
 ];
 

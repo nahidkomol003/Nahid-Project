@@ -291,11 +291,11 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * POV page
+ * Product Thinking page
  * A deliberately fixed orange-on-black palette. This page does not
  * follow the viewer's theme: the dark ground is the design.
  * ------------------------------------------------------------------ */
-.pov-theme {
+.thinking-theme {
   --paper: #0a0a0b;
   --surface: #141416;
   --sunk: #1c1c1f;
@@ -310,13 +310,13 @@ body {
 }
 
 /* Warm wash behind the POV hero. */
-.pov-glow {
+.thinking-glow {
   background:
     radial-gradient(60% 55% at 22% 18%, rgba(255, 106, 31, 0.22), transparent 70%),
     radial-gradient(45% 45% at 85% 12%, rgba(255, 168, 61, 0.14), transparent 70%);
 }
 
 /* Portrait treatment: warmed, contrast lifted, background pushed down. */
-.pov-portrait {
+.thinking-portrait {
   filter: contrast(1.12) saturate(1.05) brightness(0.98);
 }

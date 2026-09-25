@@ -10,15 +10,15 @@ import {
   SplitHeading,
   SplitLines,
 } from "@/components/motion";
-import { positions, povIntro, principles } from "@/lib/pov";
+import { intro, positions, principles, thoughts } from "@/lib/product-thinking";
 import { profile, stats } from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
-  title: "POV",
+  title: "Product Thinking",
   description:
     "Positions on product marketing, SEO, AI search and go-to-market, from 10+ years in SaaS and WordPress.",
-  alternates: { canonical: "/pov" },
+  alternates: { canonical: "/product-thinking" },
 };
 
 const ticker = [
@@ -30,20 +30,20 @@ const ticker = [
   "Analytics",
 ];
 
-export default async function PovPage() {
+export default async function ProductThinkingPage() {
   const posts = await getPostSummaries(3);
 
   return (
-    <main className="pov-theme">
+    <main className="thinking-theme">
       {/* ---------------- hero ---------------- */}
-      <section className="pov-glow relative overflow-hidden border-b border-line">
+      <section className="thinking-glow relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.28] [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_30%,black,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-20 sm:pt-28">
           <Reveal>
-            <p className="label text-accent">{povIntro.eyebrow}</p>
+            <p className="label text-accent">{intro.eyebrow}</p>
           </Reveal>
 
           <SplitHeading
@@ -51,14 +51,14 @@ export default async function PovPage() {
             immediate
             className="font-display mt-7 max-w-[16ch] text-[44px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] sm:text-[78px]"
           >
-            {povIntro.heading}
+            {intro.heading}
           </SplitHeading>
 
           <SplitLines
             immediate
             className="mt-9 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-[19px]"
           >
-            {povIntro.lede}
+            {intro.lede}
           </SplitLines>
 
           <Reveal delay={0.6} className="mt-11 flex flex-wrap items-center gap-4">
@@ -81,7 +81,7 @@ export default async function PovPage() {
           </Reveal>
 
           <Reveal delay={0.75}>
-            <p className="label mt-12">{povIntro.meta}</p>
+            <p className="label mt-12">{intro.meta}</p>
           </Reveal>
         </div>
       </section>
@@ -144,6 +144,55 @@ export default async function PovPage() {
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ---------------- thoughts ---------------- */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="label text-accent">Thoughts</p>
+              </Reveal>
+              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+                What I am chewing on
+              </SplitHeading>
+            </div>
+            <Reveal>
+              <p className="label">{thoughts.length} notes, newest first</p>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 grid gap-x-16 lg:grid-cols-[180px_1fr]">
+            <Reveal className="hidden lg:block">
+              <p className="text-[15px] leading-relaxed text-muted">
+                Short notes from live work. Added as they happen, not on a
+                publishing schedule.
+              </p>
+            </Reveal>
+
+            <div>
+              {thoughts.map((thought, i) => (
+                <Reveal key={thought.title}>
+                  <article className="relative border-t border-line py-10 pl-7 first:border-t-0 first:pt-0">
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 h-2 w-2 rounded-full bg-accent"
+                      style={{ top: i === 0 ? "0.45rem" : "2.9rem" }}
+                    />
+                    <p className="label">{formatDate(thought.date)}</p>
+                    <h3 className="mt-3 max-w-3xl text-[21px] font-semibold leading-snug tracking-tight text-balance sm:text-[25px]">
+                      {thought.title}
+                    </h3>
+                    <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
+                      {thought.body}
+                    </p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -216,7 +265,7 @@ export default async function PovPage() {
       )}
 
       {/* ---------------- contact ---------------- */}
-      <section className="pov-glow border-t border-line">
+      <section className="thinking-glow border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-32 text-center">
           <SplitHeading className="font-display mx-auto max-w-[16ch] text-[38px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] sm:text-[68px]">
             Think I am wrong?
