@@ -320,3 +320,38 @@ body {
 .thinking-portrait {
   filter: contrast(1.12) saturate(1.05) brightness(0.98);
 }
+
+
+/* ------------------------------------------------------------------ *
+ * Home page
+ * Palette pulled from the hero photograph: forest and olive greens are
+ * ~29% of that image, over warm bone highlights and a deep near black.
+ * Scoped to the page, so the rest of the site keeps the blue accent.
+ * ------------------------------------------------------------------ */
+.home-theme {
+  --paper: #faf7ef;
+  --surface: #ffffff;
+  --sunk: #f0ebdd;
+  --ink: #1b1f16;
+  --muted: #575c49;
+  --faint: #878a73;
+  --line: #e3ddcb;
+  --accent: #456626;
+  --accent-ink: #ffffff;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .home-theme {
+    --paper: #0b0f0c;
+    --surface: #121711;
+    --sunk: #181e15;
+    --ink: #eef0e6;
+    --muted: #a4a992;
+    --faint: #737a66;
+    --line: #252c21;
+    --accent: #a8c97e;
+    --accent-ink: #0b0f0c;
+  }
+}

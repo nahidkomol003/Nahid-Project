@@ -66,7 +66,7 @@ export function ScrollProgress() {
     >
       <div
         id="scroll-progress"
-        className="h-full origin-left scale-x-0 bg-accent"
+        className="h-full origin-left scale-x-0 bg-ink"
       />
     </div>
   );

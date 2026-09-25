@@ -49,7 +49,7 @@ export default async function Home() {
   const posts = await getPostSummaries(3);
 
   return (
-    <main>
+    <main className="home-theme">
       {/* ================= hero ================= */}
       <section className="relative flex min-h-[88vh] items-center overflow-hidden border-b border-line">
         <div
