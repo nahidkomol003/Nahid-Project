@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -20,6 +21,8 @@ import {
   skills,
   stats,
 } from "@/lib/career";
+import { TestimonialWall } from "@/components/testimonials";
+import { testimonialCount, testimonials } from "@/lib/testimonials";
 import { totalPieces, writing } from "@/lib/work";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
@@ -54,7 +57,8 @@ export default async function Home() {
           className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]"
         />
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 py-24">
+        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+          <div>
           <Reveal>
             <p className="label">
               {profile.name} <span className="text-faint">·</span> {profile.role}
@@ -105,6 +109,27 @@ export default async function Home() {
               <span>10+ years</span>
               <span aria-hidden="true">/</span>
               <span>SaaS &amp; WordPress</span>
+            </div>
+          </Reveal>
+          </div>
+
+          <Reveal delay={0.5}>
+            <div className="relative mx-auto max-w-[340px] lg:max-w-none">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-accent"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-line bg-sunk">
+                <Image
+                  src="/me/cover.jpg"
+                  alt="Nahid Komol"
+                  width={1000}
+                  height={1250}
+                  priority
+                  sizes="(max-width: 1024px) 340px, 36vw"
+                  className="w-full object-cover"
+                />
+              </div>
             </div>
           </Reveal>
         </div>
@@ -316,6 +341,28 @@ export default async function Home() {
             </div>
           ))}
         </RevealGroup>
+      </section>
+
+      {/* ================= recommendations ================= */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 pb-14 pt-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="label">Recommendations</p>
+              </Reveal>
+              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+                What they say
+              </SplitHeading>
+            </div>
+            <Reveal>
+              <p className="label">{testimonialCount} on LinkedIn</p>
+            </Reveal>
+          </div>
+        </div>
+        <div className="pb-28">
+          <TestimonialWall items={testimonials} />
+        </div>
       </section>
 
       {/* ================= toolkit ================= */}

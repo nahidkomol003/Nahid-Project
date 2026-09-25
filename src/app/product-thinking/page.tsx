@@ -11,7 +11,9 @@ import {
   SplitHeading,
   SplitLines,
 } from "@/components/motion";
+import { PullQuote } from "@/components/testimonials";
 import { intro, positions, principles, thoughts } from "@/lib/product-thinking";
+import { testimonials } from "@/lib/testimonials";
 import { profile, stats } from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
@@ -239,6 +241,11 @@ export default async function ProductThinkingPage() {
             ))}
           </RevealGroup>
         </div>
+      </section>
+
+      {/* ---------------- pull quote ---------------- */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <PullQuote item={testimonials[0]} />
       </section>
 
       {/* ---------------- long versions ---------------- */}

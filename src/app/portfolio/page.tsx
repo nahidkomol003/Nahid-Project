@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Reveal, RevealGroup } from "@/components/motion";
 import { ArchiveCard, WorkCard } from "@/components/work-grid";
 import { WorkLibrary } from "@/components/work-library";
+import { TestimonialGrid } from "@/components/testimonials";
+import { testimonials } from "@/lib/testimonials";
 import { library, libraryBrands, libraryCount } from "@/lib/library";
 import { archiveOnly, brandCount, productWork, totalPieces, writing } from "@/lib/work";
 import { profile } from "@/lib/career";
@@ -100,6 +102,22 @@ export default function PortfolioPage() {
             </p>
           </Reveal>
           <WorkLibrary items={library} brands={libraryBrands} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <Reveal>
+          <p className="label">Recommendations</p>
+          <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
+            From the people who managed this work
+          </h2>
+        </Reveal>
+        <div className="mt-12">
+          <TestimonialGrid
+            items={testimonials
+              .filter((t) => t.relationship.startsWith("Managed"))
+              .slice(0, 3)}
+          />
         </div>
       </section>
 
