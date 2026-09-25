@@ -289,3 +289,34 @@ body {
   font-family: var(--font-bengali), var(--font-geist-sans), sans-serif;
   line-height: 1.85;
 }
+
+/* ------------------------------------------------------------------ *
+ * POV page
+ * A deliberately fixed orange-on-black palette. This page does not
+ * follow the viewer's theme: the dark ground is the design.
+ * ------------------------------------------------------------------ */
+.pov-theme {
+  --paper: #0a0a0b;
+  --surface: #141416;
+  --sunk: #1c1c1f;
+  --ink: #f7f5f2;
+  --muted: #a8a39c;
+  --faint: #726d67;
+  --line: #2b2b30;
+  --accent: #ff6a1f;
+  --accent-ink: #0a0a0b;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Warm wash behind the POV hero. */
+.pov-glow {
+  background:
+    radial-gradient(60% 55% at 22% 18%, rgba(255, 106, 31, 0.22), transparent 70%),
+    radial-gradient(45% 45% at 85% 12%, rgba(255, 168, 61, 0.14), transparent 70%);
+}
+
+/* Portrait treatment: warmed, contrast lifted, background pushed down. */
+.pov-portrait {
+  filter: contrast(1.12) saturate(1.05) brightness(0.98);
+}

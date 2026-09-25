@@ -3,16 +3,18 @@ import { Logo } from "@/components/logo";
 
 const nav = [
   { href: "/", label: "Home" },
+  { href: "/digital-services", label: "What I Do" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/pov", label: "POV" },
   { href: "/blog", label: "Blog" },
 ];
 
 export function SiteHeader() {
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-5">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
         <Logo />
-        <nav className="flex items-center gap-7 text-[14px]">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] sm:gap-x-7">
           {nav.map((item) => (
             <Link
               key={item.href}
