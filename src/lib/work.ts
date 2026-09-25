@@ -49,7 +49,7 @@ export const writing: WorkItem[] = [
   },
   {
     brand: "FlyWP",
-    title: "Top 10 Cloudways Alternatives — Features, Pricing, Pros & Cons",
+    title: "Top 10 Cloudways Alternatives: Features, Pricing, Pros & Cons",
     url: "https://flywp.com/blog/5391/10-cloudways-alternatives/",
     image: "/work/4.png",
     kind: "Comparison",
@@ -108,7 +108,7 @@ export const productWork: WorkItem[] = [
   },
   {
     brand: "CopVPN",
-    title: "Features page — landing copy",
+    title: "Features page: landing copy",
     url: "https://copvpn.com/features/",
     image: "/work/14.png",
     kind: "Landing page",

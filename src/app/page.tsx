@@ -24,7 +24,7 @@ import { totalPieces, writing } from "@/lib/work";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  title: `${profile.name} | ${profile.role}`,
   description: profile.summary,
   alternates: { canonical: "/" },
 };
@@ -243,7 +243,7 @@ export default async function Home() {
                         className="grid grid-cols-[16px_1fr] text-[15px] leading-relaxed text-muted"
                       >
                         <span aria-hidden="true" className="text-faint">
-                          —
+                          ·
                         </span>
                         <span>{point}</span>
                       </li>

@@ -7,7 +7,7 @@ You need three words. That's it.
 | `npm run dev` | The site opens on your Mac at http://localhost:3001. Only you can see it. |
 | `stage` | Publishes to https://revamp.nahidkomol.com, about a minute later. |
 
-That's it. `stage` is the only command you need — it saves your work, checks the
+That's it. `stage` is the only command you need. It saves your work, checks the
 site builds, and publishes to revamp.nahidkomol.com in one step.
 
 Type them inside the project folder. Every project works the same way.
@@ -45,7 +45,7 @@ If the site is broken, **nothing gets sent**, and you'll see a message like:
 
 ```
 ✗ The site has an error, so nothing was sent.
-  The staging site is untouched — your team still sees the last working version.
+  The staging site is untouched. Your team still sees the last working version.
 ```
 
 Copy that error, paste it to Claude, ask it to fix it. Your team never sees a broken site.
@@ -61,7 +61,7 @@ new-site "Project Name"
 ```
 
 That creates the folder, sets up everything in this file, and makes a private GitHub repo.
-It finishes by printing a 4-step Vercel setup — do those once, then it's `stage`
+It finishes by printing a 4-step Vercel setup, do those once, then it's `stage`
 forever.
 
 ---
@@ -85,7 +85,7 @@ forever.
 ## When something feels wrong
 
 You cannot break the live site by typing the wrong thing. `stage` tests the site before
-it publishes anything — if the site is broken, nothing is sent and
+it publishes anything. If the site is broken, nothing is sent and
 revamp.nahidkomol.com keeps showing the last working version. Everything is
 reversible: every version is saved on GitHub.
 

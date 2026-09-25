@@ -7,7 +7,7 @@ import { profile } from "@/lib/career";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Published product marketing work — ranking articles, product documentation and landing page copy for FunnelKit, Themewinter, Appsero, FlyWP, HappyAddons and weDevs.",
+    "Published product marketing work: ranking articles, product documentation and landing page copy for FunnelKit, Themewinter, Appsero, FlyWP, HappyAddons and weDevs.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -24,7 +24,7 @@ export default function PortfolioPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">
               Ranking articles, product documentation, landing page copy and
-              positioning work — every link below is live and published under a
+              positioning work. Every link below is live and published under a
               client&apos;s brand.
             </p>
           </Reveal>
@@ -63,7 +63,7 @@ export default function PortfolioPage() {
 
       <section className="mx-auto max-w-5xl px-6 py-20">
         <Reveal>
-          <p className="label">Archive — weDevs, 2019–2024</p>
+          <p className="label">Archive · weDevs, 2019–2024</p>
           <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
             {archiveOnly.length} more published articles
           </h2>

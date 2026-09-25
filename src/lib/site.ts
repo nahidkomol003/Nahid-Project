@@ -2,7 +2,7 @@
 export const siteConfig = {
   name: "Nahid Komol",
   // Short line used as the default meta description and OG description.
-  description: "Product Marketer and GTM Strategist — 10+ years in SaaS and WordPress.",
+  description: "Product Marketer and GTM Strategist. 10+ years in SaaS and WordPress.",
   url: resolveSiteUrl(),
   locale: "en_US",
 } as const;
@@ -11,10 +11,10 @@ export const siteConfig = {
  * Works out the site's base URL with no configuration required.
  *
  * Order of preference:
- *   1. NEXT_PUBLIC_SITE_URL      — set this by hand once a real domain is attached
- *   2. Vercel's production URL   — provided automatically on Vercel
- *   3. Vercel's deployment URL   — the per-deployment preview address
- *   4. localhost                 — local development
+ *   1. NEXT_PUBLIC_SITE_URL      : set this by hand once a real domain is attached
+ *   2. Vercel's production URL   : provided automatically on Vercel
+ *   3. Vercel's deployment URL   : the per-deployment preview address
+ *   4. localhost                 : local development
  *
  * Every value is trimmed and checked for emptiness: an env var that exists but is
  * blank (easy to do in a dashboard form) must fall through, not produce "".

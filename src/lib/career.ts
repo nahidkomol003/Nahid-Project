@@ -1,6 +1,6 @@
 /**
  * Everything the homepage says about Nahid, in one place.
- * Edit here — the page reads from this file.
+ * Edit here: the page reads from this file.
  */
 
 export const profile = {
@@ -12,7 +12,7 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   linkedin: "https://linkedin.com/in/nahid-sharif",
   summary:
-    "Product marketer and GTM strategist with 10+ years in SaaS and WordPress. I own product positioning, drive organic growth, and run full-funnel execution across launches, SEO, content, and paid — turning technical features into narratives that convert.",
+    "Product marketer and GTM strategist with 10+ years in SaaS and WordPress. I own product positioning, drive organic growth, and run full-funnel execution across launches, SEO, content, and paid, turning technical features into narratives that convert.",
 };
 
 export const stats = [
@@ -24,7 +24,7 @@ export const stats = [
 
 export const aiSystems = {
   title: "AI-powered marketing systems",
-  lede: "Not prompts — orchestrated systems that replace hours of manual work with repeatable pipelines.",
+  lede: "Not prompts. Orchestrated systems that replace hours of manual work with repeatable pipelines.",
   items: [
     {
       title: "Agentic GPT & Claude workflows",
@@ -32,7 +32,7 @@ export const aiSystems = {
     },
     {
       title: "Automated technical SEO audits",
-      body: "Crawl analysis, content gap identification, and prioritized fix recommendations — a structured system replacing manual review.",
+      body: "Crawl analysis, content gap identification, and prioritized fix recommendations, a structured system replacing manual review.",
     },
     {
       title: "Full content production pipeline",
@@ -53,22 +53,22 @@ export const experience = [
   {
     role: "Sr. Marketing Manager",
     org: "Wealcoder",
-    meta: "On-site · Jul 2026 — Present",
+    meta: "On-site · Jul 2026–Present",
     current: true,
     points: [
-      "Own full marketing strategy across Animation Addons, BricksFly and MotionKit — SEO, content, social, email and paid.",
+      "Own full marketing strategy across Animation Addons, BricksFly and MotionKit: SEO, content, social, email and paid.",
       "Lead and grow the marketing team; set OKRs and task structures that keep execution aligned to business goals.",
-      "Drive roadmap marketing — launch timelines, feature messaging and GTM plans across all active products.",
+      "Drive roadmap marketing: launch timelines, feature messaging and GTM plans across all active products.",
       "Oversee Meta and Google Ads; track ROAS and optimize targeting and creative on performance data.",
     ],
   },
   {
     role: "Product Marketer",
     org: "ZOYEQ",
-    meta: "On-site · Mar 2025 — Jun 2026",
+    meta: "On-site · Mar 2025–Jun 2026",
     points: [
       "Led an end-to-end January campaign generating $100K in sales and engaging 2,000+ customers.",
-      "Owned product positioning and messaging — translating feature detail into value propositions that drive acquisition and retention.",
+      "Owned product positioning and messaging, translating feature detail into value propositions that drive acquisition and retention.",
       "Built and managed all website copy, landing pages and product content across every touchpoint.",
       "Built AI-powered content workflows that cut production time without losing output quality.",
     ],
@@ -76,7 +76,7 @@ export const experience = [
   {
     role: "Senior Content Marketer & Strategist",
     org: "FunnelKit",
-    meta: "Remote · 2024 — 2025",
+    meta: "Remote · 2024–2025",
     points: [
       "Grew blog traffic 25% in 4 months through SEO content on automation, funnels, WooCommerce and WordPress.",
       "Built topic clusters and topical authority maps that unlocked new long-tail rankings.",
@@ -86,7 +86,7 @@ export const experience = [
   {
     role: "Senior Content Marketer & Editor",
     org: "weDevs",
-    meta: "Hybrid · 2019 — 2024",
+    meta: "Hybrid · 2019–2024",
     points: [
       "Authored 700+ technical articles: 500+ ranked on Google, 20+ Featured Snippets captured.",
       "Grew domain authority to AS 36 with 7.2K monthly traffic (+19%) and 8.9K ranking keywords.",
@@ -97,7 +97,7 @@ export const experience = [
   {
     role: "Content Marketer & Technical SEO Executive",
     org: "Uttara Infotech",
-    meta: "In-house · 2015 — 2019",
+    meta: "In-house · 2015–2019",
     points: [
       "Managed technical SEO across 15+ client websites simultaneously.",
       "Generated ~25% of agency revenue from Facebook Ads in a single month.",
@@ -109,12 +109,12 @@ export const consulting = [
   {
     org: "Arraytics",
     kind: "WordPress & SaaS · Contract",
-    period: "Apr 2025 — Jan 2026",
+    period: "Apr 2025–Jan 2026",
     headline: "70% organic click growth",
     points: [
       "Grew monthly organic clicks 4.1K → 7K through SEO execution and SERP optimization.",
       "20+ blog posts drove 100% of the site's organic traffic; $1K direct revenue from a single launch post.",
-      "Led technical remediation for Themewinter — full Core Web Vitals pass from 2s+ load.",
+      "Led technical remediation for Themewinter: full Core Web Vitals pass from 2s+ load.",
     ],
   },
   {
@@ -124,13 +124,13 @@ export const consulting = [
     headline: "~50% organic click increase",
     points: [
       "Restructured topic clusters and mapped content to buyer intent stages.",
-      "Reduced technical SEO errors — crawl issues, broken links, indexability blockers.",
+      "Reduced technical SEO errors: crawl issues, broken links, indexability blockers.",
     ],
   },
   {
     org: "Egenslab",
     kind: "WordPress Plugins · Consulting",
-    period: "2025 — 2026",
+    period: "2025–2026",
     headline: "Positioning & content direction",
     points: [
       "Developed positioning, messaging and content direction for the plugin portfolio.",
@@ -142,10 +142,10 @@ export const consulting = [
 export const achievements = [
   "Led a $100K January sales campaign end-to-end, engaging 2,000+ customers",
   "Grew organic clicks ~70% (4.1K → 7K) at Arraytics",
-  "$1K from a single launch blog; $2K from a single content piece — direct attribution",
+  "$1K from a single launch blog; $2K from a single content piece, direct attribution",
   "Full Core Web Vitals pass for Themewinter, down from 2s+ page load",
   "500+ articles ranked, 20+ Featured Snippets, Employee of the Year",
-  "WordPress Community contributor — Patterns, Training, Photos, Translation",
+  "WordPress Community contributor: Patterns, Training, Photos, Translation",
 ];
 
 export const skills = [
@@ -178,6 +178,6 @@ export const skills = [
 export const education = {
   degree: "Bachelor of Science",
   school: "Dhaka College, Dhaka",
-  period: "2014 — 2018",
+  period: "2014–2018",
   languages: "Bangla (native) · English (bilingual) · Hindi & Urdu (conversational)",
 };

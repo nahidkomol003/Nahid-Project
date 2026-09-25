@@ -16,8 +16,8 @@ npm start          # serves the production build locally on :3000
 
 ## 2. Before deploying
 
-- [ ] `src/lib/site.ts` — real `name` and `description`
-- [ ] `src/app/sitemap.ts` — every route listed
+- [ ] `src/lib/site.ts`, real `name` and `description`
+- [ ] `src/app/sitemap.ts`. Every route listed
 - [ ] `src/app/favicon.ico` replaced
 - [ ] `npm run build` passes with no errors
 - [ ] `npm run lint` clean
@@ -31,11 +31,11 @@ git remote add origin git@github.com:<user>/<repo>.git
 git push -u origin main
 ```
 
-`.env.local` is gitignored — real values go in the host's dashboard, never in the repo.
+`.env.local` is gitignored, real values go in the host's dashboard, never in the repo.
 
-## 4. Deploy — pick one
+## 4. Deploy, pick one
 
-### Vercel (default for Next.js — SSR, ISR, image optimization all work)
+### Vercel (default for Next.js, SSR, ISR, image optimization all work)
 
 1. vercel.com → Add New → Project → import the repo.
 2. Framework preset: Next.js. Build command and output dir: leave as detected.
@@ -47,7 +47,7 @@ git push -u origin main
 6. At the registrar, point DNS at what Vercel shows:
    - apex `yourdomain.com` → A record `76.76.21.21`
    - `www` → CNAME `cname.vercel-dns.com`
-   (Use the exact values in Vercel's dialog — they change; do not trust these from memory.)
+   (Use the exact values in Vercel's dialog. They change; do not trust these from memory.)
 7. Wait for propagation (minutes to a few hours), confirm the SSL cert is issued, then
    set the redirect direction you want (apex → www, or www → apex). Pick one and keep it.
 
@@ -60,7 +60,7 @@ npm start            # or: pm2 start npm --name site -- start
 ```
 
 nginx proxies `:3000`, certbot issues the cert. Set `NEXT_PUBLIC_SITE_URL` and
-`NEXT_PUBLIC_SITE_INDEXABLE=true` in the process env — not in a committed file.
+`NEXT_PUBLIC_SITE_INDEXABLE=true` in the process env. Not in a committed file.
 
 ### Static host (only if the site stays fully static)
 
@@ -73,7 +73,7 @@ unless the site is genuinely static.
 - [ ] `https://yourdomain.com/robots.txt` allows crawling (not `Disallow: /`)
 - [ ] `https://yourdomain.com/sitemap.xml` lists real URLs on the live domain, not localhost
 - [ ] `curl -I https://yourdomain.com` → 200, and http → https redirects
-- [ ] One canonical host only — the other 301s to it
+- [ ] One canonical host only. The other 301s to it
 - [ ] Google Search Console: add the property, submit the sitemap
 - [ ] Analytics installed
 

@@ -451,7 +451,7 @@ export function HoverWorkList({ items }: { items: HoverItem[] }) {
 
   return (
     <div ref={scope} className="relative">
-      {/* Cursor-following thumbnail — desktop only, decorative. */}
+      {/* Cursor-following thumbnail: desktop only, decorative. */}
       <div
         ref={preview}
         aria-hidden="true"
@@ -503,6 +503,263 @@ export function HoverWorkList({ items }: { items: HoverItem[] }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Tilt card with a cursor-following spotlight
+ * ------------------------------------------------------------------ */
+
+/** Card that leans in 3D toward the cursor while a soft glow tracks it. */
+export function Tilt({
+  children,
+  className,
+  max = 7,
+}: {
+  children: ReactNode;
+  className?: string;
+  max?: number;
+}) {
+  const el = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const node = el.current;
+      if (!node || reduced()) return;
+
+      const move = (event: MouseEvent) => {
+        const box = node.getBoundingClientRect();
+        const px = (event.clientX - box.left) / box.width;
+        const py = (event.clientY - box.top) / box.height;
+
+        gsap.to(node, {
+          rotateY: (px - 0.5) * max * 2,
+          rotateX: (0.5 - py) * max * 2,
+          duration: 0.5,
+          ease: "power2.out",
+          transformPerspective: 800,
+        });
+        node.style.setProperty("--mx", `${px * 100}%`);
+        node.style.setProperty("--my", `${py * 100}%`);
+      };
+
+      const reset = () =>
+        gsap.to(node, {
+          rotateX: 0,
+          rotateY: 0,
+          duration: 0.9,
+          ease: "elastic.out(1, 0.5)",
+        });
+
+      node.addEventListener("mousemove", move);
+      node.addEventListener("mouseleave", reset);
+      return () => {
+        node.removeEventListener("mousemove", move);
+        node.removeEventListener("mouseleave", reset);
+      };
+    },
+    { scope: el },
+  );
+
+  return (
+    <div ref={el} className={className}>
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Accordion
+ * ------------------------------------------------------------------ */
+
+export type AccordionItem = {
+  title: string;
+  sub?: string;
+  body: string;
+  note?: string;
+  proof?: string;
+};
+
+/** Click-to-open list. Keeps long service copy readable on a phone. */
+export function Accordion({ items }: { items: AccordionItem[] }) {
+  const [open, setOpen] = useState<number | null>(0);
+  const panels = useRef<(HTMLDivElement | null)[]>([]);
+
+  useGSAP(
+    () => {
+      panels.current.forEach((panel, i) => {
+        if (!panel) return;
+        const isOpen = i === open;
+        const to = { height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 };
+        if (reduced()) {
+          gsap.set(panel, to);
+          return;
+        }
+        gsap.to(panel, { ...to, duration: 0.45, ease: "power3.inOut" });
+      });
+    },
+    { dependencies: [open] },
+  );
+
+  return (
+    <div className="border-t border-line">
+      {items.map((item, i) => {
+        const isOpen = i === open;
+        return (
+          <div key={item.title} className="border-b border-line">
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? null : i)}
+              className="group flex w-full items-start gap-5 py-6 text-left"
+            >
+              <span className="label mt-1.5 shrink-0 text-accent tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="flex-1">
+                <span className="block text-[18px] font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-[20px]">
+                  {item.title}
+                </span>
+                {item.sub && (
+                  <span className="mt-1.5 block text-[15px] text-muted">
+                    {item.sub}
+                  </span>
+                )}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`mt-1 shrink-0 text-[22px] leading-none text-faint transition-transform duration-300 ${
+                  isOpen ? "rotate-45" : ""
+                }`}
+              >
+                +
+              </span>
+            </button>
+
+            <div
+              ref={(node) => {
+                panels.current[i] = node;
+              }}
+              style={{ height: 0, opacity: 0, overflow: "hidden" }}
+            >
+              <div className="pb-7 pl-[46px] pr-8">
+                <p className="max-w-2xl text-[15.5px] leading-relaxed text-muted">
+                  {item.body}
+                </p>
+                {item.note && (
+                  <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-muted">
+                    {item.note}
+                  </p>
+                )}
+                {item.proof && (
+                  <p className="label mt-5 text-accent">{item.proof}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Scroll-drawn rule
+ * ------------------------------------------------------------------ */
+
+/** Thin line that fills as the section scrolls past. */
+export function DrawLine({ className }: { className?: string }) {
+  const el = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const node = el.current;
+      if (!node) return;
+      if (reduced()) {
+        gsap.set(node, { scaleX: 1 });
+        return;
+      }
+      gsap.fromTo(
+        node,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          transformOrigin: "left center",
+          scrollTrigger: {
+            trigger: node,
+            start: "top 85%",
+            end: "bottom 45%",
+            scrub: 0.6,
+          },
+        },
+      );
+    },
+    { scope: el },
+  );
+
+  return <div ref={el} className={className} />;
+}
+
+/* ------------------------------------------------------------------ *
+ * Floating contact bar
+ * ------------------------------------------------------------------ */
+
+/** Call and WhatsApp buttons that slide in once the hero is out of view. */
+export function FloatingContact({
+  phoneDial,
+  phoneLabel,
+  whatsapp,
+  callText,
+  whatsappText,
+}: {
+  phoneDial: string;
+  phoneLabel: string;
+  whatsapp: string;
+  callText: string;
+  whatsappText: string;
+}) {
+  const el = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const node = el.current;
+      if (!node) return;
+
+      gsap.set(node, { yPercent: 130, opacity: 0 });
+      gsap.to(node, {
+        yPercent: 0,
+        opacity: 1,
+        duration: reduced() ? 0 : 0.6,
+        ease: "power3.out",
+        scrollTrigger: { trigger: document.body, start: "top -70%", toggleActions: "play none none reverse" },
+      });
+    },
+    { scope: el },
+  );
+
+  return (
+    <div
+      ref={el}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur sm:inset-x-auto sm:bottom-6 sm:right-6 sm:rounded-full sm:border sm:px-3 sm:py-3"
+    >
+      <div className="mx-auto flex max-w-lg items-center gap-2.5">
+        <a
+          href={`tel:${phoneDial}`}
+          className="flex-1 rounded-full bg-ink px-5 py-3 text-center text-[14px] font-medium text-paper transition-opacity hover:opacity-85 sm:flex-none"
+        >
+          {callText} {phoneLabel}
+        </a>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 rounded-full border border-line px-5 py-3 text-center text-[14px] font-medium transition-colors hover:border-ink sm:flex-none"
+        >
+          {whatsappText}
+        </a>
+      </div>
     </div>
   );
 }

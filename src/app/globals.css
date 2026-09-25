@@ -38,13 +38,13 @@
   --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-archivo);
+  --font-display: var(--font-archivo), var(--font-bengali);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-bengali), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -74,7 +74,7 @@ body {
 
 /* Small caps label used for eyebrows and metadata throughout the site. */
 .label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), var(--font-bengali), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -154,7 +154,7 @@ body {
 }
 
 .prose code {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), var(--font-bengali), ui-monospace, monospace;
   font-size: 0.87em;
   background: var(--sunk);
   padding: 2px 5px;
@@ -216,4 +216,76 @@ body {
   border-radius: 4px;
   text-decoration: none;
   font-weight: 550;
+}
+
+/* ------------------------------------------------------------------ *
+ * Digital services page
+ * Same brand, its own palette, so it reads as a separate destination
+ * from the portfolio rather than another page of the same site.
+ * ------------------------------------------------------------------ */
+.bd-theme {
+  --paper: #fdfcf7;
+  --surface: #ffffff;
+  --sunk: #f2efe5;
+  --ink: #12150f;
+  --muted: #5a5f52;
+  --faint: #8b9080;
+  --line: #e2ddcd;
+  --accent: #0b7a4b;
+  --accent-ink: #ffffff;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bd-theme {
+    --paper: #0a0e0b;
+    --surface: #111713;
+    --sunk: #161e18;
+    --ink: #eaf0ea;
+    --muted: #9fa89e;
+    --faint: #6f7a70;
+    --line: #22302a;
+    --accent: #4ade9f;
+    --accent-ink: #07130d;
+  }
+}
+
+/* Inverted band used for the services hero. */
+.bd-invert {
+  --paper: #12150f;
+  --surface: #1a1e16;
+  --ink: #f6f7f2;
+  --muted: #b3b9ab;
+  --faint: #868d7e;
+  --line: #2b3128;
+  --accent: #6ee7a8;
+  --accent-ink: #0b0e08;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Glow that follows the cursor across a card. Tilt sets --mx / --my. */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 70%
+  );
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Bangla runs taller than Latin, so give it a little more room. */
+.bn {
+  font-family: var(--font-bengali), var(--font-geist-sans), sans-serif;
+  line-height: 1.85;
 }

@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <p className="text-[14px] font-medium">{profile.name}</p>
           <p className="mt-1 text-[13px] text-muted">
-            {profile.role} — {profile.location}
+            {profile.role} · {profile.location}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-[13px] text-muted">

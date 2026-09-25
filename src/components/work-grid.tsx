@@ -12,7 +12,7 @@ export function WorkCard({ item, priority = false }: { item: WorkItem; priority?
       <div className="overflow-hidden rounded-lg border border-line bg-sunk">
         <Image
           src={item.image}
-          alt={`${item.brand} — ${item.title}`}
+          alt={`${item.brand}: ${item.title}`}
           width={1200}
           height={630}
           priority={priority}

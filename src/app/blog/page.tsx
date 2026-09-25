@@ -34,7 +34,7 @@ export default async function BlogIndex() {
           Notes from the practice
         </h1>
         <p className="mt-4 text-[17px] leading-relaxed text-muted">
-          Product marketing, GTM strategy, SEO and AI search — written from
+          Product marketing, GTM strategy, SEO and AI search, written from
           campaigns I&apos;ve actually run, not theory.
         </p>
       </header>

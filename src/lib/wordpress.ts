@@ -2,7 +2,7 @@
  * Posts are read from files in src/content/posts, imported out of WordPress.
  *
  * This used to call the live WordPress REST API. That made every build depend
- * on nahidkomol.com being reachable — and when the host turned on bot
+ * on nahidkomol.com being reachable, and when the host turned on bot
  * protection, builds silently produced a blog of 404 pages. The content now
  * lives in this repo, so the site builds whether WordPress is up or not.
  *
@@ -49,7 +49,7 @@ export function toPlainText(html: string): string {
     .replace(/&#8217;|&#039;|&#8216;/g, "’")
     .replace(/&#8220;|&#8221;/g, '"')
     .replace(/&#8211;/g, "–")
-    .replace(/&#8212;/g, "—")
+    .replace(/&#8212;/g, ",")
     .replace(/&#038;|&amp;/g, "&")
     .replace(/&nbsp;/g, " ")
     .replace(/&hellip;/g, "…")
