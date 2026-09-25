@@ -1,3 +1,5 @@
+import { library } from "./library";
+
 /**
  * Published work samples. Preview images are stored in /public/work so the site
  * never depends on another company's server staying up.
@@ -148,6 +150,20 @@ export const productWork: WorkItem[] = [
     image: "/work/19.png",
     kind: "Positioning",
   },
+  {
+    brand: "MotionKit",
+    title: "GSAP animation plugin for WordPress: full site copy",
+    url: "https://motionkit.io/",
+    image: "/work/brand/motionkit.jpg",
+    kind: "Product site",
+  },
+  {
+    brand: "BricksFly",
+    title: "Complete Bricks Builder toolkit: full site copy",
+    url: "https://bricksfly.com/",
+    image: "/work/brand/bricksfly.jpg",
+    kind: "Product site",
+  },
 ];
 
 export const archive = {
@@ -202,5 +218,13 @@ const featuredUrls = new Set([...writing, ...productWork].map((item) => item.url
 export const archiveOnly = wedevsArchive.filter((item) => !featuredUrls.has(item.url));
 
 export const totalPieces = new Set(
-  [...writing, ...productWork, ...wedevsArchive].map((item) => item.url),
+  [...writing, ...productWork, ...wedevsArchive, ...library].map((item) => item.url),
 ).size;
+
+/** Distinct client brands represented across every published piece. */
+export const brandCount = new Set([
+  ...writing.map((item) => item.brand),
+  ...productWork.map((item) => item.brand),
+  ...library.map((item) => item.brand),
+  "weDevs",
+]).size;

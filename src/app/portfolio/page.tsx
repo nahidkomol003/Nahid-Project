@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Reveal, RevealGroup } from "@/components/motion";
 import { ArchiveCard, WorkCard } from "@/components/work-grid";
-import { archiveOnly, productWork, totalPieces, writing } from "@/lib/work";
+import { WorkLibrary } from "@/components/work-library";
+import { library, libraryBrands, libraryCount } from "@/lib/library";
+import { archiveOnly, brandCount, productWork, totalPieces, writing } from "@/lib/work";
 import { profile } from "@/lib/career";
 
 export const metadata: Metadata = {
@@ -20,7 +22,9 @@ export default function PortfolioPage() {
             <p className="label">Portfolio</p>
             <h1 className="mt-5 max-w-3xl text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[52px]">
               {totalPieces} published pieces across{" "}
-              <span className="text-accent">10 SaaS and WordPress brands.</span>
+              <span className="text-accent">
+                {brandCount} SaaS and WordPress brands.
+              </span>
             </h1>
             <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">
               Ranking articles, product documentation, landing page copy and
@@ -81,6 +85,22 @@ export default function PortfolioPage() {
             <ArchiveCard key={item.url} item={item} />
           ))}
         </RevealGroup>
+      </section>
+
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <Reveal>
+            <p className="label">Published library</p>
+            <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.02em] sm:text-[34px]">
+              {libraryCount} more pieces across {libraryBrands.length} brands
+            </h2>
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">
+              Every article, tutorial and product page written under a client
+              brand. Filter by brand, or open any piece to read it live.
+            </p>
+          </Reveal>
+          <WorkLibrary items={library} brands={libraryBrands} />
+        </div>
       </section>
 
       <section className="border-t border-line">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { profile } from "@/lib/career";
 
 export function SiteFooter() {
@@ -6,7 +7,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[14px] font-medium">{profile.name}</p>
+          <Logo />
           <p className="mt-1 text-[13px] text-muted">
             {profile.role} · {profile.location}
           </p>

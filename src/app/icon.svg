@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nahid Komol">
+  <rect width="64" height="64" rx="15" fill="#2743e3"/>
+  <g fill="#ffffff">
+    <rect x="17" y="16" width="6.5" height="32" rx="1.5"/>
+    <rect x="40.5" y="16" width="6.5" height="32" rx="1.5"/>
+    <path d="M23.5 16h4.2l19.3 31.3v.7h-4.2L23.5 17.4z"/>
+  </g>
+</svg>

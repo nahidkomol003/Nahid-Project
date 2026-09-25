@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -10,9 +11,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-5">
-        <Link href="/" className="text-[15px] font-semibold tracking-tight">
-          Nahid Komol
-        </Link>
+        <Logo />
         <nav className="flex items-center gap-7 text-[14px]">
           {nav.map((item) => (
             <Link
