@@ -4,9 +4,11 @@ You need three words. That's it.
 
 | Type this | What happens |
 |---|---|
-| `npm run dev` | The site opens on your Mac at http://localhost:3000. Only you can see it. |
-| `stage` | Your team sees the update at the staging link, about a minute later. |
-| `golive` | The public site updates, about a minute later. |
+| `npm run dev` | The site opens on your Mac at http://localhost:3001. Only you can see it. |
+| `stage` | Publishes to https://revamp.nahidkomol.com, about a minute later. |
+
+That's it. `stage` is the only command you need — it saves your work, checks the
+site builds, and publishes to revamp.nahidkomol.com in one step.
 
 Type them inside the project folder. Every project works the same way.
 
@@ -21,28 +23,23 @@ cd ~/Sites/<project-name>
 npm run dev
 ```
 
-Leave that running. Open http://localhost:3000 in your browser. Every time you (or Claude)
+Leave that running. Open http://localhost:3001 in your browser. Every time you (or Claude)
 change something, the browser updates by itself. Nobody else can see any of this.
 
-When it looks good and you want the team to see it:
+When it looks good and you want it published:
 
 ```
 stage
 ```
 
-When the team has approved it and you want the world to see it:
-
-```
-golive
-```
-
-`golive` asks you to type `yes` first. Nothing goes public by accident.
+That's the whole thing. It refuses to publish if the site is broken, so you
+can't accidentally put a broken page on revamp.nahidkomol.com.
 
 ---
 
 ## The safety net
 
-`stage` and `golive` both test the site before sending anything.
+`stage` tests the site before sending anything.
 
 If the site is broken, **nothing gets sent**, and you'll see a message like:
 
@@ -64,7 +61,7 @@ new-site "Project Name"
 ```
 
 That creates the folder, sets up everything in this file, and makes a private GitHub repo.
-It finishes by printing a 4-step Vercel setup — do those once, then it's `stage` and `golive`
+It finishes by printing a 4-step Vercel setup — do those once, then it's `stage`
 forever.
 
 ---
@@ -81,15 +78,16 @@ forever.
 | push | Upload your save points so the website updates. |
 | repo | The folder of your project, backed up on GitHub. |
 | build | A test that the site works. Runs automatically before anything is sent. |
-| deploy | Putting the site on the internet. Happens automatically after `stage` or `golive`. |
+| deploy | Putting the site on the internet. Happens automatically after `stage`. |
 
 ---
 
 ## When something feels wrong
 
-You cannot break the live site by typing the wrong thing. `golive` is the only command that
-touches it, and it asks for confirmation. Everything else is reversible — every version is
-saved on GitHub.
+You cannot break the live site by typing the wrong thing. `stage` tests the site before
+it publishes anything — if the site is broken, nothing is sent and
+revamp.nahidkomol.com keeps showing the last working version. Everything is
+reversible: every version is saved on GitHub.
 
 If you're stuck, tell Claude what you typed and what it said back.
 
