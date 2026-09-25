@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -41,7 +42,8 @@ export default async function ProductThinkingPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.28] [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_30%,black,transparent)]"
         />
-        <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-20 sm:pt-28">
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-20 sm:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
+          <div>
           <Reveal>
             <p className="label text-accent">{intro.eyebrow}</p>
           </Reveal>
@@ -82,6 +84,23 @@ export default async function ProductThinkingPage() {
 
           <Reveal delay={0.75}>
             <p className="label mt-12">{intro.meta}</p>
+          </Reveal>
+          </div>
+
+          <Reveal delay={0.4}>
+            <div className="mx-auto max-w-[320px] lg:max-w-none">
+              <div className="overflow-hidden rounded-2xl border border-line">
+                <Image
+                  src="/me/portrait.jpg"
+                  alt="Nahid Komol"
+                  width={900}
+                  height={1199}
+                  priority
+                  sizes="(max-width: 1024px) 320px, 34vw"
+                  className="thinking-portrait w-full object-cover"
+                />
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
