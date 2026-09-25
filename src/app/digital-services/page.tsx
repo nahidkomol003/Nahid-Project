@@ -4,12 +4,11 @@ import {
   Counter,
   DrawLine,
   FloatingContact,
+  LineHeading,
   Magnetic,
   Marquee,
   Reveal,
   RevealGroup,
-  SplitHeading,
-  SplitLines,
   Tilt,
 } from "@/components/motion";
 
@@ -20,188 +19,159 @@ const WHATSAPP = "https://wa.me/8801677006473";
 const EMAIL = "nahidsharif626@gmail.com";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Services for Bangladeshi Businesses",
+  title: "ডিজিটাল মার্কেটিং সার্ভিস",
   description:
-    "SEO, content, Facebook and Google Ads for Bangladeshi SaaS, WordPress and eCommerce brands. Run by a practitioner with 10+ years and 500+ ranked articles. Bangla or English.",
+    "এসইও, কনটেন্ট, ফেসবুক ও গুগল অ্যাডস। ১০ বছরের বেশি সময় ধরে SaaS, WordPress আর ই-কমার্স ব্র্যান্ডের মার্কেটিং করছি। কথা বলুন বাংলায়।",
   // Kept out of search deliberately. robots.ts also disallows this path, so the
   // page stays private even once the site as a whole becomes indexable.
   robots: { index: false, follow: false, nocache: true },
 };
 
 const proof = [
-  { value: 100, prefix: "$", suffix: "K", label: "Sales from one campaign I ran", bn: "একটি ক্যাম্পেইন থেকে" },
-  { value: 70, suffix: "%", label: "More Google clicks (4.1K to 7K)", bn: "গুগল ক্লিক বেড়েছে" },
-  { value: 500, suffix: "+", label: "Articles ranked on Google", bn: "আর্টিকেল গুগলে র‍্যাঙ্ক করেছে" },
-  { value: 10, suffix: "+", label: "Years doing this work", bn: "বছরের অভিজ্ঞতা" },
+  { value: 100, prefix: "$", suffix: "K", label: "একটা ক্যাম্পেইন থেকে বিক্রি" },
+  { value: 70, suffix: "%", label: "গুগল ক্লিক বেড়েছে, ৪.১ হাজার থেকে ৭ হাজার" },
+  { value: 500, suffix: "+", label: "লেখা গুগলের প্রথম পাতায় আছে" },
+  { value: 10, suffix: "+", label: "বছর ধরে এই কাজটাই করছি" },
 ];
 
 const ticker = [
   "এসইও",
-  "SEO",
-  "ফেসবুক অ্যাডস",
-  "Google Ads",
   "কনটেন্ট",
-  "Positioning",
+  "ফেসবুক অ্যাডস",
+  "গুগল অ্যাডস",
+  "পজিশনিং",
   "রিপোর্টিং",
-  "AI Systems",
+  "এআই সিস্টেম",
 ];
 
 const services = [
   {
-    title: "SEO that still works in the AI age",
-    sub: "গুগল আর এআই, দুই জায়গাতেই যেন আপনাকে খুঁজে পায়",
-    body: "Google is not the only place people search now. They ask ChatGPT, Gemini and Perplexity too. I fix the technical problems on your site, then build content in groups around what buyers actually type, so you get found in both places.",
-    note: "শুধু গুগল নয়, এখন মানুষ চ্যাটজিপিটি আর জেমিনিতেও খোঁজে। আপনার সাইটের টেকনিক্যাল সমস্যা ঠিক করে এমনভাবে কনটেন্ট সাজাই, যাতে দুই জায়গাতেই আপনার নাম আসে।",
-    proof: "20+ featured snippets captured",
+    title: "এসইও, যেটা এআইয়ের যুগেও কাজ করে",
+    body: "মানুষ এখন আর শুধু গুগলে খোঁজে না। চ্যাটজিপিটি, জেমিনি, পারপ্লেক্সিটিতেও জিজ্ঞেস করে। আমি প্রথমে সাইটের টেকনিক্যাল সমস্যাগুলো ঠিক করি, তারপর ক্রেতা আসলে যা লিখে খোঁজে সেই অনুযায়ী কনটেন্ট সাজাই। ফলে দুই জায়গাতেই আপনার নাম আসে।",
+    proof: "২০টির বেশি লেখা গুগলের ফিচার্ড স্নিপেটে",
   },
   {
-    title: "Content that sells, not content that fills a blog",
-    sub: "ব্লগ ভরানোর জন্য নয়, বিক্রির জন্য লেখা",
-    body: "Most blogs fail because nobody decided who the post is for or what it should make the reader do. I plan the topics around your buyer, write the briefs, and set a calendar your team can actually keep up with.",
-    note: "বেশিরভাগ ব্লগ কাজ করে না, কারণ কার জন্য লেখা হচ্ছে সেটাই ঠিক করা হয় না। আমি ক্রেতার কথা ভেবে টপিক ঠিক করি এবং এমন একটা রুটিন দিই যেটা আপনার টিম সত্যিই চালাতে পারবে।",
-    proof: "700+ articles published, 500+ ranked",
+    title: "ব্লগ ভরানোর জন্য নয়, বিক্রির জন্য কনটেন্ট",
+    body: "বেশিরভাগ ব্লগ কাজ করে না, কারণ লেখার আগে কেউ ঠিক করে না এটা কার জন্য আর পড়ার পর মানুষ কী করবে। আমি আপনার ক্রেতার কথা ভেবে টপিক ঠিক করি, লেখার গাইডলাইন বানিয়ে দিই, আর এমন একটা রুটিন করি যেটা আপনার টিম সত্যিই চালিয়ে যেতে পারবে।",
+    proof: "৭০০+ লেখা প্রকাশিত, ৫০০+ র‍্যাঙ্ক করেছে",
   },
   {
-    title: "Facebook and Google Ads with proper tracking",
-    sub: "টাকা কোথায় যাচ্ছে, সেটা স্পষ্ট দেখতে পাবেন",
-    body: "Boosting a post is not advertising. I build the campaign structure, set the audiences, write the creative, and wire up tracking so you can see what each taka brought back.",
-    note: "পোস্ট বুস্ট করা আর অ্যাড চালানো এক জিনিস নয়। ক্যাম্পেইন স্ট্রাকচার, অডিয়েন্স, ক্রিয়েটিভ আর ট্র্যাকিং, সব ঠিকভাবে সাজিয়ে দিই। কোন টাকা থেকে কত ফিরল, দেখতে পাবেন।",
-    proof: "25% of an agency's monthly revenue from Facebook Ads",
+    title: "ফেসবুক আর গুগল অ্যাডস, ঠিকমতো হিসাব রেখে",
+    body: "পোস্ট বুস্ট করা আর অ্যাড চালানো এক জিনিস না। ক্যাম্পেইন কীভাবে সাজানো হবে, কাকে দেখানো হবে, কী ছবি আর লেখা যাবে, সব ঠিক করে দিই। সাথে ট্র্যাকিং বসাই, যাতে কোন টাকা থেকে কত ফিরে এল সেটা আপনি নিজেই দেখতে পান।",
+    proof: "এক মাসে এজেন্সির ২৫% আয় শুধু ফেসবুক অ্যাডস থেকে",
   },
   {
-    title: "Positioning and messaging",
-    sub: "আপনাকে কেন বেছে নেবে, সেই উত্তরটা",
-    body: "Somebody is cheaper than you. Always. So the real question is why a customer should pick you anyway. We answer that in plain words your website and your sales team can both use.",
-    note: "আপনার চেয়ে কমদামে কেউ না কেউ দেবেই। তাহলে ক্রেতা আপনাকে কেন নেবে? এই উত্তরটা এমন সহজ ভাষায় বের করি, যা ওয়েবসাইট আর সেলস টিম দুই জায়গাতেই কাজে লাগে।",
-    proof: "Full GTM ownership at 3 SaaS companies",
+    title: "আপনাকে কেন বেছে নেবে, সেই উত্তরটা",
+    body: "আপনার চেয়ে কম দামে কেউ না কেউ দেবেই। তাহলে ক্রেতা আপনাকেই কেন নেবে? এই উত্তরটা এমন সহজ কথায় বের করি, যেটা আপনার ওয়েবসাইটেও লেখা যায়, আবার সেলস টিমও ফোনে বলতে পারে।",
+    proof: "৩টি SaaS কোম্পানির পুরো মার্কেটিং সামলেছি",
   },
   {
-    title: "Reports you can read without a data person",
-    sub: "সহজ ভাষায় রিপোর্ট, প্রতি মাসে",
-    body: "GA4 and Search Console set up correctly, then one monthly report that says what worked, what did not, and what we do next. No dashboard full of numbers nobody acts on.",
-    note: "জিএ৪ আর সার্চ কনসোল ঠিকভাবে বসিয়ে দিই। এরপর প্রতি মাসে একটা রিপোর্ট, কী কাজ করেছে আর পরের মাসে কী করব, সেটা পরিষ্কার লেখা থাকবে।",
-    proof: "GA4 and GSC wired into AI workflows",
+    title: "রিপোর্ট, যেটা বুঝতে আলাদা লোক লাগবে না",
+    body: "গুগল অ্যানালিটিক্স আর সার্চ কনসোল ঠিকভাবে বসিয়ে দিই। তারপর মাসে একটা রিপোর্ট, কোনটা কাজ করেছে, কোনটা করেনি, আর পরের মাসে কী করব। সংখ্যায় ভরা ড্যাশবোর্ড দিই না, যেটা কেউ খুলেও দেখে না।",
+    proof: "অ্যানালিটিক্সের ডেটা সরাসরি এআই ওয়ার্কফ্লোতে",
   },
   {
-    title: "AI systems for your marketing team",
-    sub: "এআই দিয়ে টিমের কাজ দ্রুত করা",
-    body: "Not prompts. Working pipelines that do the boring part: site audits, keyword grouping, competitor tracking, first drafts. The same systems I use every day, set up inside your team.",
-    note: "শুধু প্রম্পট নয়। সাইট অডিট, কিওয়ার্ড গ্রুপিং, কম্পিটিটর ট্র্যাকিং আর প্রথম ড্রাফট, এই একঘেয়ে কাজগুলো অটোমেট করে দিই। যেগুলো আমি নিজেই প্রতিদিন ব্যবহার করি।",
-    proof: "Agentic GPT and Claude systems in production",
+    title: "টিমের কাজ দ্রুত করার এআই সিস্টেম",
+    body: "শুধু প্রম্পট লিখে দেওয়া না। সাইট অডিট, কিওয়ার্ড সাজানো, প্রতিযোগীদের উপর নজর রাখা, প্রথম ড্রাফট তৈরি, এই একঘেয়ে কাজগুলো অটোমেট করে দিই। যেগুলো আমি নিজে প্রতিদিন ব্যবহার করি, সেগুলোই আপনার টিমের ভেতর বসিয়ে দিই।",
+    proof: "এজেন্টিক জিপিটি ও ক্লডে চলা সিস্টেম",
   },
 ];
 
 const audience = [
-  {
-    en: "SaaS and WordPress product companies selling worldwide from Dhaka",
-    bn: "ঢাকায় বসে বিদেশে প্রোডাক্ট বিক্রি করেন",
-  },
-  {
-    en: "eCommerce and F-commerce brands past the guesswork stage",
-    bn: "ই-কমার্স ও এফ-কমার্স, যারা অনুমানে চালানো বন্ধ করতে চান",
-  },
-  {
-    en: "Agencies that need a senior strategist without a senior salary",
-    bn: "এজেন্সি, যাদের সিনিয়র স্ট্র্যাটেজিস্ট দরকার",
-  },
-  {
-    en: "Founders doing their own marketing who want a system, not more tips",
-    bn: "ফাউন্ডার, যিনি নিজেই মার্কেটিং করছেন এবং একটা সিস্টেম চান",
-  },
+  "ঢাকায় বসে যারা বিদেশে SaaS বা WordPress প্রোডাক্ট বিক্রি করেন",
+  "ই-কমার্স আর এফ-কমার্স ব্র্যান্ড, যারা আন্দাজে চালানো বন্ধ করতে চান",
+  "এজেন্সি, যাদের একজন সিনিয়র স্ট্র্যাটেজিস্ট দরকার",
+  "ফাউন্ডার, যিনি নিজেই মার্কেটিং করছেন আর একটা গোছানো সিস্টেম চান",
 ];
 
 const work = [
   {
     org: "Arraytics",
-    kind: "WordPress and SaaS",
-    stage: "Growth",
-    metric: "70% more organic clicks",
+    kind: "WordPress ও SaaS",
+    stage: "গ্রোথ",
+    metric: "৭০% বেশি অর্গানিক ক্লিক",
     detail:
-      "Monthly clicks went from 4.1K to 7K. Twenty blog posts brought all of the site's organic traffic, and one launch post alone returned $1K in direct sales.",
+      "মাসিক ক্লিক ৪.১ হাজার থেকে ৭ হাজারে গেছে। ২০টা লেখা থেকেই সাইটের পুরো অর্গানিক ট্রাফিক এসেছে, আর একটা লঞ্চ পোস্ট থেকেই সরাসরি ১ হাজার ডলারের বিক্রি।",
   },
   {
     org: "Shopidevs",
-    kind: "Shopify apps",
-    stage: "Growth",
-    metric: "About 50% more organic clicks",
+    kind: "শপিফাই অ্যাপ",
+    stage: "গ্রোথ",
+    metric: "প্রায় ৫০% বেশি অর্গানিক ক্লিক",
     detail:
-      "Rebuilt the content around what buyers search at each stage, then cleared the technical errors that were blocking Google from crawling the site properly.",
+      "ক্রেতা কোন ধাপে কী খোঁজে, সেই অনুযায়ী পুরো কনটেন্ট নতুন করে সাজিয়েছি। সাথে যেসব টেকনিক্যাল সমস্যায় গুগল সাইটটা ঠিকমতো পড়তে পারছিল না, সেগুলো ঠিক করেছি।",
   },
   {
     org: "ZOYEQ",
-    kind: "eCommerce platform",
-    stage: "Growth",
-    metric: "$100K campaign",
+    kind: "ই-কমার্স প্ল্যাটফর্ম",
+    stage: "গ্রোথ",
+    metric: "১ লাখ ডলারের ক্যাম্পেইন",
     detail:
-      "Ran one January campaign end to end, from offer and messaging to landing pages and ads. It engaged more than 2,000 customers.",
+      "জানুয়ারির একটা ক্যাম্পেইন শুরু থেকে শেষ পর্যন্ত আমি চালিয়েছি। অফার ঠিক করা, কী বলা হবে সেটা লেখা, ল্যান্ডিং পেজ, অ্যাডস, সব। দুই হাজারের বেশি ক্রেতা এতে যুক্ত হয়েছে।",
   },
   {
     org: "AI Seen",
-    kind: "AI visibility SaaS",
-    stage: "Launch strategy",
-    metric: "Go-to-market built from zero",
+    kind: "এআই ভিজিবিলিটি SaaS",
+    stage: "লঞ্চ স্ট্র্যাটেজি",
+    metric: "শূন্য থেকে পুরো গো-টু-মার্কেট প্ল্যান",
     detail:
-      "Defined the buyer, the positioning against competing tools, and the content plan for getting an AI-visibility product cited inside AI answers. Delivered as a full GTM and action plan.",
+      "ক্রেতা কে, প্রতিযোগীদের তুলনায় নিজেদের কোথায় বসাবে, আর এআইয়ের উত্তরে নিজেদের নাম আনতে কী কনটেন্ট লাগবে, সবটা ঠিক করে দিয়েছি। পুরোটাই একটা লিখিত প্ল্যান হিসেবে দেওয়া।",
   },
   {
     org: "App Guard",
-    kind: "Security SaaS",
-    stage: "Launch strategy",
-    metric: "Positioning and first offer",
+    kind: "সিকিউরিটি SaaS",
+    stage: "লঞ্চ স্ট্র্যাটেজি",
+    metric: "পজিশনিং আর প্রথম অফার",
     detail:
-      "Pre-launch product with no category to sit in. I set the positioning, decided which side of the market to sell to first, and designed the paid pilot offer and pricing it goes to market with.",
+      "প্রোডাক্ট তখনো বাজারে আসেনি, নিজেদের কোন ক্যাটাগরিতে ফেলবে সেটাও ঠিক ছিল না। আমি পজিশনিং ঠিক করেছি, কোন পক্ষের কাছে আগে বিক্রি করবে সেটা ঠিক করেছি, আর প্রথম পেইড পাইলট অফার আর তার দাম সাজিয়ে দিয়েছি।",
   },
 ];
 
 const steps = [
   {
-    step: "01",
-    title: "We talk",
-    bn: "প্রথমে কথা বলি",
-    body: "Twenty minutes on the phone. You tell me what is not working. No slides, no sales pitch.",
+    step: "০১",
+    title: "আগে কথা বলি",
+    body: "২০ মিনিটের একটা ফোন কল। আপনি বলবেন কোথায় আটকে আছেন। কোনো স্লাইড নেই, বিক্রির চাপ নেই।",
   },
   {
-    step: "02",
-    title: "I audit",
-    bn: "সব দেখে নিই",
-    body: "Your site, rankings, content, ads and analytics. Then I tell you plainly what is broken and what is worth keeping.",
+    step: "০২",
+    title: "সব দেখে নিই",
+    body: "আপনার সাইট, র‍্যাঙ্কিং, কনটেন্ট, অ্যাডস আর অ্যানালিটিক্স। তারপর সোজা কথায় বলি কোনটা নষ্ট আর কোনটা রেখে দেওয়া যায়।",
   },
   {
-    step: "03",
-    title: "We fix, in order",
-    bn: "একটা একটা করে ঠিক করি",
-    body: "A list sorted by what pays back first. I do the work, or I direct your team through it.",
+    step: "০৩",
+    title: "একটা একটা করে ঠিক করি",
+    body: "কোন কাজটা আগে টাকা ফিরিয়ে আনবে, সেই অনুযায়ী তালিকা সাজাই। কাজটা আমি করি, অথবা আপনার টিমকে দিয়ে করাই।",
   },
   {
-    step: "04",
-    title: "You see the numbers",
-    bn: "প্রতি মাসে হিসাব",
-    body: "One monthly report against the goals we set at the start. Plain language, no jargon.",
+    step: "০৪",
+    title: "হিসাব আপনি দেখবেন",
+    body: "শুরুতে যে লক্ষ্য ঠিক করেছিলাম, তার সাথে মিলিয়ে প্রতি মাসে একটা রিপোর্ট। সহজ বাংলায়, কঠিন শব্দ ছাড়া।",
   },
 ];
 
 const faqs = [
   {
     q: "খরচ কত পড়বে?",
-    a: "কাজের পরিমাণের উপর নির্ভর করে। আগে আপনার সমস্যা শুনি, তারপর কী কী লাগবে সেটা বলে একটা পরিষ্কার প্রস্তাব দিই। ফোনে কথা বলতে কোনো খরচ নেই।",
+    a: "কাজের পরিমাণের উপর নির্ভর করে। আগে আপনার সমস্যাটা শুনি, তারপর কী কী লাগবে সেটা বলে একটা পরিষ্কার প্রস্তাব দিই। প্রথম কথা বলায় কোনো খরচ নেই।",
   },
   {
-    q: "রেজাল্ট পেতে কত সময় লাগে?",
-    a: "অ্যাডস থেকে ফল কয়েক সপ্তাহেই দেখা যায়। এসইও আর কনটেন্টে সাধারণত ৩ থেকে ৬ মাস লাগে। কেউ এর চেয়ে কম সময়ের গ্যারান্টি দিলে সেটা বিশ্বাস করবেন না।",
+    q: "ফল পেতে কত সময় লাগে?",
+    a: "অ্যাডসের ফল কয়েক সপ্তাহেই দেখা যায়। এসইও আর কনটেন্টে সাধারণত ৩ থেকে ৬ মাস লাগে। কেউ এর চেয়ে কম সময়ে নিশ্চয়তা দিলে সেটা বিশ্বাস করবেন না।",
   },
   {
     q: "ছোট ব্যবসার সাথে কাজ করেন?",
-    a: "করি, যদি আপনি সিস্টেম বানাতে আগ্রহী হন। সবচেয়ে সস্তা প্যাকেজ খুঁজলে আমি ঠিক লোক নই।",
+    a: "করি, যদি আপনি একটা সিস্টেম দাঁড় করাতে আগ্রহী হন। তবে সবচেয়ে সস্তা প্যাকেজ খুঁজলে আমি ঠিক লোক নই।",
   },
   {
     q: "বাংলায় কথা বলা যাবে?",
-    a: "অবশ্যই। কল, মিটিং, রিপোর্ট, যেটাতে আপনি স্বচ্ছন্দ সেভাবেই হবে। বাংলা বা ইংরেজি, দুটোই চলে।",
+    a: "অবশ্যই। কল, মিটিং, রিপোর্ট, যেভাবে আপনার সুবিধা সেভাবেই হবে। বাংলা বা ইংরেজি, দুটোতেই চলে।",
   },
 ];
 
 export default function DigitalServicesPage() {
   return (
-    <main className="bd-theme">
+    <main className="bd-theme" lang="bn">
       {/* ---------------- hero ---------------- */}
       <section className="bd-invert relative overflow-hidden">
         <div
@@ -210,42 +180,30 @@ export default function DigitalServicesPage() {
         />
         <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-20 sm:pt-28">
           <Reveal>
-            <p className="label">
-              ঢাকা, বাংলাদেশ <span className="text-faint">·</span> Digital
-              marketing
-            </p>
+            <p className="label">ঢাকা, বাংলাদেশ · ডিজিটাল মার্কেটিং</p>
           </Reveal>
 
-          <SplitHeading
+          <LineHeading
             as="h1"
             immediate
-            className="font-display mt-7 max-w-[15ch] text-[42px] font-extrabold leading-[1.0] tracking-[-0.035em] sm:text-[72px]"
+            className="bn font-display mt-7 max-w-[16ch] text-[38px] font-extrabold leading-[1.25] sm:text-[62px]"
           >
-            Marketing that brings sales, not just likes
-          </SplitHeading>
+            লাইক নয়, বিক্রি বাড়ানোর মার্কেটিং
+          </LineHeading>
 
-          <Reveal delay={0.4}>
-            <p className="bn mt-6 max-w-2xl text-[19px] font-medium text-accent sm:text-[22px]">
-              লাইক নয়, বিক্রি বাড়ানোর মার্কেটিং।
+          <Reveal delay={0.45}>
+            <p className="bn mt-8 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-[18.5px]">
+              এখানে বেশিরভাগ ব্যবসা মার্কেটিং কেনে টুকরো টুকরো করে। কিছু বুস্ট
+              পোস্ট, একটা এসইও প্যাকেজ, নতুন একটা ল্যান্ডিং পেজ। একটার সাথে
+              আরেকটার কোনো যোগ থাকে না, তাই খরচ হয় ঠিকই, বিক্রি বাড়ে না।
             </p>
           </Reveal>
 
-          <SplitLines
-            immediate
-            className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-[18px]"
-          >
-            Most businesses here buy marketing in pieces. A few boosted posts.
-            An SEO package. A new page design. Nothing connects to anything
-            else, so nothing grows. I build the whole system instead: who you
-            are, what you say, where people find you, and what makes them buy.
-          </SplitLines>
-
           <Reveal delay={0.6}>
-            <p className="bn mt-5 max-w-2xl text-[16px] text-muted">
-              এখানে বেশিরভাগ ব্যবসা মার্কেটিং টুকরো টুকরো করে কেনে। কিছু বুস্ট
-              পোস্ট, একটা এসইও প্যাকেজ, নতুন একটা পেজ ডিজাইন। একটার সাথে আরেকটার
-              কোনো যোগ থাকে না, তাই বিক্রিও বাড়ে না। আমি পুরো সিস্টেমটা দাঁড়
-              করিয়ে দিই।
+            <p className="bn mt-4 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-[18.5px]">
+              আমি আলাদা আলাদা কাজ বিক্রি করি না। পুরো সিস্টেমটা দাঁড় করাই। আপনি
+              কে, কী বলবেন, মানুষ আপনাকে কোথায় খুঁজে পাবে, আর কী দেখে কিনতে রাজি
+              হবে।
             </p>
           </Reveal>
 
@@ -253,7 +211,7 @@ export default function DigitalServicesPage() {
             <Magnetic className="inline-block">
               <a
                 href={`tel:${PHONE_DIAL}`}
-                className="inline-block rounded-full bg-accent px-7 py-4 text-[15px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
+                className="bn inline-block rounded-full bg-accent px-7 py-4 text-[15px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
               >
                 কল করুন {PHONE_DISPLAY}
               </a>
@@ -263,16 +221,16 @@ export default function DigitalServicesPage() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
+                className="bn inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
               >
-                WhatsApp {WHATSAPP_DISPLAY}
+                হোয়াটসঅ্যাপ {WHATSAPP_DISPLAY}
               </a>
             </Magnetic>
           </Reveal>
 
           <Reveal delay={0.9}>
-            <p className="label mt-10">
-              ১০+ বছরের অভিজ্ঞতা · SaaS, WordPress &amp; eCommerce · বাংলা ও
+            <p className="bn label mt-10">
+              ১০ বছরের বেশি অভিজ্ঞতা · SaaS, WordPress ও ই-কমার্স · বাংলা ও
               ইংরেজি
             </p>
           </Reveal>
@@ -299,10 +257,7 @@ export default function DigitalServicesPage() {
                   suffix={item.suffix ?? ""}
                 />
               </p>
-              <p className="mt-2 text-[13.5px] font-medium leading-snug">
-                {item.label}
-              </p>
-              <p className="bn mt-1 text-[13px] text-muted">{item.bn}</p>
+              <p className="bn mt-2 text-[13.5px] leading-snug">{item.label}</p>
             </div>
           ))}
         </RevealGroup>
@@ -311,14 +266,14 @@ export default function DigitalServicesPage() {
       {/* ---------------- services ---------------- */}
       <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal>
-          <p className="label">কী কী করি · What I do</p>
+          <p className="bn label">কী কী করি</p>
         </Reveal>
-        <SplitHeading className="font-display mt-5 max-w-[22ch] text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
-          Six things, done properly
-        </SplitHeading>
+        <LineHeading className="bn font-display mt-5 max-w-[20ch] text-[30px] font-extrabold leading-[1.3] sm:text-[42px]">
+          ছয়টা কাজ, ঠিকঠাক ভাবে
+        </LineHeading>
         <Reveal delay={0.2}>
-          <p className="bn mt-4 max-w-xl text-[16px] text-muted">
-            নিচের যেকোনোটিতে চাপ দিলে বিস্তারিত দেখতে পাবেন।
+          <p className="bn mt-5 max-w-xl text-[16px] text-muted">
+            যেকোনোটিতে চাপ দিলে বিস্তারিত দেখতে পাবেন।
           </p>
         </Reveal>
 
@@ -331,29 +286,26 @@ export default function DigitalServicesPage() {
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-5xl px-6 py-24">
           <Reveal>
-            <p className="label">কাদের জন্য · Who this is for</p>
+            <p className="bn label">কাদের জন্য</p>
           </Reveal>
           <RevealGroup className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {audience.map((item) => (
               <div
-                key={item.en}
+                key={item}
                 className="grid grid-cols-[22px_1fr] gap-2 border-t border-line pt-5"
               >
-                <span aria-hidden="true" className="text-accent">
+                <span aria-hidden="true" className="mt-1 text-accent">
                   ✓
                 </span>
-                <div>
-                  <p className="text-[15.5px] leading-relaxed">{item.en}</p>
-                  <p className="bn mt-1 text-[14.5px] text-muted">{item.bn}</p>
-                </div>
+                <p className="bn text-[15.5px] leading-relaxed">{item}</p>
               </div>
             ))}
           </RevealGroup>
           <Reveal className="mt-10">
-            <p className="max-w-2xl text-[15px] leading-relaxed text-muted">
-              If you want the cheapest possible package, I am the wrong person.
-              If you want someone who has already shipped this work for brands
-              with real revenue on the line, keep reading.
+            <p className="bn max-w-2xl text-[15.5px] leading-relaxed text-muted">
+              সবচেয়ে কম দামের প্যাকেজ খুঁজলে আমি ঠিক লোক নই। কিন্তু যার টাকা
+              সত্যিই ঝুঁকিতে আছে, এমন ব্র্যান্ডের জন্য কাজটা আগে করে দেখিয়েছে
+              এমন কাউকে খুঁজলে পড়তে থাকুন।
             </p>
           </Reveal>
         </div>
@@ -362,51 +314,41 @@ export default function DigitalServicesPage() {
       {/* ---------------- mentorship and consultancy ---------------- */}
       <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal>
-          <p className="label text-accent">
-            মেন্টরশিপ ও কনসালটেন্সি · Mentorship &amp; consultancy
-          </p>
+          <p className="bn label text-accent">মেন্টরশিপ ও কনসালটেন্সি</p>
         </Reveal>
-        <SplitHeading className="font-display mt-5 max-w-[20ch] text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
-          Want mentorship or consultancy?
-        </SplitHeading>
+        <LineHeading className="bn font-display mt-5 max-w-[20ch] text-[30px] font-extrabold leading-[1.3] sm:text-[42px]">
+          মেন্টরশিপ বা কনসালটেন্সি দরকার?
+        </LineHeading>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
           <Reveal>
             <div className="border-t-2 border-accent pt-6">
-              <h3 className="text-[18px] font-semibold tracking-tight">
-                Mentorship, one to one
+              <h3 className="bn text-[18px] font-semibold">
+                মেন্টরশিপ, একজনের সাথে একজন
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                For marketers and founders. We meet on a fixed schedule, work on
-                your real campaigns, and I show you how I would run them. You
-                keep the system after we stop.
-              </p>
-              <p className="bn mt-3 text-[15px] text-muted">
-                মার্কেটার আর ফাউন্ডারদের জন্য। আপনার নিজের ক্যাম্পেইন নিয়েই কাজ
-                করি এবং দেখিয়ে দিই আমি হলে কীভাবে চালাতাম।
+              <p className="bn mt-3 text-[15.5px] leading-relaxed text-muted">
+                মার্কেটার আর ফাউন্ডারদের জন্য। নির্দিষ্ট সময়ে বসি, আপনার নিজের
+                ক্যাম্পেইন নিয়েই কাজ করি, আর দেখিয়ে দিই আমি হলে কীভাবে চালাতাম।
+                কাজ শেষ হলেও সিস্টেমটা আপনার কাছেই থেকে যায়।
               </p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="border-t-2 border-line pt-6">
-              <h3 className="text-[18px] font-semibold tracking-tight">
-                Consultancy, for your team
+              <h3 className="bn text-[18px] font-semibold">
+                কনসালটেন্সি, পুরো টিমের জন্য
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                I come in as the senior marketing head you have not hired yet.
-                Strategy, priorities, review of what your team ships, and the
-                hard calls on where the budget goes.
-              </p>
-              <p className="bn mt-3 text-[15px] text-muted">
-                আপনার টিমের সিনিয়র মার্কেটিং হেড হিসেবে কাজ করি। স্ট্র্যাটেজি,
-                কোনটা আগে করবেন, আর বাজেট কোথায় যাবে, সব ঠিক করে দিই।
+              <p className="bn mt-3 text-[15.5px] leading-relaxed text-muted">
+                যে সিনিয়র মার্কেটিং হেডকে আপনি এখনো নিয়োগ দেননি, আমি সেই জায়গা
+                থেকে কাজ করি। স্ট্র্যাটেজি, কোনটা আগে করবেন, টিম যা বানাচ্ছে তার
+                রিভিউ, আর বাজেট কোথায় যাবে সেই শক্ত সিদ্ধান্তগুলো।
               </p>
             </div>
           </Reveal>
         </div>
 
         <Reveal className="mt-16">
-          <p className="label">যাদের সাথে কাজ করেছি · Brands I have done this for</p>
+          <p className="bn label">যাদের সাথে কাজ করেছি</p>
         </Reveal>
 
         <RevealGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -419,15 +361,15 @@ export default function DigitalServicesPage() {
                 <p className="font-display text-[21px] font-bold tracking-[-0.02em]">
                   {item.org}
                 </p>
-                <span className="label rounded-full border border-line px-2.5 py-1 text-[10px]">
+                <span className="bn label rounded-full border border-line px-2.5 py-1 text-[10px]">
                   {item.stage}
                 </span>
               </div>
-              <p className="label mt-2">{item.kind}</p>
-              <p className="mt-5 text-[16px] font-semibold text-accent">
+              <p className="bn label mt-2">{item.kind}</p>
+              <p className="bn mt-5 text-[16px] font-semibold text-accent">
                 {item.metric}
               </p>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+              <p className="bn mt-3 text-[14.5px] leading-relaxed text-muted">
                 {item.detail}
               </p>
             </Tilt>
@@ -435,10 +377,10 @@ export default function DigitalServicesPage() {
         </RevealGroup>
 
         <Reveal delay={0.2}>
-          <p className="mt-9 max-w-2xl text-[14px] leading-relaxed text-faint">
-            Growth means I ran the work and the numbers moved. Launch strategy
-            means the product had not launched yet, so the deliverable was the
-            positioning and go-to-market plan, not a traffic number.
+          <p className="bn mt-9 max-w-2xl text-[14px] leading-relaxed text-faint">
+            গ্রোথ মানে কাজটা আমি চালিয়েছি আর সংখ্যাগুলো বেড়েছে। লঞ্চ স্ট্র্যাটেজি
+            মানে প্রোডাক্ট তখনো বাজারে আসেনি, তাই কাজটা ছিল পজিশনিং আর প্ল্যান,
+            ট্রাফিকের কোনো সংখ্যা নয়।
           </p>
         </Reveal>
       </section>
@@ -447,27 +389,24 @@ export default function DigitalServicesPage() {
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-5xl px-6 py-24">
           <Reveal>
-            <p className="label">কীভাবে কাজ হয় · How we work</p>
+            <p className="bn label">কীভাবে কাজ হয়</p>
           </Reveal>
-          <SplitHeading className="font-display mt-5 text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
-            Four steps, no mystery
-          </SplitHeading>
+          <LineHeading className="bn font-display mt-5 text-[30px] font-extrabold leading-[1.3] sm:text-[42px]">
+            চারটা ধাপ, কোনো লুকোছাপা নেই
+          </LineHeading>
 
           <DrawLine className="mt-12 h-px w-full bg-accent" />
 
           <RevealGroup className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((item) => (
               <div key={item.step}>
-                <p className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-accent">
+                <p className="bn font-display text-[38px] font-bold leading-none text-accent">
                   {item.step}
                 </p>
-                <h3 className="mt-4 text-[17px] font-semibold tracking-tight">
+                <h3 className="bn mt-4 text-[17px] font-semibold">
                   {item.title}
                 </h3>
-                <p className="bn mt-1 text-[14.5px] font-medium text-accent">
-                  {item.bn}
-                </p>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+                <p className="bn mt-3 text-[14.5px] leading-relaxed text-muted">
                   {item.body}
                 </p>
               </div>
@@ -479,14 +418,12 @@ export default function DigitalServicesPage() {
       {/* ---------------- faq ---------------- */}
       <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal>
-          <p className="label">সাধারণ প্রশ্ন · Common questions</p>
+          <p className="bn label">সাধারণ প্রশ্ন</p>
         </Reveal>
         <RevealGroup className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2">
           {faqs.map((item) => (
             <div key={item.q} className="border-t border-line pt-6">
-              <h3 className="bn text-[17px] font-semibold tracking-tight">
-                {item.q}
-              </h3>
+              <h3 className="bn text-[17px] font-semibold">{item.q}</h3>
               <p className="bn mt-3 text-[15px] leading-relaxed text-muted">
                 {item.a}
               </p>
@@ -499,18 +436,17 @@ export default function DigitalServicesPage() {
       <section className="bd-invert border-t border-line">
         <div className="mx-auto max-w-5xl px-6 py-28 pb-36 text-center">
           <Reveal>
-            <p className="label">চলুন কথা বলি · Let us talk</p>
+            <p className="bn label">চলুন কথা বলি</p>
           </Reveal>
 
-          <SplitHeading className="font-display mx-auto mt-6 max-w-[18ch] text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[54px]">
-            Tell me what is not working
-          </SplitHeading>
+          <LineHeading className="bn font-display mx-auto mt-6 max-w-[20ch] text-[30px] font-extrabold leading-[1.3] sm:text-[48px]">
+            কোথায় আটকে আছেন, বলুন
+          </LineHeading>
 
           <Reveal delay={0.15}>
-            <p className="bn mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-              ২০ মিনিটের একটা কল, বাংলা বা ইংরেজিতে। আপনার ওয়েবসাইট, নাম্বার,
-              অথবা শুধু সমস্যাটা নিয়ে আসুন। আমি উপযুক্ত না হলে সেটাও সরাসরি বলে
-              দেব।
+            <p className="bn mx-auto mt-7 max-w-xl text-[16.5px] leading-relaxed text-muted">
+              ২০ মিনিটের একটা কল। আপনার ওয়েবসাইট, সংখ্যা, বা শুধু সমস্যাটা নিয়ে
+              আসুন। কাজটা আমার দিয়ে ভালো হবে না মনে হলে সেটাও সরাসরি বলে দেব।
             </p>
           </Reveal>
 
@@ -529,25 +465,25 @@ export default function DigitalServicesPage() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
+                  className="bn inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
                 >
-                  WhatsApp {WHATSAPP_DISPLAY}
+                  হোয়াটসঅ্যাপ {WHATSAPP_DISPLAY}
                 </a>
               </Magnetic>
               <Magnetic className="inline-block" strength={0.4}>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
+                  className="bn inline-block rounded-full border border-line px-7 py-4 text-[15px] font-medium transition-colors hover:border-ink"
                 >
-                  Email
+                  ইমেইল
                 </a>
               </Magnetic>
             </div>
           </Reveal>
 
           <Reveal delay={0.45}>
-            <p className="label mt-10">
-              Nahid Komol · ঢাকা · এক কর্মদিবসের মধ্যে উত্তর পাবেন
+            <p className="bn label mt-10">
+              নাহিদ কোমল · ঢাকা · এক কর্মদিবসের মধ্যে উত্তর পাবেন
             </p>
           </Reveal>
         </div>
@@ -558,7 +494,7 @@ export default function DigitalServicesPage() {
         phoneLabel={PHONE_DISPLAY}
         whatsapp={WHATSAPP}
         callText="কল"
-        whatsappText="WhatsApp"
+        whatsappText="হোয়াটসঅ্যাপ"
       />
     </main>
   );

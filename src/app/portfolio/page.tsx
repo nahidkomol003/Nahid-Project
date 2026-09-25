@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Reveal, RevealGroup } from "@/components/motion";
-import { WorkCard } from "@/components/work-grid";
+import { ArchiveCard, WorkCard } from "@/components/work-grid";
 import { archiveOnly, productWork, totalPieces, writing } from "@/lib/work";
 import { profile } from "@/lib/career";
 
@@ -74,27 +74,11 @@ export default function PortfolioPage() {
         </Reveal>
 
         <RevealGroup
-          className="mt-10 grid gap-x-10 sm:grid-cols-2"
-          stagger={0.02}
+          className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+          stagger={0.03}
         >
           {archiveOnly.map((item) => (
-            <a
-              key={item.url}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-b border-line py-3.5"
-            >
-              <span className="text-[14.5px] leading-snug transition-colors group-hover:text-accent">
-                {item.title}
-              </span>
-              <span
-                aria-hidden="true"
-                className="ml-auto shrink-0 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-              >
-                ↗
-              </span>
-            </a>
+            <ArchiveCard key={item.url} item={item} />
           ))}
         </RevealGroup>
       </section>

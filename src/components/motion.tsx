@@ -763,3 +763,61 @@ export function FloatingContact({
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ *
+ * Heading reveal, line by line
+ * ------------------------------------------------------------------ */
+
+/**
+ * Heading that reveals a line at a time rather than a character at a time.
+ * Bengali builds conjuncts and matras out of several codepoints, so splitting
+ * a Bangla heading into characters tears the glyphs apart. Lines are safe.
+ */
+export function LineHeading({
+  children,
+  className,
+  as: Tag = "h2",
+  immediate = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "h1" | "h2" | "h3" | "p";
+  immediate?: boolean;
+}) {
+  const scope = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const target = scope.current?.firstElementChild;
+      if (!target || reduced()) return;
+
+      const split = SplitText.create(target, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        linesClass: "split-line",
+        onSplit: (self) =>
+          gsap.from(self.lines, {
+            yPercent: 110,
+            duration: 1,
+            ease: EASE,
+            stagger: 0.07,
+            ...(immediate
+              ? { delay: 0.15 }
+              : {
+                  scrollTrigger: { trigger: target, start: "top 88%", once: true },
+                }),
+          }),
+      });
+
+      return () => split.revert();
+    },
+    { scope },
+  );
+
+  return (
+    <div ref={scope}>
+      <Tag className={className}>{children}</Tag>
+    </div>
+  );
+}
