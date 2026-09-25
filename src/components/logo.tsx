@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 /**
- * Wordmark used in the header and footer. The mark is an N built from two
- * stems and a diagonal, which stays legible down to favicon size; the same
- * shape is in app/icon.svg.
+ * Wordmark used in the header and footer. The mark is an NK monogram drawn as
+ * strokes so it stays legible down to favicon size; the same shape is in
+ * app/icon.svg.
  */
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -20,10 +20,15 @@ export function Logo({ className = "" }: { className?: string }) {
         className="shrink-0 rounded-[7px] transition-transform duration-300 group-hover:-rotate-6"
       >
         <rect width="64" height="64" rx="15" className="fill-accent" />
-        <g className="fill-accent-ink">
-          <rect x="17" y="16" width="6.5" height="32" rx="1.5" />
-          <rect x="40.5" y="16" width="6.5" height="32" rx="1.5" />
-          <path d="M23.5 16h4.2l19.3 31.3v.7h-4.2L23.5 17.4z" />
+        <g
+          fill="none"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="stroke-accent-ink"
+        >
+          <path d="M13 47V17l11 30V17" />
+          <path d="M34 17v30M50 17L37 32l13 15" />
         </g>
       </svg>
       <span className="font-display text-[16px] font-bold tracking-[-0.02em]">
