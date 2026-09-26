@@ -290,15 +290,19 @@ body {
  * from the portfolio rather than another page of the same site.
  * ------------------------------------------------------------------ */
 .bd-theme {
-  --paper: #fdfcf7;
+  /* Drawn from nk.cover.jpg by quantising the photo: warm sand from the path,
+     forest green from the canopy, terracotta from the bench, near black from
+     the hoodie. Body text measures 6.2:1 or better against the paper. */
+  --paper: #faf6ec;
   --surface: #ffffff;
-  --sunk: #f2efe5;
-  --ink: #12150f;
-  --muted: #5a5f52;
-  --faint: #8b9080;
-  --line: #e2ddcd;
-  --accent: #0b7a4b;
+  --sunk: #f0e9d8;
+  --ink: #17200f;
+  --muted: #55603f;
+  --faint: #8a8f70;
+  --line: #e2dac6;
+  --accent: #2f6b34;
   --accent-ink: #ffffff;
+  --terracotta: #b4552a;
   background: var(--paper);
   color: var(--ink);
 }

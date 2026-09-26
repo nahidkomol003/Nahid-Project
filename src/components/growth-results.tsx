@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { results, resultSource } from "@/lib/results";
+import { priorResults, results, resultSource } from "@/lib/results";
 
 /**
  * The three verified Search Console results, as cards.
@@ -120,6 +120,79 @@ function ResultCard({
 
         <p className="mt-4 text-[11.5px] text-faint">Source: {resultSource}</p>
       </div>
+    </article>
+  );
+}
+
+/**
+ * The earlier track record, shown under the console-verified three.
+ *
+ * Deliberately a lighter treatment: these come from his documented role history
+ * rather than a Search Console export, and the page should not imply the same
+ * grade of evidence for both.
+ */
+export function PriorResults() {
+  return (
+    <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {priorResults.map((item, i) => (
+        <PriorCard key={item.slug} item={item} delay={i * 90} />
+      ))}
+    </div>
+  );
+}
+
+function PriorCard({ item, delay }: { item: (typeof priorResults)[number]; delay: number }) {
+  const [shown, setShown] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <article
+      ref={ref}
+      className={`group border-t-2 border-line pt-5 transition-all duration-700 ease-out hover:border-accent motion-reduce:transition-none ${
+        shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      }`}
+      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-[15px] font-semibold tracking-tight">{item.brand}</h3>
+        <span className="label shrink-0 text-faint">{item.period}</span>
+      </div>
+      <p className="mt-0.5 text-[12.5px] text-faint">{item.kind}</p>
+
+      <p className="font-display mt-4 text-[34px] font-extrabold leading-none tracking-[-0.035em] text-accent">
+        {item.headline}
+      </p>
+      <p className="mt-1.5 text-[13.5px] leading-snug text-muted">{item.detail}</p>
+
+      <ul className="mt-4 space-y-1.5">
+        {item.proof.map((line) => (
+          <li key={line} className="grid grid-cols-[13px_1fr] gap-1.5 text-[13px] leading-snug text-muted">
+            <span aria-hidden="true" className="text-faint">
+              &rarr;
+            </span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

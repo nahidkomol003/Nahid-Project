@@ -3,7 +3,7 @@ import { Reveal, RevealGroup } from "@/components/motion";
 import { ArchiveCard, WorkCard } from "@/components/work-grid";
 import { WorkLibrary } from "@/components/work-library";
 import { TestimonialGrid } from "@/components/testimonials";
-import { GrowthResults } from "@/components/growth-results";
+import { GrowthResults, PriorResults } from "@/components/growth-results";
 import { testimonials } from "@/lib/testimonials";
 import { library, libraryBrands, libraryCount } from "@/lib/library";
 import { archiveOnly, brandCount, productWork, totalPieces, writing } from "@/lib/work";
@@ -55,6 +55,23 @@ export default function PortfolioPage() {
 
           <div className="mt-12">
             <GrowthResults />
+          </div>
+
+          <div className="mt-20 border-t border-line pt-12">
+            <Reveal>
+              <p className="label text-faint">Before that</p>
+              <h3 className="mt-3 max-w-2xl text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]">
+                Ten years of the same job, at five more brands
+              </h3>
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
+                From his role record rather than a console export, so these are
+                a track record, not readings taken the same way as the three
+                above.
+              </p>
+            </Reveal>
+            <div className="mt-10">
+              <PriorResults />
+            </div>
           </div>
         </div>
       </section>

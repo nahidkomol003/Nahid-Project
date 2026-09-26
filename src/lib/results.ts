@@ -104,3 +104,70 @@ export const railProof = results.map((result) => ({
 }));
 
 export const resultSource = "Google Search Console";
+
+/**
+ * Earlier wins, from his own documented record rather than a console export.
+ *
+ * These are kept separate from the three above on purpose. Those carry a
+ * Search Console screenshot behind every figure; these come from his role
+ * history and proof table, so they are presented as a track record rather than
+ * as verified console readings. Nothing here is rounded up or inferred, and
+ * anything his files do not state is simply absent.
+ */
+export type PriorResult = {
+  slug: string;
+  brand: string;
+  kind: string;
+  period: string;
+  headline: string;
+  detail: string;
+  proof: string[];
+};
+
+export const priorResults: PriorResult[] = [
+  {
+    slug: "zoyeq",
+    brand: "ZOYEQ",
+    kind: "SaaS, in house",
+    period: "Jan 2025",
+    headline: "$100K",
+    detail: "in sales from one January campaign",
+    proof: ["2,000+ customers engaged", "Owned positioning and messaging", "Built the AI content workflow"],
+  },
+  {
+    slug: "arraytics",
+    brand: "Arraytics",
+    kind: "WordPress and SaaS, contract",
+    period: "Apr 2025 to Jan 2026",
+    headline: "+70%",
+    detail: "organic clicks, 4.1K to 7K",
+    proof: ["$1K direct revenue from one launch post", "20+ posts drove 100% of organic traffic", "Core Web Vitals pass for Themewinter"],
+  },
+  {
+    slug: "wedevs",
+    brand: "weDevs",
+    kind: "WordPress, hybrid",
+    period: "2019 to 2024",
+    headline: "500+",
+    detail: "articles ranked, from 700+ published",
+    proof: ["20+ Featured Snippets captured", "$2K from a single piece", "Authority 36, 8.9K ranking keywords"],
+  },
+  {
+    slug: "funnelkit",
+    brand: "FunnelKit",
+    kind: "WooCommerce funnels, remote",
+    period: "2024 to 2025",
+    headline: "+25%",
+    detail: "blog traffic in 4 months",
+    proof: ["Topic clusters and authority mapping", "20+ product UX issues found and fixed"],
+  },
+  {
+    slug: "flywp",
+    brand: "FlyWP",
+    kind: "WordPress hosting",
+    period: "2024",
+    headline: "+20%",
+    detail: "organic growth in 6 months",
+    proof: ["25+ content pieces", "Sole ownership of FlyWP marketing"],
+  },
+];
