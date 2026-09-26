@@ -103,3 +103,24 @@ export const thoughts: Thought[] = [
     body: "A site I consulted on grew clicks forty percent in a quarter and revenue did not move. The new traffic was landing on top of funnel guides with no path forward. We cut the publishing rate in half and spent the time adding internal links and one clear next step per page. Same traffic, different outcome. Volume was never the problem.",
   },
 ];
+
+/**
+ * Stable anchor id for a note, so every thought has its own shareable link.
+ *
+ * Derived from the title rather than stored by hand: adding a note should mean
+ * writing the note, not inventing a slug. Titles here are distinct, and a
+ * repeat would only collide two anchors, not break the page.
+ */
+export function thoughtSlug(title: string): string {
+  const full = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  if (full.length <= 60) return full;
+
+  // Cut back to the last word boundary so a shared link never ends mid-word.
+  const cut = full.slice(0, 60);
+  const lastDash = cut.lastIndexOf("-");
+  return lastDash > 0 ? cut.slice(0, lastDash) : cut;
+}

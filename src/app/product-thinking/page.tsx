@@ -12,10 +12,12 @@ import {
   SplitLines,
 } from "@/components/motion";
 import { PullQuote } from "@/components/testimonials";
-import { intro, positions, principles, thoughts } from "@/lib/product-thinking";
+import { ShareNote } from "@/components/share";
+import { intro, positions, principles, thoughtSlug, thoughts } from "@/lib/product-thinking";
 import { testimonials } from "@/lib/testimonials";
 import { profile, stats } from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Product Thinking",
@@ -177,7 +179,7 @@ export default async function ProductThinkingPage() {
                 <p className="label text-accent">Thoughts</p>
               </Reveal>
               <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
-                What I am chewing on
+                Thinking out loud
               </SplitHeading>
             </div>
             <Reveal>
@@ -189,29 +191,45 @@ export default async function ProductThinkingPage() {
             <Reveal className="hidden lg:block">
               <p className="text-[15px] leading-relaxed text-muted">
                 Short notes from live work. Added as they happen, not on a
-                publishing schedule.
+                publishing schedule. Take any of them with you.
               </p>
             </Reveal>
 
             <div>
-              {thoughts.map((thought, i) => (
-                <Reveal key={thought.title}>
-                  <article className="relative border-t border-line py-10 pl-7 first:border-t-0 first:pt-0">
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 h-2 w-2 rounded-full bg-accent"
-                      style={{ top: i === 0 ? "0.45rem" : "2.9rem" }}
-                    />
-                    <p className="label">{formatDate(thought.date)}</p>
-                    <h3 className="mt-3 max-w-3xl text-[21px] font-semibold leading-snug tracking-tight text-balance sm:text-[25px]">
-                      {thought.title}
-                    </h3>
-                    <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
-                      {thought.body}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
+              {thoughts.map((thought, i) => {
+                const slug = thoughtSlug(thought.title);
+
+                return (
+                  <Reveal key={thought.title}>
+                    <article
+                      id={slug}
+                      className="group relative scroll-mt-28 border-t border-line py-10 pl-7 first:border-t-0 first:pt-0"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 h-2 w-2 rounded-full bg-accent transition-transform duration-300 group-hover:scale-[1.6] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        style={{ top: i === 0 ? "0.45rem" : "2.9rem" }}
+                      />
+                      <p className="label">{formatDate(thought.date)}</p>
+                      <h3 className="mt-3 max-w-3xl text-[21px] font-semibold leading-snug tracking-tight text-balance sm:text-[25px]">
+                        <a
+                          href={`#${slug}`}
+                          className="transition-colors duration-200 hover:text-accent"
+                        >
+                          {thought.title}
+                        </a>
+                      </h3>
+                      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
+                        {thought.body}
+                      </p>
+                      <ShareNote
+                        title={thought.title}
+                        url={absoluteUrl(`/product-thinking#${slug}`)}
+                      />
+                    </article>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
