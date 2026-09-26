@@ -6,7 +6,6 @@ import {
   Accordion,
   Counter,
   DrawLine,
-  FloatingContact,
   LineHeading,
   Magnetic,
   Marquee,
@@ -369,14 +368,6 @@ export function ServicesPage() {
           </Reveal>
         </div>
       </section>
-
-      <FloatingContact
-        phoneDial={`tel:${contactDetails.phoneDial}`}
-        phoneLabel={contactDetails.phoneDisplay}
-        whatsapp={contactDetails.whatsapp}
-        callText={c.float.call}
-        whatsappText={c.float.whatsapp}
-      />
     </main>
   );
 }
@@ -436,124 +427,174 @@ function LangToggle({
 }
 
 /**
- * WhatsApp invitation.
+ * WhatsApp widget, bottom right.
  *
- * Held back until the reader is a third of the way down, so it arrives after
- * they have seen something rather than on top of the first screen. Dismissing
- * it is remembered, because being asked twice in one visit is irritating.
+ * It does not go away. Closing it collapses it back to a button rather than
+ * dismissing it, so the way to reach him is on screen for the whole visit.
+ * It opens itself once, a third of the way down, and after that the reader is
+ * in charge of it.
  */
 function ConnectPopup({
   copy,
   lang,
 }: {
-  copy: { title: string; body: string; whatsapp: string; later: string; reply: string };
+  copy: {
+    title: string;
+    body: string;
+    whatsapp: string;
+    handle: string;
+    later: string;
+    reply: string;
+  };
   lang: Lang;
 }) {
-  const [open, setOpen] = useState(false);
-  const [done, setDone] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const [autoOpened, setAutoOpened] = useState(true);
 
   useEffect(() => {
     try {
-      setDone(window.sessionStorage.getItem("services-popup") === "closed");
+      setAutoOpened(window.sessionStorage.getItem("services-widget") === "opened");
     } catch {
-      setDone(false);
+      setAutoOpened(false);
     }
   }, []);
 
   useEffect(() => {
-    if (done) return;
+    if (autoOpened) return;
     const onScroll = () => {
-      const seen = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-      if (seen > 0.28) {
-        setOpen(true);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max > 0.28) {
+        setExpanded(true);
+        setAutoOpened(true);
+        try {
+          window.sessionStorage.setItem("services-widget", "opened");
+        } catch {
+          // Only affects whether it opens itself again next visit.
+        }
         window.removeEventListener("scroll", onScroll);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [done]);
+  }, [autoOpened]);
 
-  function dismiss() {
-    setOpen(false);
-    setDone(true);
-    try {
-      window.sessionStorage.setItem("services-popup", "closed");
-    } catch {
-      // Nothing to do; it just asks again next visit.
-    }
-  }
-
-  if (done && !open) return null;
   const t = lang === "bn" ? "bn" : "";
 
   return (
-    <div
-      role="dialog"
-      aria-label={copy.title}
-      /* Clears the floating call bar, which sits at the bottom on a phone. */
-      className={`fixed bottom-24 left-4 z-40 w-[min(21rem,calc(100vw-2rem))] transition-all duration-500 ease-out motion-reduce:transition-none sm:bottom-6 sm:left-6 ${
-        open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-      }`}
-    >
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.35)]">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full opacity-[0.16] blur-2xl"
-          style={{ background: "var(--accent)" }}
-        />
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label={copy.later}
-          className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-faint transition-colors hover:bg-sunk hover:text-ink"
-        >
-          <svg
-            viewBox="0 0 24 24"
+    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+      {/* Card. Kept mounted and faded out so collapsing animates both ways. */}
+      <div
+        role="dialog"
+        aria-label={copy.title}
+        aria-hidden={!expanded}
+        className={`w-[min(20rem,calc(100vw-2rem))] origin-bottom-right transition-all duration-300 ease-out motion-reduce:transition-none ${
+          expanded
+            ? "pointer-events-auto scale-100 opacity-100"
+            : "pointer-events-none scale-95 opacity-0"
+        }`}
+      >
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.35)]">
+          <span
             aria-hidden="true"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full opacity-[0.16] blur-2xl"
+            style={{ background: "var(--accent)" }}
+          />
+          <button
+            type="button"
+            onClick={() => setExpanded(false)}
+            aria-label={copy.later}
+            tabIndex={expanded ? 0 : -1}
+            className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-faint transition-colors hover:bg-sunk hover:text-ink"
           >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
 
-        <div className="relative">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/me/avatar.jpg"
-              alt=""
-              width={80}
-              height={80}
-              sizes="40px"
-              className="h-10 w-10 rounded-full border border-line object-cover"
-            />
-            <div className="min-w-0">
-              <p className={`${t} text-[15px] font-semibold leading-tight tracking-tight`}>
-                {copy.title}
-              </p>
-              <p className="text-[12px] text-faint">{contactDetails.whatsappDisplay}</p>
+          <div className="relative">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/me/avatar.jpg"
+                alt=""
+                width={80}
+                height={80}
+                sizes="40px"
+                className="h-10 w-10 rounded-full border border-line object-cover"
+              />
+              <div className="min-w-0">
+                <p className={`${t} text-[15px] font-semibold leading-tight tracking-tight`}>
+                  {copy.title}
+                </p>
+                <p className="text-[12px] text-faint">{contactDetails.whatsappDisplay}</p>
+              </div>
             </div>
+
+            <p className={`${t} mt-3.5 text-[13.5px] leading-relaxed text-muted`}>{copy.body}</p>
+
+            <a
+              href={contactDetails.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={expanded ? 0 : -1}
+              className={`${t} mt-4 flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+            >
+              <WhatsAppGlyph />
+              {copy.whatsapp}
+            </a>
+
+            <a
+              href={`tel:${contactDetails.phoneDial}`}
+              tabIndex={expanded ? 0 : -1}
+              className={`${t} mt-2 flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-2.5 text-[13.5px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+            >
+              {lang === "bn" ? "কল করুন" : "Call"}
+              <span className="font-mono text-[12.5px] opacity-70">
+                {contactDetails.phoneDisplay}
+              </span>
+            </a>
+
+            <p className={`${t} mt-3 text-center text-[11.5px] text-faint`}>{copy.reply}</p>
           </div>
-
-          <p className={`${t} mt-3.5 text-[13.5px] leading-relaxed text-muted`}>{copy.body}</p>
-
-          <a
-            href={contactDetails.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={dismiss}
-            className={`${t} mt-4 flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
-          >
-            <WhatsAppGlyph />
-            {copy.whatsapp}
-          </a>
-
-          <p className={`${t} mt-3 text-center text-[11.5px] text-faint`}>{copy.reply}</p>
         </div>
       </div>
+
+      {/* The handle. Always visible, so contact is never more than one tap away. */}
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        aria-label={expanded ? copy.later : copy.title}
+        className="flex items-center gap-2.5 rounded-full bg-accent py-3 pl-3.5 pr-4 text-[color:var(--accent-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      >
+        <span className="grid h-6 w-6 place-items-center">
+          {expanded ? (
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          ) : (
+            <WhatsAppGlyph />
+          )}
+        </span>
+        <span className={`${t} text-[14px] font-semibold`}>
+          {copy.handle}
+        </span>
+      </button>
     </div>
   );
 }

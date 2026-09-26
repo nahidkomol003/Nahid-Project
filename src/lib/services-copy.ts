@@ -61,6 +61,8 @@ export type ServicesCopy = {
     title: string;
     body: string;
     whatsapp: string;
+    /** Short label on the collapsed handle. */
+    handle: string;
     later: string;
     reply: string;
   };
@@ -275,7 +277,8 @@ const bn: ServicesCopy = {
     title: "কথা বলবেন?",
     body: "হোয়াটসঅ্যাপে সরাসরি লিখুন। আপনার সমস্যাটা বলুন, আমি নিজে উত্তর দিই।",
     whatsapp: "হোয়াটসঅ্যাপে মেসেজ দিন",
-    later: "এখন না",
+    handle: "হোয়াটসঅ্যাপ",
+    later: "বন্ধ করুন",
     reply: "সাধারণত কয়েক ঘণ্টার মধ্যেই উত্তর পাবেন",
   },
   float: { call: "কল", whatsapp: "হোয়াটসঅ্যাপ" },
@@ -489,7 +492,8 @@ const en: ServicesCopy = {
     title: "Want to get connected?",
     body: "Message me directly on WhatsApp. Tell me the problem and I answer myself.",
     whatsapp: "Message me on WhatsApp",
-    later: "Not now",
+    handle: "WhatsApp",
+    later: "Close",
     reply: "Usually a reply within a few hours",
   },
   float: { call: "Call", whatsapp: "WhatsApp" },
