@@ -3,6 +3,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDate, getAllSlugs, getPost, getRelatedPosts } from "@/lib/wordpress";
+import { prepareArticle } from "@/lib/article";
+import { ReadingProgress, ResultsCard, TableOfContents } from "@/components/article-rail";
+import {
+  ArticleCTA,
+  ArticleShare,
+  AuthorCard,
+  SummariseWithAI,
+} from "@/components/article-extras";
+import { profile, stats } from "@/lib/career";
+import { absoluteUrl } from "@/lib/site";
 
 // Pre-render every post at build time; new posts appear via revalidation.
 export async function generateStaticParams() {
@@ -39,6 +49,13 @@ export async function generateMetadata({
   };
 }
 
+const CREDENTIALS = [
+  "10+ years in SaaS & WordPress",
+  "700+ articles published",
+  "500+ ranked on Google",
+  "GTM & positioning",
+];
+
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = await getPost(slug);
@@ -46,15 +63,20 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!post) notFound();
 
   const related = await getRelatedPosts(post.slug);
+  const { html, toc } = prepareArticle(post.content);
+  const url = absoluteUrl(`/blog/${post.slug}`);
 
   return (
-    <main className="px-6 py-14">
-      <article className="mx-auto max-w-[720px]">
+    <main className="px-5 py-10 sm:px-6 sm:py-14">
+      <ReadingProgress targetId="article-body" />
+
+      <div className="mx-auto max-w-[1180px]">
         <Link href="/blog" className="label transition-colors hover:text-ink">
-          ← All posts
+          &larr; All posts
         </Link>
 
-        <header className="mt-8">
+        {/* Header spans the full width; the rail starts below it. */}
+        <header className="mt-7 max-w-[760px]">
           <div className="label flex flex-wrap items-center gap-x-2.5 gap-y-1">
             {post.categories[0] && (
               <>
@@ -67,15 +89,32 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <span>{post.readingMinutes} min read</span>
           </div>
 
-          <h1 className="mt-4 text-[34px] font-semibold leading-[1.15] tracking-tight text-balance sm:text-[40px]">
+          <h1 className="font-display mt-4 text-[29px] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance sm:text-[40px] lg:text-[46px]">
             {post.title}
           </h1>
 
           {post.excerpt && (
-            <p className="mt-5 text-[18px] leading-relaxed text-muted">
+            <p className="mt-5 text-[16.5px] leading-relaxed text-muted sm:text-[18px]">
               {post.excerpt}
             </p>
           )}
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-5">
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/me/avatar.jpg"
+                alt=""
+                width={72}
+                height={72}
+                sizes="36px"
+                className="h-9 w-9 rounded-full border border-line object-cover"
+              />
+              <span className="text-[14px] font-medium">{profile.name}</span>
+            </div>
+            <div className="ml-auto">
+              <ArticleShare title={post.title} url={url} compact />
+            </div>
+          </div>
         </header>
 
         {post.image && (
@@ -85,46 +124,71 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             width={post.image.width}
             height={post.image.height}
             priority
-            sizes="(max-width: 768px) 100vw, 720px"
-            className="mt-10 w-full rounded-lg border border-line object-cover"
+            sizes="(max-width: 1024px) calc(100vw - 40px), 1180px"
+            className="mt-9 w-full rounded-xl border border-line object-cover"
           />
         )}
 
-        <div
-          className="prose mt-12"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        <div className="mt-10 gap-12 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_268px] lg:items-start xl:gap-16">
+          {/* ---------------- article ---------------- */}
+          <div className="min-w-0 max-w-[760px]">
+            {/* Contents sit inline above the text on phones, in the rail on desktop. */}
+            {toc.length >= 3 && (
+              <div className="mb-10 lg:hidden">
+                <TableOfContents toc={toc} variant="inline" />
+              </div>
+            )}
 
-        <div className="mt-16 border-t border-line pt-8">
-          <p className="text-[15px] text-muted">
-            Working on positioning, content, or GTM and want a second pair of
-            eyes?{" "}
-            <a
-              href="mailto:nahidsharif626@gmail.com"
-              className="font-medium text-accent underline underline-offset-4"
-            >
-              Get in touch
-            </a>
-            .
-          </p>
-        </div>
-      </article>
+            <article
+              id="article-body"
+              className="prose"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
 
-      {related.length > 0 && (
-        <aside className="mx-auto mt-20 max-w-5xl border-t border-line pt-10">
-          <h2 className="label">Keep reading</h2>
-          <div className="mt-6 grid gap-8 sm:grid-cols-3">
-            {related.map((item) => (
-              <Link key={item.id} href={`/blog/${item.slug}`} className="group">
-                <p className="label">{formatDate(item.date)}</p>
-                <h3 className="mt-2 text-[16px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
-                  {item.title}
-                </h3>
-              </Link>
-            ))}
+            <div className="mt-14 border-t border-line pt-7">
+              <p className="label text-faint">Found this useful? Pass it on.</p>
+              <ArticleShare title={post.title} url={url} />
+            </div>
+
+            <SummariseWithAI title={post.title} url={url} />
+
+            <AuthorCard
+              name={profile.name}
+              role={profile.role}
+              bio={profile.summary}
+              avatar="/me/avatar.jpg"
+              linkedin={profile.linkedin}
+              credentials={CREDENTIALS}
+            />
+
+            <ArticleCTA email={profile.email} />
           </div>
-        </aside>
-      )}
+
+          {/* ---------------- rail ---------------- */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-8 space-y-6">
+              {toc.length >= 3 && <TableOfContents toc={toc} variant="rail" />}
+              <ResultsCard stats={stats} />
+            </div>
+          </aside>
+        </div>
+
+        {related.length > 0 && (
+          <aside className="mt-24 border-t border-line pt-10">
+            <h2 className="label">Keep reading</h2>
+            <div className="mt-6 grid gap-8 sm:grid-cols-3">
+              {related.map((item) => (
+                <Link key={item.id} href={`/blog/${item.slug}`} className="group">
+                  <p className="label">{formatDate(item.date)}</p>
+                  <h3 className="mt-2 text-[16px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
+                    {item.title}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </aside>
+        )}
+      </div>
     </main>
   );
 }

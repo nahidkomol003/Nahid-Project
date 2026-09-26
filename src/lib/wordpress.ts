@@ -12,6 +12,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export { formatDate } from "./format";
+
 const POSTS_DIR = path.join(process.cwd(), "src", "content", "posts");
 const FEATURED_DIR = path.join(process.cwd(), "public", "blog", "featured");
 const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "webp", "gif"] as const;
@@ -99,7 +101,9 @@ function summarise(raw: StoredPost): PostSummary {
     date: raw.date,
     title: toPlainText(raw.title),
     excerpt: toPlainText(raw.excerpt),
-    categories: raw.categories ?? [],
+    // WordPress stores names entity-encoded ("WordPress &amp; SaaS Growth");
+    // rendering them raw printed "WordPress &AMP; SaaS Growth" on every card.
+    categories: (raw.categories ?? []).map((c) => ({ ...c, name: toPlainText(c.name) })),
     image: local
       ? {
           url: local,
@@ -137,12 +141,4 @@ export async function getPost(slug: string): Promise<Post | null> {
     content: raw.content,
     readingMinutes: Math.max(1, Math.round(words / 225)),
   };
-}
-
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }

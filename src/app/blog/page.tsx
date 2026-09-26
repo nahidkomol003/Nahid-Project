@@ -1,7 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { formatDate, getPostSummaries } from "@/lib/wordpress";
+import { getPostSummaries } from "@/lib/wordpress";
+import { PostFilter } from "@/components/post-filter";
+import { profile } from "@/lib/career";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -24,95 +24,88 @@ export default async function BlogIndex() {
     );
   }
 
-  const [lead, ...rest] = posts;
-
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
+    <main className="mx-auto max-w-5xl px-5 py-14 sm:px-6 sm:py-16">
       <header className="max-w-2xl">
-        <p className="label">{posts.length} posts</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance">
-          Notes from the practice
+        <p className="label text-accent">The archive</p>
+        <h1 className="font-display mt-4 text-[38px] font-extrabold leading-[1.02] tracking-[-0.035em] text-balance sm:text-[52px]">
+          Everything I have worked out in public
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-muted">
-          Product marketing, GTM strategy, SEO and AI search, written from
-          campaigns I&apos;ve actually run, not theory.
+        <p className="mt-5 text-[16.5px] leading-relaxed text-muted sm:text-[17px]">
+          {posts.length} pieces on product marketing, GTM, SEO and AI search.
+          Written from campaigns I have actually run, not theory.
         </p>
       </header>
 
-      <Link
-        href={`/blog/${lead.slug}`}
-        className={`group mt-14 grid gap-7 border-t border-line pt-10 md:gap-10 ${
-          // Without an image the second column would render as a blank half-row,
-          // so the lead card collapses to a single readable column instead.
-          lead.image ? "md:grid-cols-2" : "max-w-2xl"
-        }`}
-      >
-        {lead.image && (
-          <div className="overflow-hidden rounded-lg border border-line bg-sunk">
-            <Image
-              src={lead.image.url}
-              alt={lead.image.alt}
-              width={lead.image.width}
-              height={lead.image.height}
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-          </div>
-        )}
-        <div className="flex flex-col justify-center">
-          <div className="label flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="text-accent">Latest</span>
-            <span aria-hidden="true">/</span>
-            <span>{formatDate(lead.date)}</span>
-          </div>
-          <h2 className="mt-4 text-[26px] font-semibold leading-[1.2] tracking-tight text-balance">
-            {lead.title}
-          </h2>
-          <p className="mt-3 line-clamp-3 leading-relaxed text-muted">
-            {lead.excerpt}
-          </p>
-          <span className="mt-5 text-[14px] font-medium text-accent">
-            Read this post →
-          </span>
-        </div>
-      </Link>
+      {/* Topics sit directly under the heading, before the featured post. */}
+      <PostFilter posts={posts} />
 
-      <div className="mt-20 grid gap-x-8 gap-y-12 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((post) => (
-          <article key={post.id}>
-            <Link href={`/blog/${post.slug}`} className="group block">
-              {post.image && (
-                <div className="mb-4 overflow-hidden rounded-md border border-line bg-sunk">
-                  <Image
-                    src={post.image.url}
-                    alt={post.image.alt}
-                    width={post.image.width}
-                    height={post.image.height}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              )}
-              <div className="label flex flex-wrap items-center gap-x-2 gap-y-1">
-                {post.categories[0] && (
-                  <>
-                    <span className="text-accent">{post.categories[0].name}</span>
-                    <span aria-hidden="true">/</span>
-                  </>
-                )}
-                <span>{formatDate(post.date)}</span>
-              </div>
-              <h3 className="mt-2.5 text-[17px] font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent">
-                {post.title}
-              </h3>
-              <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
-                {post.excerpt}
-              </p>
-            </Link>
-          </article>
-        ))}
-      </div>
+      {/* ---------------- write for the site ---------------- */}
+      <section
+        aria-label="Write for nahidkomol.com"
+        className="mt-24 overflow-hidden rounded-2xl border border-line bg-sunk p-6 sm:p-10"
+      >
+        <div className="grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-12">
+          <div>
+            <p className="label text-accent">Open call</p>
+            <h2 className="font-display mt-3 text-[26px] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[32px]">
+              Want to write for nahidkomol.com?
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
+              I publish work from people who have run the thing they are writing
+              about. Product marketers, SEOs, founders, WordPress and SaaS
+              operators. One strong idea backed by what actually happened beats a
+              polished piece with nothing behind it.
+            </p>
+            <ul className="mt-5 space-y-2 text-[14.5px] text-muted">
+              {[
+                "Pitch the angle and the evidence, not a title list",
+                "First-hand numbers, screenshots or process, not recycled advice",
+                "You keep the byline and a link back to your work",
+              ].map((line) => (
+                <li key={line} className="grid grid-cols-[18px_1fr] gap-1">
+                  <span aria-hidden="true" className="text-accent">
+                    &rarr;
+                  </span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+            <p className="label text-faint">Send it here</p>
+            <a
+              href={`mailto:${profile.email}?subject=${encodeURIComponent("Guest post pitch for nahidkomol.com")}`}
+              className="mt-2 block break-words text-[17px] font-semibold tracking-tight text-accent underline underline-offset-4 transition-opacity hover:opacity-75 sm:text-[19px]"
+            >
+              {profile.email}
+            </a>
+            <p className="mt-4 text-[13.5px] leading-relaxed text-muted">
+              Put the angle in the subject line. If it fits, you will hear back
+              with edits. If it does not, you will hear back anyway.
+            </p>
+            <a
+              href={`mailto:${profile.email}?subject=${encodeURIComponent("Guest post pitch for nahidkomol.com")}`}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              Pitch an article
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
