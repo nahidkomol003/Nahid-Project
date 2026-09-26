@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { TocItem } from "@/lib/article";
+import { railProof, resultSource } from "@/lib/results";
 
 /**
  * The reading furniture that sits alongside a post: progress, contents,
@@ -11,55 +12,6 @@ import type { TocItem } from "@/lib/article";
  * All of it is one client component because the pieces share scroll state and
  * splitting them would mean three scroll listeners instead of one.
  */
-
-/* ------------------------------------------------------------- progress */
-
-export function ReadingProgress({ targetId }: { targetId: string }) {
-  const [pct, setPct] = useState(0);
-
-  useEffect(() => {
-    const article = document.getElementById(targetId);
-    if (!article) return;
-
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const start = article.offsetTop;
-      // How far through the article body the viewport bottom has travelled.
-      const travelled = window.scrollY + window.innerHeight - start;
-      const total = article.offsetHeight;
-      setPct(Math.min(100, Math.max(0, (travelled / total) * 100)));
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(measure);
-    };
-
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [targetId]);
-
-  return (
-    <div
-      className="fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent"
-      role="progressbar"
-      aria-label="Reading progress"
-      aria-valuenow={Math.round(pct)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-    >
-      <div
-        className="h-full bg-accent transition-[width] duration-150 ease-out motion-reduce:transition-none"
-        style={{ width: `${pct}%` }}
-      />
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------- contents */
 
@@ -134,11 +86,16 @@ export function TableOfContents({
 
   if (toc.length < 3) return null; // Not enough sections to be worth the furniture.
 
+  // In the rail the list fills whatever height is left after the proof card and
+  // the CTA have taken theirs, rather than claiming a fixed slice and pushing
+  // them off the bottom of the screen.
+  const listClass =
+    variant === "rail"
+      ? "min-h-0 flex-1 space-y-1 overflow-y-auto pr-1"
+      : "max-h-[min(54vh,420px)] space-y-1 overflow-y-auto pr-1";
+
   const list = (
-    <ol
-      ref={listRef}
-      className="max-h-[min(54vh,420px)] space-y-1 overflow-y-auto pr-1 lg:max-h-[min(52vh,460px)]"
-    >
+    <ol ref={listRef} className={listClass}>
       {toc.map((item) => {
         const current = item.id === active;
         return (
@@ -164,8 +121,8 @@ export function TableOfContents({
 
   if (variant === "rail") {
     return (
-      <div>
-        <p className="label mb-3">Contents</p>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <p className="label mb-3 shrink-0">Contents</p>
         {list}
       </div>
     );
@@ -208,54 +165,119 @@ export function TableOfContents({
   );
 }
 
-/* --------------------------------------------------------------- results */
+/* ----------------------------------------------------------- growth proof */
 
-type Stat = { value: number; prefix?: string; suffix?: string; label: string };
+/**
+ * The proof card under the contents.
+ *
+ * It rotates through three real Search Console results rather than listing all
+ * of them: the rail is 268px wide and a stacked list of nine numbers reads as
+ * noise. One claim at a time, with its own colour, is legible at a glance while
+ * someone is mid-article.
+ *
+ * Rotation pauses on hover and for anyone who asked for reduced motion, and the
+ * dots let a reader drive it themselves.
+ */
+export function GrowthProof() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-export function ResultsCard({ stats }: { stats: Stat[] }) {
-  const [shown, setShown] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Slides in once the reader is into the article, not on first paint, so it
-  // reads as a note that appears rather than another header block.
   useEffect(() => {
-    const reveal = () => {
-      if (window.scrollY > 500) {
-        setShown(true);
-        window.removeEventListener("scroll", reveal);
-      }
-    };
-    reveal();
-    window.addEventListener("scroll", reveal, { passive: true });
-    return () => window.removeEventListener("scroll", reveal);
-  }, []);
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setIndex((i) => (i + 1) % railProof.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const item = railProof[index];
 
   return (
     <div
-      ref={ref}
-      className={`rounded-lg border border-line bg-sunk p-4 transition-all duration-500 ease-out motion-reduce:transition-none ${
-        shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-      }`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative shrink-0 overflow-hidden rounded-xl border border-line bg-surface"
+      style={{ borderTopColor: item.hue, borderTopWidth: "3px" }}
     >
-      <p className="label text-accent">Track record</p>
-      <dl className="mt-3 space-y-3">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <dt className="font-display text-[22px] font-extrabold leading-none tracking-[-0.02em]">
-              {stat.prefix}
-              {stat.value}
-              {stat.suffix}
-            </dt>
-            <dd className="mt-1 text-[12.5px] leading-snug text-muted">{stat.label}</dd>
-          </div>
-        ))}
-      </dl>
-      <Link
-        href="/portfolio"
-        className="mt-4 inline-block text-[13px] font-medium text-accent transition-opacity hover:opacity-75"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full opacity-[0.16] blur-2xl transition-colors duration-700"
+        style={{ background: item.hue }}
+      />
+
+      <div className="relative p-4">
+        <div className="flex items-center justify-between">
+          <p className="label" style={{ color: item.hue }}>
+            Real result
+          </p>
+          <span className="text-[11px] text-faint">{index + 1}/{railProof.length}</span>
+        </div>
+
+        {/* Keyed so React swaps the node and the entry animation replays. */}
+        <div key={item.slug} className="mt-3 animate-[proofIn_420ms_ease-out]">
+          <p
+            className="font-display text-[27px] font-extrabold leading-none tracking-[-0.03em]"
+            style={{ color: item.hue }}
+          >
+            {item.headline}
+          </p>
+          <p className="mt-1.5 text-[12.5px] leading-snug text-muted">{item.detail}</p>
+          <p className="mt-3 text-[13.5px] font-semibold tracking-tight">{item.brand}</p>
+          <p className="text-[12px] text-faint">{item.context}</p>
+        </div>
+
+        <div className="mt-4 flex items-center gap-1.5">
+          {railProof.map((proof, i) => (
+            <button
+              key={proof.slug}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show the ${proof.brand} result`}
+              aria-current={i === index}
+              className="h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none"
+              style={{
+                width: i === index ? 18 : 6,
+                background: i === index ? proof.hue : "var(--line)",
+              }}
+            />
+          ))}
+        </div>
+
+        <p className="mt-3 text-[11px] text-faint">Source: {resultSource}</p>
+
+        <Link
+          href="/portfolio#results"
+          className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold transition-opacity hover:opacity-70"
+          style={{ color: item.hue }}
+        >
+          See all three
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------- work with me */
+
+export function RailCTA({ email }: { email: string }) {
+  return (
+    <div className="shrink-0 rounded-xl border border-line bg-sunk p-4">
+      <p className="text-[13.5px] font-semibold leading-snug tracking-tight">
+        Want numbers like these on your product?
+      </p>
+      <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+        Ten years turning technical products into traffic that converts.
+      </p>
+      <a
+        href={`mailto:${email}?subject=${encodeURIComponent("Growth help")}`}
+        className="mt-3.5 flex items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2.5 text-[13px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
-        See the work &rarr;
-      </Link>
+        Talk to Nahid
+        <span aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   );
 }

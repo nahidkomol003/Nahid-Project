@@ -421,3 +421,13 @@ body {
     --accent-ink: #0b0f0c;
   }
 }
+
+/* Entry for the rotating proof card in the reading rail. */
+@keyframes proofIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[proofIn_420ms_ease-out\] { animation: none; }
+}

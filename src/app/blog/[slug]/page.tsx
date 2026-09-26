@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDate, getAllSlugs, getPost, getRelatedPosts } from "@/lib/wordpress";
 import { prepareArticle } from "@/lib/article";
-import { ReadingProgress, ResultsCard, TableOfContents } from "@/components/article-rail";
+import { GrowthProof, RailCTA, TableOfContents } from "@/components/article-rail";
 import {
   ArticleCTA,
   ArticleShare,
   AuthorCard,
   SummariseWithAI,
 } from "@/components/article-extras";
-import { profile, stats } from "@/lib/career";
+import { profile } from "@/lib/career";
 import { absoluteUrl } from "@/lib/site";
 
 // Pre-render every post at build time; new posts appear via revalidation.
@@ -68,8 +68,6 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <main className="px-5 py-10 sm:px-6 sm:py-14">
-      <ReadingProgress targetId="article-body" />
-
       <div className="mx-auto max-w-[1180px]">
         <Link href="/blog" className="label transition-colors hover:text-ink">
           &larr; All posts
@@ -129,7 +127,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           />
         )}
 
-        <div className="mt-10 gap-12 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_268px] lg:items-start xl:gap-16">
+        <div className="mt-10 gap-12 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] xl:gap-16">
           {/* ---------------- article ---------------- */}
           <div className="min-w-0 max-w-[760px]">
             {/* Contents sit inline above the text on phones, in the rail on desktop. */}
@@ -165,10 +163,15 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </div>
 
           {/* ---------------- rail ---------------- */}
+          {/* The aside stretches to the full height of the grid row (no
+              `items-start`), which is what gives `sticky` room to travel. With
+              the row shrunk to the rail's own height it detached after ~800px
+              of a 17,000px article and the column went blank. */}
           <aside className="hidden lg:block">
-            <div className="sticky top-8 space-y-6">
+            <div className="sticky top-6 flex max-h-[calc(100vh-3rem)] flex-col gap-5">
               {toc.length >= 3 && <TableOfContents toc={toc} variant="rail" />}
-              <ResultsCard stats={stats} />
+              <GrowthProof />
+              <RailCTA email={profile.email} />
             </div>
           </aside>
         </div>

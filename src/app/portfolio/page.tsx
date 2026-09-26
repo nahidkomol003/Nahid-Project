@@ -3,6 +3,7 @@ import { Reveal, RevealGroup } from "@/components/motion";
 import { ArchiveCard, WorkCard } from "@/components/work-grid";
 import { WorkLibrary } from "@/components/work-library";
 import { TestimonialGrid } from "@/components/testimonials";
+import { GrowthResults } from "@/components/growth-results";
 import { testimonials } from "@/lib/testimonials";
 import { library, libraryBrands, libraryCount } from "@/lib/library";
 import { archiveOnly, brandCount, productWork, totalPieces, writing } from "@/lib/work";
@@ -34,6 +35,27 @@ export default function PortfolioPage() {
               client&apos;s brand.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------- verified growth ---------------- */}
+      <section id="results" className="scroll-mt-20 border-b border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <Reveal>
+            <p className="label text-accent">Verified growth</p>
+            <h2 className="font-display mt-4 max-w-3xl text-[30px] font-extrabold leading-[1.06] tracking-[-0.03em] text-balance sm:text-[42px]">
+              Three products, three months each, numbers from the console
+            </h2>
+            <p className="mt-5 max-w-2xl text-[16.5px] leading-relaxed text-muted">
+              Content strategy, documentation and landing copy, run as one system
+              rather than a stack of deliverables. Every figure below is a Google
+              Search Console reading with its starting point shown next to it.
+            </p>
+          </Reveal>
+
+          <div className="mt-12">
+            <GrowthResults />
+          </div>
         </div>
       </section>
 
