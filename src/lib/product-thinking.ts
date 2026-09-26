@@ -83,6 +83,11 @@ export type Thought = {
  */
 export const thoughts: Thought[] = [
   {
+    date: "2026-09-26",
+    title: "If the idea does not grow the product, nothing downstream saves it",
+    body: "Teams fall in love with the idea itself. The clever campaign name, the rebrand, the content series nobody asked for. None of it counts unless the product grows because of it. So every idea gets one question before it gets a budget: which number does this move, and by when? If there is no answer, the idea is not bad, it is unfinished. Send it back. That is the uncomfortable part, because most ideas that feel exciting in a meeting cannot survive that question. Kill those early and you buy room for the few that can.",
+  },
+  {
     date: "2026-09-24",
     title: "Nobody asks for the feature. They ask for the outcome.",
     body: "I sat in on support calls for a plugin last month. Not one person asked how the sync engine worked. They asked whether their orders would still be there on Monday. We had a page explaining the architecture and no page answering the Monday question. We wrote the Monday page. It now converts better than the feature tour.",
