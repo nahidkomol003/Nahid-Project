@@ -70,7 +70,7 @@ export function prepareArticle(rawHtml: string): PreparedArticle {
   });
 
   // The wrapper is what scrolls, so the table keeps normal table layout inside it.
-  html = html.replace(TABLE, (match) => `<div class="table-scroll"><table${match.slice(6)}</div>`);
+  html = html.replace(TABLE, (match) => `<div class="table-scroll" data-lenis-prevent-horizontal><table${match.slice(6)}</div>`);
 
   return { html, toc };
 }

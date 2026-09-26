@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Archivo, Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+// Lenis ships required CSS. Without it `html.lenis, html.lenis body { height:
+// auto }` never applies, and this layout sets html to h-full (height: 100%),
+// which fights the scroller and leaves the page feeling stuck.
+import "lenis/dist/lenis.css";
 import { ScrollProgress, SmoothScroll } from "@/components/smooth-scroll";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";

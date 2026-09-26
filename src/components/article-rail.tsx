@@ -95,7 +95,7 @@ export function TableOfContents({
       : "max-h-[min(54vh,420px)] space-y-1 overflow-y-auto pr-1";
 
   const list = (
-    <ol ref={listRef} className={listClass}>
+    <ol ref={listRef} className={listClass} data-lenis-prevent>
       {toc.map((item) => {
         const current = item.id === active;
         return (
