@@ -131,9 +131,9 @@ export function ServicesPage() {
               />
               <div className="relative overflow-hidden rounded-[22px] border border-line">
                 <Image
-                  src="/me/cover.jpg"
+                  src="/me/desk.jpg"
                   alt={c.hero.imageAlt}
-                  width={1000}
+                  width={937}
                   height={1250}
                   priority
                   sizes="(max-width: 1024px) 90vw, 420px"

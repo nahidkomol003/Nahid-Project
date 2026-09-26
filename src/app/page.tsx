@@ -11,10 +11,10 @@ import {
   SplitHeading,
   SplitLines,
 } from "@/components/motion";
+import { GrowthResults, PriorResults } from "@/components/growth-results";
 import {
   achievements,
   aiSystems,
-  consulting,
   education,
   experience,
   profile,
@@ -68,7 +68,7 @@ export default async function Home() {
           <SplitHeading
             as="h1"
             immediate
-            className="font-display mt-8 max-w-[15ch] text-[52px] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] sm:text-[86px] lg:text-[108px]"
+            className="font-display mt-8 max-w-[16ch] text-[40px] font-extrabold uppercase leading-[0.94] tracking-[-0.04em] sm:text-[62px] lg:text-[76px]"
           >
             Content systems that compound
           </SplitHeading>
@@ -291,35 +291,26 @@ export default async function Home() {
             Brought in to fix growth
           </SplitHeading>
 
-          <RevealGroup className="mt-14 grid gap-7 md:grid-cols-3">
-            {consulting.map((project) => (
-              <div
-                key={project.org}
-                className="flex flex-col rounded-xl border border-line bg-paper p-8 transition-colors hover:border-faint"
-              >
-                <h3 className="font-display text-[22px] font-bold tracking-[-0.02em]">
-                  {project.org}
-                </h3>
-                <p className="label mt-2">{project.kind}</p>
-                <p className="mt-6 text-[16px] font-semibold text-accent">
-                  {project.headline}
-                </p>
-                <ul className="mt-4 flex-1 space-y-3">
-                  {project.points.map((point) => (
-                    <li
-                      key={point}
-                      className="text-[14.5px] leading-relaxed text-muted"
-                    >
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <p className="label mt-7 border-t border-line pt-4">
-                  {project.period}
-                </p>
-              </div>
-            ))}
-          </RevealGroup>
+          <Reveal>
+            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted">
+              Three of these carry a Search Console reading behind every figure.
+              The rest come from his role record. Both are below, marked as
+              what they are.
+            </p>
+          </Reveal>
+
+          <div className="mt-14">
+            <GrowthResults />
+          </div>
+
+          <div className="mt-16 border-t border-line pt-12">
+            <Reveal>
+              <p className="label text-faint">The years before that</p>
+            </Reveal>
+            <div className="mt-9">
+              <PriorResults />
+            </div>
+          </div>
         </div>
       </section>
 

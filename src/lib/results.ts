@@ -93,15 +93,20 @@ export const results: GrowthResult[] = [
   },
 ];
 
-/** Shown in the reading rail, where there is only room for one line per proof. */
-export const railProof = results.map((result) => ({
-  slug: result.slug,
-  brand: result.brand,
-  hue: result.hue,
-  headline: result.metrics[0].delta === "From zero" ? "0 to 689 clicks" : result.metrics[0].delta,
-  detail: `${result.metrics[0].label.toLowerCase()} in ${result.window}`,
-  context: result.context,
-}));
+/**
+ * Shown in the reading rail, where there is only room for one line per proof.
+ *
+ * Six of them, drawn from both sets, so a reader mid-article sees the range
+ * rather than only the three most recent.
+ */
+export const railProof = [
+  { slug: "motionkit", brand: "MotionKit.io", hue: "#2f7df6", headline: "+2,443%", detail: "clicks in 3 months", context: "SaaS product site" },
+  { slug: "shopidevs", brand: "Shopidevs.com", hue: "#16a06a", headline: "+141%", detail: "clicks in 3 months", context: "Scaled an existing site" },
+  { slug: "bricksfly", brand: "BricksFly.com", hue: "#f0791f", headline: "0 to 689", detail: "clicks from a standing start", context: "Built from zero" },
+  { slug: "zoyeq", brand: "ZOYEQ", hue: "#8b5cf6", headline: "$100K", detail: "from one January campaign", context: "2,000+ customers engaged" },
+  { slug: "arraytics", brand: "Arraytics", hue: "#e0397a", headline: "+70%", detail: "organic clicks, 4.1K to 7K", context: "$1K from one launch post" },
+  { slug: "flywp", brand: "FlyWP", hue: "#0ea5a5", headline: "+45%", detail: "organic growth in 6 months", context: "25+ content pieces" },
+];
 
 export const resultSource = "Google Search Console";
 
@@ -162,11 +167,20 @@ export const priorResults: PriorResult[] = [
     proof: ["Topic clusters and authority mapping", "20+ product UX issues found and fixed"],
   },
   {
+    slug: "egenslab",
+    brand: "Egenslab",
+    kind: "WordPress plugins, consulting",
+    period: "2025 to 2026",
+    headline: "Positioning",
+    detail: "and content direction for the plugin portfolio",
+    proof: ["Content and SEO audit", "Ranking and on-page fixes implemented"],
+  },
+  {
     slug: "flywp",
     brand: "FlyWP",
     kind: "WordPress hosting",
     period: "2024",
-    headline: "+20%",
+    headline: "+45%",
     detail: "organic growth in 6 months",
     proof: ["25+ content pieces", "Sole ownership of FlyWP marketing"],
   },
