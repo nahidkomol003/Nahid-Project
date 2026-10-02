@@ -17,8 +17,9 @@ export const revalidate = 3600;
 
 const FOR_CANDIDATES = [
   "Every role links to the employer's own posting, not a reposted copy",
-  "Roles come off the board once they close",
+  "Each one was opened and checked before it went up",
   "Salary is shown only when the employer states it",
+  "Global means open worldwide, so you can apply from Bangladesh",
 ];
 
 export default function ProductMarketingJobsPage() {
@@ -39,7 +40,7 @@ export default function ProductMarketingJobsPage() {
       </header>
 
       <Reveal>
-        <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-3">
+        <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {FOR_CANDIDATES.map((line) => (
             <li key={line} className="grid grid-cols-[16px_1fr] gap-1.5 text-[13.5px] leading-snug text-muted">
               <span aria-hidden="true" className="text-accent">
