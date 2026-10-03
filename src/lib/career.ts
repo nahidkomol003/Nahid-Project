@@ -11,6 +11,9 @@ export const profile = {
   phone: "+880 1841116473",
   location: "Dhaka, Bangladesh",
   linkedin: "https://linkedin.com/in/nahid-sharif",
+  // Confirmed from the oEmbed record of his own shorts, so the handle is his.
+  youtube: "https://www.youtube.com/@nahidkomolofficial",
+  whatsapp: "https://wa.me/8801677006473",
   summary:
     "Product marketer and GTM strategist with 10+ years in SaaS and WordPress. I own product positioning, drive organic growth, and run full-funnel execution across launches, SEO, content, and paid, turning technical features into narratives that convert.",
 };

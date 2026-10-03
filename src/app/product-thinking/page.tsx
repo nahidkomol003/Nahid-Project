@@ -14,6 +14,8 @@ import {
 import { PullQuote } from "@/components/testimonials";
 import { ShareNote } from "@/components/share";
 import { intro, positions, principles, thoughtSlug, thoughts } from "@/lib/product-thinking";
+import { ShortsRow } from "@/components/shorts";
+import { channel, shorts } from "@/lib/shorts";
 import { testimonials } from "@/lib/testimonials";
 import { profile, stats } from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
@@ -231,6 +233,42 @@ export default async function ProductThinkingPage() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- shorts ---------------- */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-6 py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="label text-accent">On camera</p>
+              </Reveal>
+              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+                Shorts
+              </SplitHeading>
+              <Reveal>
+                <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-muted">
+                  The same positions, said out loud in under a minute.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal>
+              <a
+                href={channel}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+              >
+                More on YouTube
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </Reveal>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-3xl">
+            <ShortsRow items={shorts} />
           </div>
         </div>
       </section>

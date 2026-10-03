@@ -4,6 +4,8 @@ import { ArchiveCard, WorkCard } from "@/components/work-grid";
 import { WorkLibrary } from "@/components/work-library";
 import { TestimonialGrid } from "@/components/testimonials";
 import { GrowthResults, PriorResults } from "@/components/growth-results";
+import { BrandWall } from "@/components/brand-wall";
+import { brands } from "@/lib/brands";
 import { testimonials } from "@/lib/testimonials";
 import { library, libraryBrands, libraryCount } from "@/lib/library";
 import { archiveOnly, brandCount, productWork, totalPieces, writing } from "@/lib/work";
@@ -35,6 +37,26 @@ export default function PortfolioPage() {
               client&apos;s brand.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------- brands ---------------- */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <Reveal>
+            <p className="label text-accent">Brands</p>
+            <h2 className="font-display mt-4 max-w-3xl text-[26px] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[34px]">
+              {brands.length} products I have marketed
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-muted">
+              SaaS, WordPress plugins, hosting, eCommerce and agencies. Where a
+              figure is shown, it comes from the results below.
+            </p>
+          </Reveal>
+
+          <div className="mt-10">
+            <BrandWall />
+          </div>
         </div>
       </section>
 

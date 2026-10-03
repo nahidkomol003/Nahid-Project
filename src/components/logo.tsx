@@ -8,7 +8,14 @@ import Link from "next/link";
  * stays a small JPEG. The NK monogram in app/icon.svg carries the same identity
  * at favicon size, where a face would be an unreadable smudge.
  */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({
+  className = "",
+  showName = true,
+}: {
+  className?: string;
+  /** The header shows the mark alone; the footer keeps the full lockup. */
+  showName?: boolean;
+}) {
   return (
     <Link
       href="/"
@@ -24,9 +31,11 @@ export function Logo({ className = "" }: { className?: string }) {
           className="h-full w-full object-cover"
         />
       </span>
-      <span className="font-display text-[16px] font-bold tracking-[-0.02em]">
-        Nahid Komol
-      </span>
+      {showName && (
+        <span className="font-display text-[16px] font-bold tracking-[-0.02em]">
+          Nahid Komol
+        </span>
+      )}
     </Link>
   );
 }
