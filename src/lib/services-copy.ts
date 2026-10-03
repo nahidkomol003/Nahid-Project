@@ -172,9 +172,9 @@ const bn: ServicesCopy = {
         org: "Shopidevs",
         kind: "শপিফাই অ্যাপ",
         stage: "গ্রোথ",
-        metric: "১৪১% বেশি অর্গানিক ক্লিক",
+        metric: "১৬৯% বেশি অর্গানিক ক্লিক",
         detail:
-          "ক্রেতা কোন ধাপে কী খোঁজে, সেই অনুযায়ী পুরো কনটেন্ট নতুন করে সাজিয়েছি। তিন মাসে ক্লিক ২৯৩ থেকে ৭০৬, ইমপ্রেশন ১.১২ লাখ থেকে ২.৯ লাখ।",
+          "ক্রেতা কোন ধাপে কী খোঁজে, সেই অনুযায়ী পুরো কনটেন্ট নতুন করে সাজিয়েছি। তিন মাসে ক্লিক ২৯৪ থেকে ৭৯২, ইমপ্রেশন ১.০৬ লাখ থেকে ৩.১৩ লাখ।",
       },
       {
         org: "ZOYEQ",
@@ -387,9 +387,9 @@ const en: ServicesCopy = {
         org: "Shopidevs",
         kind: "Shopify apps",
         stage: "Growth",
-        metric: "141% more organic clicks",
+        metric: "169% more organic clicks",
         detail:
-          "Rebuilt the content around what buyers search at each stage. In three months clicks went 293 to 706 and impressions 112K to 290K.",
+          "Rebuilt the content around what buyers search at each stage. In three months clicks went 294 to 792 and impressions 106K to 313K.",
       },
       {
         org: "ZOYEQ",

@@ -59,9 +59,9 @@ export const results: GrowthResult[] = [
     window: "3 months",
     method: "AI content workflow",
     metrics: [
-      { label: "Clicks", value: "706", from: "293", delta: "+141%" },
-      { label: "Impressions", value: "290K", from: "112K", delta: "+159%" },
-      { label: "Avg. position", value: "19.7", from: "26.1", delta: "+6.4 positions" },
+      { label: "Clicks", value: "792", from: "294", delta: "+169%" },
+      { label: "Impressions", value: "313K", from: "106K", delta: "+195%" },
+      { label: "Avg. position", value: "18.1", from: "25.8", delta: "+7.7 positions" },
     ],
     delivered: [
       "Content strategy overhaul",
@@ -101,7 +101,7 @@ export const results: GrowthResult[] = [
  */
 export const railProof = [
   { slug: "motionkit", brand: "MotionKit.io", hue: "#2f7df6", headline: "+2,443%", detail: "clicks in 3 months", context: "SaaS product site" },
-  { slug: "shopidevs", brand: "Shopidevs.com", hue: "#16a06a", headline: "+141%", detail: "clicks in 3 months", context: "Scaled an existing site" },
+  { slug: "shopidevs", brand: "Shopidevs.com", hue: "#16a06a", headline: "+169%", detail: "clicks in 3 months", context: "Scaled an existing site" },
   { slug: "bricksfly", brand: "BricksFly.com", hue: "#f0791f", headline: "0 to 689", detail: "clicks from a standing start", context: "Built from zero" },
   { slug: "zoyeq", brand: "ZOYEQ", hue: "#8b5cf6", headline: "$100K", detail: "from one January campaign", context: "2,000+ customers engaged" },
   { slug: "arraytics", brand: "Arraytics", hue: "#e0397a", headline: "+70%", detail: "organic clicks, 4.1K to 7K", context: "$1K from one launch post" },

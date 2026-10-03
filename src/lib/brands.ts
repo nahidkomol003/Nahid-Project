@@ -47,7 +47,7 @@ export const brands: Brand[] = [
     url: "https://shopidevs.com",
     logo: "/brands/shopidevs.svg",
     kind: "Shopify development",
-    result: "+141% clicks",
+    result: "+169% clicks",
   },
   {
     slug: "zoyeq",
