@@ -31,7 +31,7 @@ export const brands: Brand[] = [
     url: "https://motionkit.io",
     logo: "/brands/motionkit.webp",
     kind: "GSAP animation for WordPress",
-    result: "+2,443% clicks",
+    result: "+3,164% clicks",
   },
   {
     slug: "bricksfly",

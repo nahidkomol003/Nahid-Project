@@ -188,9 +188,9 @@ const bn: ServicesCopy = {
         org: "MotionKit.io",
         kind: "SaaS প্রোডাক্ট",
         stage: "গ্রোথ",
-        metric: "২,৪৪৩% বেশি ক্লিক",
+        metric: "৩,১৬৪% বেশি ক্লিক",
         detail:
-          "তিন মাসে ক্লিক ৩০ থেকে ৭৬৩, ইমপ্রেশন ৫২৩ থেকে ১২.৩ হাজার। পুরো ডকুমেন্টেশন, ব্লগ সিস্টেম আর ল্যান্ডিং পেজের লেখা আমার করা।",
+          "তিন মাসে ক্লিক ২৮ থেকে ৯১৪, ইমপ্রেশন ৮০৯ থেকে ১৪.১ হাজার। পুরো ডকুমেন্টেশন, ব্লগ সিস্টেম আর ল্যান্ডিং পেজের লেখা আমার করা।",
       },
       {
         org: "BricksFly.com",
@@ -403,9 +403,9 @@ const en: ServicesCopy = {
         org: "MotionKit.io",
         kind: "SaaS product",
         stage: "Growth",
-        metric: "2,443% more clicks",
+        metric: "3,164% more clicks",
         detail:
-          "In three months clicks went 30 to 763 and impressions 523 to 12.3K. The full documentation set, the blog system and the landing page copy are mine.",
+          "In three months clicks went 28 to 914 and impressions 809 to 14.1K. The full documentation set, the blog system and the landing page copy are mine.",
       },
       {
         org: "BricksFly.com",

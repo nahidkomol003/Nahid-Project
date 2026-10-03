@@ -221,10 +221,14 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
                   <div key={row.metric} className="bg-surface p-5">
                     <p className="label text-faint">{row.metric}</p>
                     <p className="mt-2.5 text-[15px]">
-                      <span className="text-muted">{row.before}</span>
-                      <span aria-hidden="true" className="mx-2 text-faint">
-                        &rarr;
-                      </span>
+                      {row.before && (
+                        <>
+                          <span className="text-muted">{row.before}</span>
+                          <span aria-hidden="true" className="mx-2 text-faint">
+                            &rarr;
+                          </span>
+                        </>
+                      )}
                       <span className="font-display text-[22px] font-extrabold tracking-[-0.03em]">
                         {row.after}
                       </span>
@@ -240,7 +244,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
 
           {item.topPages && (
             <div className="mt-8">
-              <p className="label text-faint">Biggest individual gains, clicks</p>
+              <p className="label text-faint">{item.topPagesLabel}</p>
               <ul className="mt-4 space-y-2">
                 {item.topPages.map((page) => (
                   <li
@@ -251,9 +255,10 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
                     <span className="ml-auto text-muted">
                       {page.before}
                       <span aria-hidden="true" className="mx-1.5 text-faint">
-                        &rarr;
+                        {item.topPagesArrow ? "\u2192" : "\u00b7"}
                       </span>
                       <span className="font-semibold text-ink">{page.after}</span>
+                      {!item.topPagesArrow && <span className="ml-1">clicks</span>}
                     </span>
                     <span className="w-[5.5rem] text-right font-semibold" style={{ color: hue }}>
                       {page.change}
@@ -261,6 +266,27 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {item.product && (
+            <div className="mt-8">
+              <p className="label text-faint">{item.product.label}</p>
+              <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                {item.product.rows.map((row) => (
+                  <div key={row.label} className="bg-surface p-5">
+                    <p
+                      className="font-display text-[28px] font-extrabold leading-none tracking-[-0.035em]"
+                      style={{ color: hue }}
+                    >
+                      {row.value}
+                    </p>
+                    <p className="mt-2.5 text-[13.5px] font-medium">{row.label}</p>
+                    <p className="mt-1 text-[12.5px] leading-snug text-faint">{row.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-faint">{item.product.note}</p>
             </div>
           )}
 

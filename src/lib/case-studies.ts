@@ -43,8 +43,18 @@ export type CaseStudy = {
   /** Month level reading, where one adds something the window does not show. */
   monthly?: { label: string; rows: TableRow[] };
   topPages?: { page: string; before: string; after: string; change: string }[];
+  /** Heading over the top pages list, since the columns differ per study. */
+  topPagesLabel?: string;
+  /** False when `before` and `after` are two separate measures, not a change. */
+  topPagesArrow?: boolean;
   delivered?: string[];
   takeaways?: Finding[];
+  /** Product side numbers, where the client shares a dashboard. */
+  product?: {
+    label: string;
+    note: string;
+    rows: { value: string; label: string; detail: string }[];
+  };
   /** An honest note about what is not on the page yet. */
   pending?: string;
 };
@@ -181,6 +191,8 @@ export const caseStudies: CaseStudy[] = [
       { page: "/find-shopify-product-id/", before: "1", after: "23", change: "+2,200%" },
       { page: "/shopify-product-banner/", before: "3", after: "23", change: "+667%" },
     ],
+    topPagesLabel: "Biggest individual gains, clicks",
+    topPagesArrow: true,
 
     takeaways: [
       {
@@ -204,30 +216,163 @@ export const caseStudies: CaseStudy[] = [
   /* ------------------------------------------------------------ motionkit */
   {
     slug: "motionkit",
-    path: "motionkit-organic-clicks-increased-2443",
+    path: "motionkit-organic-clicks-increased-3164",
     brand: "MotionKit.io",
-    kind: "SaaS product site",
+    kind: "SaaS, GSAP animation for WordPress",
     hue: "#2f7df6",
-    headline: "+2,443%",
-    headlineLabel: "clicks in 3 months",
-    summary: "A SaaS product site taken from 30 clicks a month to 763, with CTR held as volume scaled.",
-    source: "Google Search Console",
+    headline: "+3,164%",
+    headlineLabel: "organic clicks",
+    summary:
+      "A new SaaS product site taken from 28 clicks a month at average position 38 to 914 clicks at position 10, with CTR nearly doubling as volume grew.",
+    source: "Google Search Console, June 2026 against September 2026",
+
+    glance: [
+      { label: "Client", value: "MotionKit" },
+      { label: "Industry", value: "SaaS, GSAP animation platform for WordPress" },
+      {
+        label: "Audience",
+        value: "WordPress designers, agencies and builder users across Elementor, Bricks, Gutenberg and more",
+      },
+      { label: "Engagement", value: "Content, SEO, documentation and landing page copy" },
+      { label: "Timeframe", value: "June 2026, ongoing" },
+      {
+        label: "Services",
+        value: "Topical cluster map, blog content system, full documentation set, comparison pages, per builder landing pages",
+      },
+      { label: "Tools", value: "Search Console, GA4, Semrush, a Claude agent workflow" },
+    ],
+
     bigNumbers: [
-      { value: "763", label: "Clicks", detail: "up from 30" },
-      { value: "12.3K", label: "Impressions", detail: "up from 523" },
-      { value: "6.2%", label: "Average CTR", detail: "up from 5.7%, held at scale" },
+      { value: "+3,164%", label: "Organic clicks", detail: "28 in June to 914 in September" },
+      { value: "28.2", label: "Positions gained", detail: "average position 38.4 to 10.2" },
+      { value: "6.5%", label: "Average CTR", detail: "up from 3.5%, on 17x the impressions" },
     ],
+
+    client:
+      "MotionKit is a no-code GSAP animation platform for WordPress. It lets designers build scroll and timeline animations inside whatever page builder they already use, Elementor, Bricks, Gutenberg, Beaver Builder, Brizy and others, without writing JavaScript. It launched into a category with established competitors and no search presence of its own: in June the site averaged position 38.4, which is page four.",
+
+    challenge: [
+      "A new product site with effectively no organic presence: 28 clicks from 809 impressions in June",
+      "Average position 38.4, meaning almost nothing ranked where anyone would see it",
+      "An established competitor set already holding the commercial queries",
+      "A technical product that buyers evaluate by builder compatibility, which no single page could answer",
+      "Documentation did not exist yet, so neither buyers nor Google had anything to read",
+    ],
+
+    diagnosis: [
+      {
+        title: "The category is searched by example, not by product name.",
+        body: "Nobody searches for a GSAP plugin before they have seen what one does. The highest intent entry point is someone looking at animated sites for inspiration, which is a top of funnel query that most SaaS teams skip because it does not convert on the first visit.",
+      },
+      {
+        title: "The buying decision is settled on comparison queries.",
+        body: "In a category with named incumbents, the last search before a purchase is a comparison. Those pages did not exist, so the comparison was happening on competitor sites and in third party roundups.",
+      },
+      {
+        title: "Compatibility is the objection, and it is builder specific.",
+        body: "An Elementor user and a Bricks user are asking the same question about different software. One page saying it works everywhere answers neither of them in search.",
+      },
+    ],
+
+    phases: [
+      {
+        title: "Inspiration cluster, top of funnel",
+        body: "Built the entry point first: the pages people search before they know a product like this exists. This cluster now carries the largest share of non brand traffic on the site.",
+        items: [
+          "/blog/cool-website-animation-examples, 144 clicks from 4,378 impressions",
+          "/blog/best-animated-websites-to-inspire-you, 77 clicks at position 10.3",
+          "/blog/stunning-gsap-website-examples, 4.85% CTR at position 8.19",
+          "/blog/animated-wordpress-website-examples, 9.52% CTR",
+        ],
+      },
+      {
+        title: "Comparison pages, bottom of funnel",
+        body: "Owned the queries that decide the purchase, naming competitors directly rather than leaving the comparison to someone else's page.",
+        items: [
+          "MotionKit against Motion Page, EaseKit and Animation Addons for Elementor",
+          "Best GSAP alternatives, 547 impressions at position 8.18",
+          "Best Motion Page alternatives, 4.95 average position",
+          "An owned review page for the main competitor",
+        ],
+      },
+      {
+        title: "A landing page per page builder",
+        body: "Rather than one compatibility page, a dedicated page for each builder, so the compatibility question is answered in the search result itself.",
+        items: [
+          "Astra, Beaver Builder, Brizy, Gutenberg, Breakdance, GutenKit, SeedProd, PostX, Royal Addons, Avada, Bricksfly",
+          "Brizy page converting at 40% CTR, Beaver Builder at 25%",
+          "Each one targets the builder name plus the job, not the product name",
+        ],
+      },
+      {
+        title: "Documentation as a ranking asset",
+        body: "The docs were written to be found, not filed. They rank in their own right and carry the queries that come after someone has already installed the product.",
+        items: [
+          "Full documentation set, from getting started to individual effects",
+          "/docs ranking at position 4.81 and earning clicks",
+          "Effect level pages ranking individually, several inside the top five",
+          "An FAQ page pulling a 6.06% CTR",
+        ],
+      },
+    ],
+
     table: [
-      { metric: "Clicks", before: "30", after: "763", change: "+2,443%" },
-      { metric: "Impressions", before: "523", after: "12.3K", change: "+2,252%" },
-      { metric: "Average CTR", before: "5.7%", after: "6.2%", change: "Held at scale" },
+      { metric: "Clicks", before: "28", after: "914", change: "+3,164%" },
+      { metric: "Impressions", before: "809", after: "14.1K", change: "+1,643%" },
+      { metric: "Average CTR", before: "3.5%", after: "6.5%", change: "+86%" },
+      { metric: "Average position", before: "38.4", after: "10.2", change: "28.2 positions" },
     ],
-    delivered: [
-      "Full documentation set",
-      "Blog content system",
-      "Landing page copy",
-      "Topical cluster map",
+
+    monthly: {
+      label: "The full three month window, 30 June to 28 September",
+      rows: [
+        { metric: "Clicks", before: "", after: "1.4K", change: "across the window" },
+        { metric: "Impressions", before: "", after: "21.5K", change: "across the window" },
+        { metric: "Average CTR", before: "", after: "6.5%", change: "position 22.1 overall" },
+      ],
+    },
+
+    topPages: [
+      { page: "/ (homepage)", before: "1,360 imp", after: "504", change: "37.1% CTR" },
+      { page: "/blog/cool-website-animation-examples", before: "4,378 imp", after: "144", change: "pos 11.7" },
+      { page: "/blog/best-animated-websites-to-inspire-you", before: "1,969 imp", after: "77", change: "pos 10.3" },
+      { page: "/blog/stunning-gsap-website-examples", before: "371 imp", after: "18", change: "4.9% CTR" },
+      { page: "/blog/gsap-scroll-animation-examples-wordpress", before: "296 imp", after: "14", change: "pos 7.6" },
+      { page: "/blog/how-apple-uses-animation", before: "481 imp", after: "11", change: "pos 6.2" },
+      { page: "/blog/best-gsap-alternatives", before: "547 imp", after: "9", change: "pos 8.2" },
+      { page: "/docs", before: "354 imp", after: "8", change: "pos 4.8" },
     ],
+    topPagesLabel: "Top earning pages in the window",
+    topPagesArrow: false,
+
+    product: {
+      label: "On the product side",
+      note: "A platform reading taken on 3 October 2026. Organic is one of several channels feeding it, so these are shown as where the product stands, not as numbers attributed to search alone.",
+      rows: [
+        { value: "450", label: "Registered users", detail: "164 active this month, 23 joined that week" },
+        { value: "157", label: "Sites", detail: "80 connected" },
+        { value: "243", label: "Pages tracked", detail: "75 animations published" },
+        { value: "213", label: "Workspaces", detail: "across 32 projects" },
+      ],
+    },
+
+    takeaways: [
+      {
+        title: "Enter the category where people actually start",
+        body: "The biggest non brand page on the site is an inspiration listicle, the kind of post most SaaS teams dismiss as traffic that never converts. It is the first place someone looks before they know the product category exists, and it feeds everything underneath it.",
+      },
+      {
+        title: "Name your competitors on your own pages",
+        body: "The comparison happens whether you publish it or not. The only question is whose page it happens on. Every comparison page here ranks inside the top ten.",
+      },
+      {
+        title: "Split the compatibility question by integration",
+        body: "One page saying it works with everything ranks for nothing. Eleven pages each naming one builder answer the exact question a buyer types, and the two best convert at 40% and 25%.",
+      },
+    ],
+
+    pending:
+      "The homepage carries 504 of the window's clicks at a 37.1% CTR, which is largely brand and direct intent. The honest read is that roughly two thirds of the clicks come from content built during the engagement and one third from the brand itself. A long tail of blog and docs pages still sits at zero clicks with impressions already accruing, which is the next batch to work on rather than a finished picture.",
   },
 
   /* ------------------------------------------------------------ bricksfly */
