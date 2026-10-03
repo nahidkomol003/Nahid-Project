@@ -20,6 +20,8 @@ export type Finding = { title: string; body: string };
 
 export type CaseStudy = {
   slug: string;
+  /** The URL segment, written so the result is readable in the link itself. */
+  path: string;
   brand: string;
   kind: string;
   /** The card colour, matched to the result card on the portfolio page. */
@@ -51,6 +53,7 @@ export const caseStudies: CaseStudy[] = [
   /* ------------------------------------------------------------ shopidevs */
   {
     slug: "shopidevs",
+    path: "shopidevs-organic-growth-increased-169",
     brand: "ShopiDevs",
     kind: "eCommerce SaaS, Shopify apps",
     hue: "#16a06a",
@@ -201,6 +204,7 @@ export const caseStudies: CaseStudy[] = [
   /* ------------------------------------------------------------ motionkit */
   {
     slug: "motionkit",
+    path: "motionkit-organic-clicks-increased-2443",
     brand: "MotionKit.io",
     kind: "SaaS product site",
     hue: "#2f7df6",
@@ -229,6 +233,7 @@ export const caseStudies: CaseStudy[] = [
   /* ------------------------------------------------------------ bricksfly */
   {
     slug: "bricksfly",
+    path: "bricksfly-organic-growth-from-zero-to-689",
     brand: "BricksFly.com",
     kind: "WordPress product site",
     hue: "#f0791f",
