@@ -58,6 +58,16 @@ export function toPlainText(html: string): string {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
+    // Anything numeric the list above did not name, so a new entity from the
+    // editor does not print as "&#8230;" on a card. The em dash is excluded
+    // on purpose: it is handled above, turned into a comma, and decoding it
+    // here would put it back.
+    .replace(/&#(\d+);/g, (match, code) =>
+      Number(code) === 8212 ? match : String.fromCodePoint(Number(code)),
+    )
+    .replace(/&#x([0-9a-f]+);/gi, (match, code) =>
+      parseInt(code, 16) === 0x2014 ? match : String.fromCodePoint(parseInt(code, 16)),
+    )
     .replace(/\s+/g, " ")
     .trim();
 }

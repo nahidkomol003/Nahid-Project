@@ -11,6 +11,7 @@ import {
   AuthorCard,
   SummariseWithAI,
 } from "@/components/article-extras";
+import { ConsultPopup } from "@/components/consult-popup";
 import { profile } from "@/lib/career";
 import { absoluteUrl } from "@/lib/site";
 
@@ -192,6 +193,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </aside>
         )}
       </div>
+
+      {/* Appears after ~35 seconds of visible reading time, once per session. */}
+      <ConsultPopup />
     </main>
   );
 }
