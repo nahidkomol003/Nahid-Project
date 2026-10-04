@@ -13,6 +13,7 @@ import {
   RevealGroup,
   Tilt,
 } from "@/components/motion";
+import { VideoReel } from "@/components/video-reel";
 import { contactDetails, servicesCopy, type Lang } from "@/lib/services-copy";
 
 /**
@@ -147,6 +148,26 @@ export function ServicesPage() {
                   }}
                 />
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------- video ---------------- */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-6 sm:py-16">
+          <Reveal>
+            <p className={`label ${t} text-accent`}>{c.video.eyebrow}</p>
+          </Reveal>
+          <LineHeading
+            key={lang}
+            className={`${t} font-display mt-4 max-w-[18ch] text-[26px] font-extrabold leading-[1.18] tracking-[-0.025em] sm:text-[38px]`}
+          >
+            {c.video.heading}
+          </LineHeading>
+          <Reveal>
+            <div className="mt-9">
+              <VideoReel id="EZ2SMkBL8hY" title={c.video.title} playLabel={c.video.play} />
             </div>
           </Reveal>
         </div>

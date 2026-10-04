@@ -24,6 +24,7 @@ export type ServicesCopy = {
     footnote: string;
     imageAlt: string;
   };
+  video: { eyebrow: string; heading: string; title: string; play: string };
   proof: { value: number; prefix?: string; suffix?: string; label: string }[];
   ticker: string[];
   services: {
@@ -87,6 +88,12 @@ const bn: ServicesCopy = {
     whatsapp: "হোয়াটসঅ্যাপ",
     footnote: "১০ বছরের বেশি অভিজ্ঞতা · SaaS, WordPress ও ই-কমার্স · বাংলা ও ইংরেজি",
     imageAlt: "নাহিদ কোমল",
+  },
+  video: {
+    eyebrow: "ভিডিওতে দেখুন",
+    heading: "এক মিনিটে আমার কাজের ধরন",
+    title: "আপনার SaaS-এর জন্য GTM স্ট্র্যাটেজি দরকার? নাহিদ কমলের সাথে পরিচিত হোন",
+    play: "ভিডিও চালান",
   },
   proof: [
     { value: 100, prefix: "$", suffix: "K", label: "একটা ক্যাম্পেইন থেকে বিক্রি" },
@@ -302,6 +309,12 @@ const en: ServicesCopy = {
     whatsapp: "WhatsApp",
     footnote: "10+ years · SaaS, WordPress and eCommerce · Bangla and English",
     imageAlt: "Nahid Komol",
+  },
+  video: {
+    eyebrow: "Watch",
+    heading: "What working with me looks like",
+    title: "Need a GTM Strategy for Your SaaS? Meet Nahid Komol",
+    play: "Play the video",
   },
   proof: [
     { value: 100, prefix: "$", suffix: "K", label: "in sales from one campaign" },
