@@ -52,16 +52,14 @@ function ResultCard({
   return (
     <article
       ref={ref}
-      className={`group relative overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-700 ease-out motion-reduce:transition-none ${
+      className={`group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--lift)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
         shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
     >
-      {/* Each result gets its own colour so three wins do not blur together. */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: result.hue }} />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-[0.14] blur-3xl transition-transform duration-700 group-hover:scale-125 motion-reduce:transition-none"
+        className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-[0.14] blur-3xl transition-all duration-700 ease-out group-hover:-translate-x-6 group-hover:translate-y-4 group-hover:scale-150 group-hover:opacity-[0.26] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
         style={{ background: result.hue }}
       />
 

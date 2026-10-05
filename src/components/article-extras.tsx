@@ -32,7 +32,7 @@ const iconClass =
   "grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-[color:var(--accent-ink)] focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 const pillClass =
-  "inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[12.5px] font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3.5 text-[12.5px] font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 /**
  * Article sharing. Unlike the quote sharing on Product Thinking, a post is a
@@ -202,7 +202,7 @@ export function SummariseWithAI({ title, url }: { title: string; url: string }) 
             href={tool.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[13.5px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[13.5px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             {tool.name}
             <svg
@@ -268,7 +268,7 @@ export function AuthorCard({
             {credentials.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-line px-2.5 py-1 text-[12px] text-muted"
+                className="rounded-lg border border-line px-2.5 py-1 text-[12px] text-muted"
               >
                 {item}
               </li>
@@ -364,7 +364,7 @@ export function ArticleCTA({ email }: { email: string }) {
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${email}?subject=${enc("About your article")}`}
-            className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[14px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-lg bg-paper px-5 py-2.5 text-[14px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Email me
             <svg
@@ -384,7 +384,7 @@ export function ArticleCTA({ email }: { email: string }) {
               Google, and a link from every indexed post would surface it. */}
           <Link
             href="/portfolio"
-            className="rounded-full border px-5 py-2.5 text-[14px] font-medium transition-colors duration-200"
+            className="rounded-lg border px-5 py-2.5 text-[14px] font-medium transition-colors duration-200"
             style={{
               borderColor: "color-mix(in srgb, var(--paper) 30%, transparent)",
               color: "color-mix(in srgb, var(--paper) 85%, transparent)",

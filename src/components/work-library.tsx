@@ -56,7 +56,7 @@ export function WorkLibrary({
         <button
           type="button"
           onClick={() => pick(null)}
-          className={`rounded-full border px-3.5 py-1.5 font-mono text-[11.5px] uppercase tracking-wider transition-colors ${
+          className={`rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
             brand === null
               ? "border-ink bg-ink text-paper"
               : "border-line text-muted hover:border-ink hover:text-ink"
@@ -69,7 +69,7 @@ export function WorkLibrary({
             key={b.name}
             type="button"
             onClick={() => pick(b.name)}
-            className={`rounded-full border px-3.5 py-1.5 font-mono text-[11.5px] uppercase tracking-wider transition-colors ${
+            className={`rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
               brand === b.name
                 ? "border-ink bg-ink text-paper"
                 : "border-line text-muted hover:border-ink hover:text-ink"

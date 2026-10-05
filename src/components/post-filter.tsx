@@ -65,7 +65,7 @@ export function PostFilter({ posts }: Props) {
                 type="button"
                 onClick={() => setActive(chip.slug)}
                 aria-pressed={current}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 motion-reduce:transition-none ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 motion-reduce:transition-none ${
                   current
                     ? "border-accent bg-accent text-[color:var(--accent-ink)]"
                     : "border-line text-muted hover:-translate-y-0.5 hover:border-accent hover:text-accent motion-reduce:hover:translate-y-0"

@@ -56,7 +56,7 @@ export function ServicesPage() {
   const t = lang === "bn" ? "bn" : "";
 
   return (
-    <main className="bd-theme" lang={lang}>
+    <main lang={lang}>
       <LangToggle lang={lang} onChoose={choose} copy={c.toggle} />
       <ConnectPopup copy={c.popup} lang={lang} />
 
@@ -92,7 +92,7 @@ export function ServicesPage() {
                 <Magnetic>
                   <a
                     href={`tel:${contactDetails.phoneDial}`}
-                    className={`${t} inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-semibold text-[color:var(--accent-ink)]`}
+                    className={`${t} inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-[15px] font-semibold text-[color:var(--accent-ink)]`}
                   >
                     {c.hero.call}
                     <span className="font-mono text-[13px] opacity-80">
@@ -104,7 +104,7 @@ export function ServicesPage() {
                   href={contactDetails.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${t} inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                  className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
                 >
                   <WhatsAppGlyph />
                   {c.hero.whatsapp}
@@ -358,7 +358,7 @@ export function ServicesPage() {
               <Magnetic>
                 <a
                   href={`tel:${contactDetails.phoneDial}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)]"
                 >
                   <span className="font-mono">{contactDetails.phoneDisplay}</span>
                 </a>
@@ -367,7 +367,7 @@ export function ServicesPage() {
                 href={contactDetails.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${t} inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
               >
                 <WhatsAppGlyph />
                 {c.contact.whatsappLabel}
@@ -377,7 +377,7 @@ export function ServicesPage() {
               </a>
               <a
                 href={`mailto:${contactDetails.email}`}
-                className={`${t} inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
               >
                 {c.contact.emailLabel}
               </a>

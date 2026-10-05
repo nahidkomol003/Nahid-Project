@@ -27,7 +27,7 @@ function BrandTile({ brand }: { brand: Brand }) {
   const inner = (
     <>
       {brand.result && (
-        <span className="absolute right-2.5 top-2.5 rounded-full bg-accent/10 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
+        <span className="absolute right-2.5 top-2.5 rounded-lg bg-accent/10 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
           {brand.result}
         </span>
       )}

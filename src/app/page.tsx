@@ -50,7 +50,7 @@ function SectionHeading({
       {eyebrow && <p className="label text-accent">{eyebrow}</p>}
       <h2 className="mt-2 text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[36px]">
         {lead} <span className="tone">{tone}</span>
-        {tail ? ` ${tail}` : ""}
+        {tail}
       </h2>
       {body && (
         <p className={`mt-4 text-[16px] leading-relaxed text-muted ${centred ? "mx-auto" : ""}`}>{body}</p>

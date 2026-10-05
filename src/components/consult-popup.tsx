@@ -113,13 +113,6 @@ export function ConsultPopup() {
           className="pointer-events-none absolute -right-14 -top-16 h-44 w-44 rounded-full opacity-[0.18] blur-2xl"
           style={{ background: "var(--accent)" }}
         />
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[3px]"
-          style={{
-            background: `linear-gradient(90deg, ${PROOF[0].hue}, ${PROOF[1].hue}, ${PROOF[2].hue})`,
-          }}
-        />
 
         <button
           type="button"

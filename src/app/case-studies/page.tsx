@@ -112,13 +112,13 @@ export default function CaseStudiesPage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent("Growth help")}`}
-                className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="rounded-lg bg-accent px-6 py-3 text-[14.5px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 Talk to Nahid
               </a>
               <Link
                 href={"/portfolio" as Route}
-                className="rounded-full border border-line px-6 py-3 text-[14.5px] font-medium transition-colors hover:border-accent hover:text-accent"
+                className="rounded-lg border border-line px-6 py-3 text-[14.5px] font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 See the published work
               </Link>

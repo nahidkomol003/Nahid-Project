@@ -198,8 +198,7 @@ export function GrowthProof() {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative shrink-0 overflow-hidden rounded-xl border border-line bg-surface"
-      style={{ borderTopColor: item.hue, borderTopWidth: "3px" }}
+      className="relative shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--lift)] transition-shadow duration-300 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none"
     >
       <div
         aria-hidden="true"

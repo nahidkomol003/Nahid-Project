@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 // which fights the scroller and leaves the page feeling stuck.
 import "lenis/dist/lenis.css";
 import { ScrollProgress, SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollTop } from "@/components/scroll-top";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
+        <ScrollTop />
       </body>
     </html>
   );

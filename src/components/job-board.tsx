@@ -48,7 +48,7 @@ export function JobBoard({ jobs, email }: { jobs: Job[]; email: string }) {
                   type="button"
                   onClick={() => setActive(value)}
                   aria-pressed={current}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 motion-reduce:transition-none ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 motion-reduce:transition-none ${
                     current
                       ? "border-accent bg-accent text-[color:var(--accent-ink)]"
                       : "border-line text-muted hover:-translate-y-0.5 hover:border-accent hover:text-accent motion-reduce:hover:translate-y-0"
@@ -105,14 +105,14 @@ function JobCard({ job }: { job: Job }) {
             {job.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-line px-2.5 py-1 text-[12px] text-muted"
+                className="rounded-lg border border-line px-2.5 py-1 text-[12px] text-muted"
               >
                 {tag}
               </span>
             ))}
             {/* Only shown when the employer states one. Never estimated. */}
             {job.salary && (
-              <span className="rounded-full bg-sunk px-2.5 py-1 text-[12px] font-medium">
+              <span className="rounded-lg bg-sunk px-2.5 py-1 text-[12px] font-medium">
                 {job.salary}
               </span>
             )}
@@ -124,7 +124,7 @@ function JobCard({ job }: { job: Job }) {
             href={job.applyUrl}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-5 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Apply
             <svg
@@ -170,13 +170,13 @@ function EmptyBoard({ email }: { email: string }) {
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <a
           href={`mailto:${email}?subject=${encodeURIComponent("Post a product marketing role")}`}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           Post a role
         </a>
         <a
           href={`mailto:${email}?subject=${encodeURIComponent("Tell me when roles are posted")}`}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
         >
           Tell me when roles go up
         </a>

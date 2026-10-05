@@ -340,16 +340,17 @@ body {
 }
 
 /* Inverted band used for the services hero. */
+/*
+ * Was a dark green inversion for the services hero. The site now runs one
+ * light palette end to end, so this is a tinted band rather than a flip:
+ * it still separates the hero from what follows, without a page that looks
+ * like it belongs to a different site.
+ */
 .bd-invert {
-  --paper: #12150f;
-  --surface: #1a1e16;
-  --ink: #f6f7f2;
-  --muted: #b3b9ab;
-  --faint: #868d7e;
-  --line: #2b3128;
-  --accent: #6ee7a8;
-  --accent-ink: #0b0e08;
-  background: var(--paper);
+  --paper: var(--sunk);
+  background:
+    radial-gradient(55% 60% at 75% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    var(--sunk);
   color: var(--ink);
 }
 
@@ -397,11 +398,11 @@ body {
   color: var(--ink);
 }
 
-/* Warm wash behind the POV hero. */
+/* Wash behind the POV hero, in the site accent rather than the old orange. */
 .thinking-glow {
   background:
-    radial-gradient(60% 55% at 22% 18%, rgba(255, 106, 31, 0.22), transparent 70%),
-    radial-gradient(45% 45% at 85% 12%, rgba(255, 168, 61, 0.14), transparent 70%);
+    radial-gradient(60% 55% at 22% 18%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 85% 12%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
 }
 
 /* Portrait treatment: warmed, contrast lifted, background pushed down. */

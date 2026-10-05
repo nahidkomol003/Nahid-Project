@@ -41,14 +41,14 @@ export default async function ProductThinkingPage() {
   const posts = await getPostSummaries(3);
 
   return (
-    <main className="thinking-theme">
+    <main>
       {/* ---------------- hero ---------------- */}
       <section className="thinking-glow relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.28] [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_30%,black,transparent)]"
         />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-20 sm:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-14 sm:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
           <div>
           <Reveal>
             <p className="label text-accent">{intro.eyebrow}</p>
@@ -57,7 +57,7 @@ export default async function ProductThinkingPage() {
           <SplitHeading
             as="h1"
             immediate
-            className="font-display mt-7 max-w-[16ch] text-[44px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] sm:text-[78px]"
+            className="mt-6 max-w-[18ch] text-[36px] font-bold leading-[1.12] tracking-[-0.025em] sm:text-[52px]"
           >
             {intro.heading}
           </SplitHeading>
@@ -73,7 +73,7 @@ export default async function ProductThinkingPage() {
             <Magnetic className="inline-block">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-block rounded-full bg-accent px-7 py-3.5 text-[15px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
+                className="inline-block rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
               >
                 Argue with me
               </a>
@@ -81,7 +81,7 @@ export default async function ProductThinkingPage() {
             <Magnetic className="inline-block">
               <Link
                 href="/blog"
-                className="inline-block rounded-full border border-line px-7 py-3.5 text-[15px] font-medium transition-colors hover:border-ink"
+                className="inline-block rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-ink"
               >
                 Read the long versions
               </Link>
@@ -140,11 +140,11 @@ export default async function ProductThinkingPage() {
       </section>
 
       {/* ---------------- positions ---------------- */}
-      <section className="mx-auto max-w-6xl px-6 py-28">
+      <section className="mx-auto max-w-6xl px-6 py-20">
         <Reveal>
           <p className="label">Where I stand</p>
         </Reveal>
-        <SplitHeading className="font-display mt-5 max-w-[18ch] text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+        <SplitHeading className="mt-4 max-w-[20ch] text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[38px]">
           Six positions I keep defending
         </SplitHeading>
 
@@ -174,13 +174,13 @@ export default async function ProductThinkingPage() {
 
       {/* ---------------- thoughts ---------------- */}
       <section className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-6 py-28">
+        <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Reveal>
                 <p className="label text-accent">Thoughts</p>
               </Reveal>
-              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+              <SplitHeading className="mt-4 text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[36px]">
                 Thinking out loud
               </SplitHeading>
             </div>
@@ -239,13 +239,13 @@ export default async function ProductThinkingPage() {
 
       {/* ---------------- shorts ---------------- */}
       <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 py-28">
+        <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Reveal>
                 <p className="label text-accent">On camera</p>
               </Reveal>
-              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+              <SplitHeading className="mt-4 text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[36px]">
                 Shorts
               </SplitHeading>
               <Reveal>
@@ -259,7 +259,7 @@ export default async function ProductThinkingPage() {
                 href={channel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 More on YouTube
                 <span aria-hidden="true">&rarr;</span>
@@ -275,11 +275,11 @@ export default async function ProductThinkingPage() {
 
       {/* ---------------- principles ---------------- */}
       <section className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-6 py-28">
+        <div className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
             <p className="label">How I work</p>
           </Reveal>
-          <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+          <SplitHeading className="mt-4 text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[36px]">
             Rules I do not bend
           </SplitHeading>
 
@@ -300,19 +300,19 @@ export default async function ProductThinkingPage() {
       </section>
 
       {/* ---------------- pull quote ---------------- */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="mx-auto max-w-6xl px-6 py-20">
         <PullQuote item={testimonials[0]} />
       </section>
 
       {/* ---------------- long versions ---------------- */}
       {posts.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 py-28">
+        <section className="mx-auto max-w-6xl px-6 py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Reveal>
                 <p className="label">The long versions</p>
               </Reveal>
-              <SplitHeading className="font-display mt-5 text-[36px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-[52px]">
+              <SplitHeading className="mt-4 text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[36px]">
                 Written out in full
               </SplitHeading>
             </div>
@@ -349,7 +349,7 @@ export default async function ProductThinkingPage() {
       {/* ---------------- contact ---------------- */}
       <section className="thinking-glow border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-32 text-center">
-          <SplitHeading className="font-display mx-auto max-w-[16ch] text-[38px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] sm:text-[68px]">
+          <SplitHeading className="mx-auto max-w-[20ch] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] sm:text-[44px]">
             Think I am wrong?
           </SplitHeading>
 
