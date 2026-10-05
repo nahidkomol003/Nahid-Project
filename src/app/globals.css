@@ -1,15 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #fbfaf9;
+  /* A product-company palette: white page, white cards lifted off a cool
+     tint, navy text rather than black, one confident blue. The old warm
+     cream and olive read as a designer portfolio, which is the look we are
+     deliberately leaving behind. */
+  --paper: #ffffff;
   --surface: #ffffff;
-  --sunk: #f2f1ef;
-  --ink: #101113;
-  --muted: #5c5f66;
-  --faint: #8b8f97;
-  --line: #e3e1de;
-  --accent: #2743e3;
+  --sunk: #f4f7fc;
+  --ink: #101a33;
+  --muted: #55657f;
+  --faint: #8794ab;
+  --line: #e4eaf4;
+  --accent: #2563eb;
   --accent-ink: #ffffff;
+  --accent-soft: #eef3ff;
+  /* Card lift, used instead of heavy borders. */
+  --lift: 0 1px 2px rgba(16, 26, 51, 0.04), 0 8px 24px -12px rgba(16, 26, 51, 0.12);
+  --lift-hover: 0 2px 4px rgba(16, 26, 51, 0.05), 0 16px 40px -16px rgba(16, 26, 51, 0.2);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,8 +29,11 @@
     --muted: #a0a5ad;
     --faint: #71767e;
     --line: #262a30;
-    --accent: #8296ff;
+    --accent: #6d8bff;
     --accent-ink: #0c0d0f;
+    --accent-soft: #151a2b;
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --lift-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
   }
 }
 
@@ -73,11 +84,18 @@ body {
 }
 
 /* Small caps label used for eyebrows and metadata throughout the site. */
+/*
+ * Section eyebrows and meta lines.
+ *
+ * This used to be uppercase monospace with wide tracking, which is the single
+ * most recognisable tell of a generated portfolio template and sat on every
+ * section of every page. Same class, same places, ordinary sentence case.
+ */
 .label {
-  font-family: var(--font-geist-mono), var(--font-bengali), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--faint);
 }
 
@@ -434,4 +452,38 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-\[proofIn_420ms_ease-out\] { animation: none; }
+}
+
+
+/* ------------------------------------------------------------------
+ * Shared pieces for the product-company layout.
+ * ------------------------------------------------------------------ */
+
+/* The two-tone section heading: dark sentence, one word in the accent. */
+.tone {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--lift);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+a.card:hover,
+.card-hover:hover {
+  box-shadow: var(--lift-hover);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  a.card:hover,
+  .card-hover:hover {
+    transform: none;
+  }
 }

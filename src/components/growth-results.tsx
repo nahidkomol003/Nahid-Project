@@ -67,7 +67,7 @@ function ResultCard({
 
       <div className="relative p-6 sm:p-7">
         <div
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]"
+          className="inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[12px] font-semibold"
           style={{ background: `color-mix(in srgb, ${result.hue} 12%, transparent)`, color: result.hue }}
         >
           {result.method}

@@ -77,7 +77,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <a
               href="mailto:nahidsharif626@gmail.com"
-              className="shrink-0 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition-opacity hover:opacity-85"
+              className="shrink-0 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-[13px] font-semibold text-[color:var(--accent-ink)] transition-opacity hover:opacity-90"
             >
               Book a call
             </a>

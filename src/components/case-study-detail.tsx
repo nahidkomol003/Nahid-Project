@@ -84,7 +84,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
               <dl className="mt-4 space-y-3.5">
                 {item.glance.map((row) => (
                   <div key={row.label}>
-                    <dt className="text-[11px] uppercase tracking-[0.1em] text-faint">{row.label}</dt>
+                    <dt className="text-[12px] font-medium text-faint">{row.label}</dt>
                     <dd className="mt-1 text-[13.5px] leading-snug">{row.value}</dd>
                   </div>
                 ))}
@@ -131,7 +131,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
                 <div className="grid gap-5 sm:grid-cols-[1fr_1fr] sm:gap-8">
                   <div>
                     <span
-                      className="inline-block rounded-full px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em]"
+                      className="inline-block rounded-md px-2.5 py-1 text-[12px] font-semibold"
                       style={{ background: `color-mix(in srgb, ${hue} 12%, transparent)`, color: hue }}
                     >
                       Phase {i + 1}
