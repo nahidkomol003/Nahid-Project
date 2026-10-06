@@ -213,6 +213,128 @@ export const caseStudies: CaseStudy[] = [
       "CTR held flat at 0.3% across both windows. The growth came from ranking for more queries and appearing far more often, not yet from a higher click-through rate. Titles and meta descriptions are the next lever, and one page, /countdown-banner-on-shopify/, still converts nothing from a page one adjacent position.",
   },
 
+  /* ------------------------------------------------------------ arraytics */
+  {
+    slug: "arraytics",
+    path: "arraytics-organic-clicks-increased-83",
+    brand: "Arraytics",
+    kind: "WordPress products, Themewinter and Eventin",
+    hue: "#e0397a",
+    headline: "+83%",
+    headlineLabel: "monthly organic clicks",
+    summary:
+      "Monthly organic clicks stuck at 4.1K, most pages failing Core Web Vitals and a blog describing a product that had moved on.",
+    source: "Google Search Console, across the engagement",
+
+    glance: [
+      { label: "Client", value: "Arraytics" },
+      { label: "Industry", value: "WordPress products, including Themewinter and Eventin" },
+      { label: "Audience", value: "WordPress site owners, event organisers and agencies" },
+      { label: "Engagement", value: "Contract, SEO and content" },
+      { label: "Timeframe", value: "April 2025 to January 2026" },
+      {
+        label: "Services",
+        value: "Technical SEO, Core Web Vitals remediation, blog refresh, evergreen content, product tutorials",
+      },
+      { label: "Tools", value: "Search Console, GA4, Core Web Vitals reporting, Semrush" },
+    ],
+
+    bigNumbers: [
+      { value: "+83%", label: "Monthly organic clicks", detail: "4.1K to 7.5K" },
+      { value: "Full pass", label: "Core Web Vitals", detail: "Themewinter, down from 2s+ load" },
+      { value: "$1K", label: "From one launch post", detail: "direct revenue, attributed" },
+    ],
+
+    client:
+      "Arraytics builds WordPress products, including the Themewinter theme portfolio and Eventin, their event management plugin. Real customers, real revenue, and organic traffic that had stopped moving. Monthly clicks had settled at 4.1K and were not climbing, which is the harder version of a traffic problem: nothing is obviously broken, so there is nothing obvious to fix.",
+
+    challenge: [
+      "Monthly organic clicks stuck at 4.1K and refusing to move",
+      "Most pages failing Core Web Vitals, with Themewinter loading in over two seconds",
+      "Landing pages out of date, describing a product that had since changed",
+      "Blog posts out of date, so the pages that already ranked sent people to stale claims",
+      "No case studies gathered, despite having customers worth writing about",
+      "No reviews captured, so none of the social proof the product had earned was visible",
+    ],
+
+    diagnosis: [
+      {
+        title: "The site was failing its own technical baseline.",
+        body: "Most pages did not pass Core Web Vitals and Themewinter was loading in over two seconds. Publishing more content onto a site that search engines are reluctant to rank is spending money on the wrong end of the problem.",
+      },
+      {
+        title: "The content had aged out from under the product.",
+        body: "The blog and the landing pages both described an earlier version of the product. The pages that already ranked were still working, and sending people to claims that were no longer true.",
+      },
+      {
+        title: "The proof existed and nobody had collected it.",
+        body: "No case studies gathered and no reviews captured, on a product with real customers. A business selling as though it has no evidence is a positioning problem, not a traffic one, and no amount of content fixes it.",
+      },
+    ],
+
+    phases: [
+      {
+        title: "Fix the technical base first",
+        body: "Technical remediation came before any new publishing, so the content work was not going onto a site that could not carry it.",
+        items: [
+          "Core Web Vitals remediation across the failing pages",
+          "Full Core Web Vitals pass for Themewinter, down from 2s+ load",
+          "On-page and technical SEO fixes shipped with their developers",
+        ],
+      },
+      {
+        title: "Update everything that already ranked",
+        body: "The existing blog was the fastest asset available: pages with demand already attached, losing the visit to stale information.",
+        items: [
+          "Every existing blog post updated",
+          "Claims brought back in line with the current product",
+          "Internal links rebuilt as the content changed",
+        ],
+      },
+      {
+        title: "Publish evergreen content",
+        body: "New posts chosen for durability rather than for news value, so the work kept earning after the month it was published in.",
+        items: [
+          "New evergreen posts added to the clusters that could carry them",
+          "20+ posts ended up driving the entire site's organic traffic",
+          "One launch post produced $1K in directly attributed revenue",
+        ],
+      },
+      {
+        title: "Write the product tutorials",
+        body: "The questions a customer has after they buy are also search queries, and nobody had answered them on the product's own site.",
+        items: [
+          "Product tutorials created from scratch",
+          "Post-purchase questions answered on the domain rather than in support",
+        ],
+      },
+    ],
+
+    table: [
+      { metric: "Monthly organic clicks", before: "4.1K", after: "7.5K", change: "+83%" },
+      { metric: "Core Web Vitals, Themewinter", before: "Failing, 2s+ load", after: "Full pass", change: "Fixed" },
+      { metric: "Revenue from one launch post", before: "None tracked", after: "$1K", change: "Directly attributed" },
+    ],
+
+    takeaways: [
+      {
+        title: "Fix the technical base before you buy more content",
+        body: "Most pages were failing Core Web Vitals. Publishing into that is paying for content that search engines are already reluctant to serve. The unglamorous fix goes first because it is what makes everything after it work.",
+      },
+      {
+        title: "A stale page that ranks is the cheapest win on the site",
+        body: "Updating what already had demand moved the number faster than anything new. Those pages had already done the hard part, which is earning the position.",
+      },
+      {
+        title: "Traffic cannot fix missing proof",
+        body: "No case studies and no reviews, on a product people were already paying for. That gap costs conversions at every traffic level, and it is the one thing more visitors make worse rather than better.",
+      },
+    ],
+
+    pending:
+      "The social proof gap was diagnosed rather than closed during this engagement: the case studies and reviews were identified as missing, and the outdated landing pages were flagged, but the work delivered here was technical SEO, the blog refresh, evergreen publishing and the product tutorials. The traffic figure is the result of that content and technical work, not of a conversion rebuild.",
+  },
+
   /* ------------------------------------------------------------ motionkit */
   {
     slug: "motionkit",

@@ -97,7 +97,7 @@ const bn: ServicesCopy = {
   },
   proof: [
     { value: 100, prefix: "$", suffix: "K", label: "একটা ক্যাম্পেইন থেকে বিক্রি" },
-    { value: 70, suffix: "%", label: "গুগল ক্লিক বেড়েছে, ৪.১ হাজার থেকে ৭ হাজার" },
+    { value: 83, suffix: "%", label: "গুগল ক্লিক বেড়েছে, ৪.১ হাজার থেকে ৭.৫ হাজার" },
     { value: 500, suffix: "+", label: "লেখা গুগলের প্রথম পাতায় আছে" },
     { value: 10, suffix: "+", label: "বছর ধরে এই কাজটাই করছি" },
   ],
@@ -171,9 +171,9 @@ const bn: ServicesCopy = {
         org: "Arraytics",
         kind: "WordPress ও SaaS",
         stage: "গ্রোথ",
-        metric: "৭০% বেশি অর্গানিক ক্লিক",
+        metric: "৮৩% বেশি অর্গানিক ক্লিক",
         detail:
-          "মাসিক ক্লিক ৪.১ হাজার থেকে ৭ হাজারে গেছে। ২০টা লেখা থেকেই সাইটের পুরো অর্গানিক ট্রাফিক এসেছে, আর একটা লঞ্চ পোস্ট থেকেই সরাসরি ১ হাজার ডলারের বিক্রি।",
+          "মাসিক ক্লিক ৪.১ হাজার থেকে ৭.৫ হাজারে গেছে। ২০টা লেখা থেকেই সাইটের পুরো অর্গানিক ট্রাফিক এসেছে, আর একটা লঞ্চ পোস্ট থেকেই সরাসরি ১ হাজার ডলারের বিক্রি।",
       },
       {
         org: "Shopidevs",
@@ -318,7 +318,7 @@ const en: ServicesCopy = {
   },
   proof: [
     { value: 100, prefix: "$", suffix: "K", label: "in sales from one campaign" },
-    { value: 70, suffix: "%", label: "more Google clicks, 4.1K to 7K" },
+    { value: 83, suffix: "%", label: "more Google clicks, 4.1K to 7.5K" },
     { value: 500, suffix: "+", label: "articles ranking on Google" },
     { value: 10, suffix: "+", label: "years doing exactly this" },
   ],
@@ -392,9 +392,9 @@ const en: ServicesCopy = {
         org: "Arraytics",
         kind: "WordPress and SaaS",
         stage: "Growth",
-        metric: "70% more organic clicks",
+        metric: "83% more organic clicks",
         detail:
-          "Monthly clicks went from 4.1K to 7K. Twenty posts drove the site's entire organic traffic, and a single launch post brought $1K in direct sales.",
+          "Monthly clicks went from 4.1K to 7.5K. Twenty posts drove the site's entire organic traffic, and a single launch post brought $1K in direct sales.",
       },
       {
         org: "Shopidevs",

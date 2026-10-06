@@ -113,9 +113,9 @@ export const consulting = [
     org: "Arraytics",
     kind: "WordPress & SaaS · Contract",
     period: "Apr 2025–Jan 2026",
-    headline: "70% organic click growth",
+    headline: "83% organic click growth",
     points: [
-      "Grew monthly organic clicks 4.1K → 7K through SEO execution and SERP optimization.",
+      "Grew monthly organic clicks 4.1K → 7.5K through technical SEO, a full blog refresh and new evergreen content.",
       "20+ blog posts drove 100% of the site's organic traffic; $1K direct revenue from a single launch post.",
       "Led technical remediation for Themewinter: full Core Web Vitals pass from 2s+ load.",
     ],
@@ -144,7 +144,7 @@ export const consulting = [
 
 export const achievements = [
   "Led a $100K January sales campaign end-to-end, engaging 2,000+ customers",
-  "Grew organic clicks ~70% (4.1K → 7K) at Arraytics",
+  "Grew organic clicks 83% (4.1K → 7.5K) at Arraytics",
   "$1K from a single launch blog; $2K from a single content piece, direct attribution",
   "Full Core Web Vitals pass for Themewinter, down from 2s+ page load",
   "500+ articles ranked, 20+ Featured Snippets, Employee of the Year",

@@ -104,7 +104,7 @@ export const railProof = [
   { slug: "shopidevs", brand: "Shopidevs.com", hue: "#16a06a", headline: "+169%", detail: "clicks in 3 months", context: "Scaled an existing site" },
   { slug: "bricksfly", brand: "BricksFly.com", hue: "#f0791f", headline: "0 to 689", detail: "clicks from a standing start", context: "Built from zero" },
   { slug: "zoyeq", brand: "ZOYEQ", hue: "#8b5cf6", headline: "$100K", detail: "from one January campaign", context: "2,000+ customers engaged" },
-  { slug: "arraytics", brand: "Arraytics", hue: "#e0397a", headline: "+70%", detail: "organic clicks, 4.1K to 7K", context: "$1K from one launch post" },
+  { slug: "arraytics", brand: "Arraytics", hue: "#e0397a", headline: "+83%", detail: "organic clicks, 4.1K to 7.5K", context: "$1K from one launch post" },
   { slug: "flywp", brand: "FlyWP", hue: "#0ea5a5", headline: "+45%", detail: "organic growth in 6 months", context: "25+ content pieces" },
 ];
 
@@ -144,8 +144,8 @@ export const priorResults: PriorResult[] = [
     brand: "Arraytics",
     kind: "WordPress and SaaS, contract",
     period: "Apr 2025 to Jan 2026",
-    headline: "+70%",
-    detail: "organic clicks, 4.1K to 7K",
+    headline: "+83%",
+    detail: "organic clicks, 4.1K to 7.5K",
     proof: ["$1K direct revenue from one launch post", "20+ posts drove 100% of organic traffic", "Core Web Vitals pass for Themewinter"],
   },
   {
