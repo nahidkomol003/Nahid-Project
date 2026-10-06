@@ -267,7 +267,7 @@ export default async function ProductThinkingPage() {
             </Reveal>
           </div>
 
-          <div className="mx-auto mt-14 max-w-3xl">
+          <div className="mx-auto mt-14 max-w-5xl">
             <ShortsRow items={shorts} />
           </div>
         </div>

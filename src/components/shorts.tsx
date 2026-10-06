@@ -14,7 +14,7 @@ import { shortUrl, type Short } from "@/lib/shorts";
  */
 export function ShortsRow({ items }: { items: Short[] }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {items.map((short) => (
         <ShortCard key={short.id} short={short} />
       ))}
