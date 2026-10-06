@@ -29,6 +29,7 @@ const resources: Item[] = [
   { href: "/blog" as Route, label: "Blog" },
   { href: "/product-marketing-jobs" as Route, label: "Product Marketing Jobs" },
   { href: "/product-thinking" as Route, label: "Product Thinking" },
+  { href: "/product-tutorials" as Route, label: "Product Tutorials" },
 ];
 
 export function SiteHeader() {

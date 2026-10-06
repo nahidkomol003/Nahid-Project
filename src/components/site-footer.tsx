@@ -16,6 +16,7 @@ const pages: { href: Route; label: string }[] = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/product-thinking", label: "Product Thinking" },
   { href: "/blog", label: "Blog" },
+  { href: "/product-tutorials", label: "Product Tutorials" },
   { href: "/product-marketing-jobs", label: "Product Marketing Jobs" },
 ];
 
