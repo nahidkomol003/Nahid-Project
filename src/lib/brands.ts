@@ -8,7 +8,8 @@
  *  - A brand with no usable logo file gets a wordmark tile instead of a
  *    substitute image, so nothing on the page pretends to be a logo it is not.
  *  - `kind` is taken from the brand's own title tag or homepage, not invented.
- *  - `result` appears only where results.ts carries a documented figure.
+ *  - `result` appears only where there is a figure Nahid can point at: a
+ *    results.ts entry, or a number he has confirmed from his own record.
  */
 
 export type Brand = {
@@ -87,6 +88,7 @@ export const brands: Brand[] = [
     url: "https://wperp.com",
     logo: "/brands/wperp.png",
     kind: "HR, CRM and accounting for WordPress",
+    result: "100+ docs written",
   },
   {
     slug: "happyaddons",
@@ -101,6 +103,7 @@ export const brands: Brand[] = [
     url: "https://animation-addons.com",
     logo: "/brands/animation-addons.webp",
     kind: "Animation addons for Elementor",
+    result: "+20% organic",
   },
   {
     slug: "eventin",
@@ -108,6 +111,7 @@ export const brands: Brand[] = [
     url: "https://themewinter.com/eventin/",
     logo: "/brands/eventin.webp",
     kind: "Event management for WordPress",
+    result: "+83% clicks",
   },
   {
     slug: "iexperto",

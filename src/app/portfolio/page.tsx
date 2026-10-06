@@ -50,7 +50,7 @@ export default function PortfolioPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-muted">
               SaaS, WordPress plugins, hosting, eCommerce and agencies. Where a
-              figure is shown, it comes from the results below.
+              figure is shown, it is one I can point at a source for.
             </p>
           </Reveal>
 
