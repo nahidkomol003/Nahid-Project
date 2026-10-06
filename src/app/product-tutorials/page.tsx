@@ -4,6 +4,8 @@ import type { Route } from "next";
 import { Reveal } from "@/components/motion";
 import { WorkLibrary } from "@/components/work-library";
 import { tutorialBrands, tutorialCount, tutorials } from "@/lib/tutorials";
+import { VideoTutorials } from "@/components/video-tutorials";
+import { videoTutorials } from "@/lib/video-tutorials";
 import { profile } from "@/lib/career";
 
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export default function ProductTutorialsPage() {
               {[
                 "Written across " + tutorialBrands.length + " products, every one live under the client's brand",
                 "Each one covers a single job, start to finish, with the steps a user actually takes",
-                "Filter by product below, or open any tutorial to read it where it was published",
+                "Filter by product below, or scroll on for the ones I made on video",
               ].map((line) => (
                 <li key={line} className="grid grid-cols-[16px_1fr] gap-1.5 text-[13.5px] leading-snug text-muted">
                   <span aria-hidden="true" className="text-accent">
@@ -53,6 +55,27 @@ export default function ProductTutorialsPage() {
       <section className="bg-sunk">
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
           <WorkLibrary items={tutorials} brands={tutorialBrands} />
+        </div>
+      </section>
+
+      {/* ---------------- on video ---------------- */}
+      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="label text-accent">On video</p>
+            <h2 className="mt-2 text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[36px]">
+              Tutorials I made for <span className="tone">their</span> channels
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted">
+              Scripted and produced for the brand, then published on the brand&apos;s
+              own YouTube channel rather than mine. That is the part worth
+              noticing: this work shipped under their name, not as a portfolio piece.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-11">
+          <VideoTutorials items={videoTutorials} />
         </div>
       </section>
 
