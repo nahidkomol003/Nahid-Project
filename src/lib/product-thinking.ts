@@ -83,6 +83,11 @@ export type Thought = {
  */
 export const thoughts: Thought[] = [
   {
+    date: "2026-10-06",
+    title: "Every extra pricing tier is one more reason to leave",
+    body: "Pricing pages get built by committee. Sales wants a tier for enterprise, support wants one for the people who keep asking, and someone always wants a middle option to make the top one look reasonable. Seven columns later nobody can choose. A buyer who cannot decide does not quietly pick the cheap one. They close the tab and tell themselves they will come back to it, and they do not. The test I use is simple: can someone say the whole of your pricing out loud, on a call, in one breath, without opening the page? If it needs a table to explain, it needs a table to compare, and comparing is exactly what you want them to stop doing. Three options is usually one too many. Two, and a clear reason to pick one of them, converts better than a grid that covers every case.",
+  },
+  {
     date: "2026-09-26",
     title: "If the idea does not grow the product, nothing downstream saves it",
     body: "Teams fall in love with the idea itself. The clever campaign name, the rebrand, the content series nobody asked for. None of it counts unless the product grows because of it. So every idea gets one question before it gets a budget: which number does this move, and by when? If there is no answer, the idea is not bad, it is unfinished. Send it back. That is the uncomfortable part, because most ideas that feel exciting in a meeting cannot survive that question. Kill those early and you buy room for the few that can.",
