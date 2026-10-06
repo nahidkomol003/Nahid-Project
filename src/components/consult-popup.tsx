@@ -105,7 +105,7 @@ export function ConsultPopup() {
           : "pointer-events-none translate-x-6 opacity-0"
       }`}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_22px_60px_-20px_rgba(0,0,0,0.42)]">
+      <div className="relative overflow-hidden rounded-2xl bg-surface shadow-[0_22px_60px_-20px_rgba(0,0,0,0.42)]">
         {/* Accent band behind the photo, so the card reads as his, not as a
             generic chat widget. */}
         <span
@@ -204,7 +204,7 @@ export function ConsultPopup() {
               href={`tel:${contactDetails.phoneDial}`}
               onClick={acted}
               tabIndex={open ? 0 : -1}
-              className="flex items-center justify-center rounded-xl border border-line px-3 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent hover:text-accent"
+              className="flex items-center justify-center rounded-xl bg-sunk px-3 py-2.5 text-[13px] font-semibold transition-colors hover:text-accent"
             >
               Call now
             </a>
@@ -212,7 +212,7 @@ export function ConsultPopup() {
               href={`mailto:${contactDetails.email}?subject=${encodeURIComponent("Product growth call")}`}
               onClick={acted}
               tabIndex={open ? 0 : -1}
-              className="flex items-center justify-center rounded-xl border border-line px-3 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent hover:text-accent"
+              className="flex items-center justify-center rounded-xl bg-sunk px-3 py-2.5 text-[13px] font-semibold transition-colors hover:text-accent"
             >
               Email
             </a>

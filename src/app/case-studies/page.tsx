@@ -70,7 +70,7 @@ export default function CaseStudiesPage() {
 
                 <span
                   aria-hidden="true"
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line transition-all duration-300 group-hover:border-accent group-hover:text-accent"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sunk transition-all duration-300 group-hover:bg-[color:var(--accent-soft)] group-hover:text-accent"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -118,7 +118,7 @@ export default function CaseStudiesPage() {
               </a>
               <Link
                 href={"/portfolio" as Route}
-                className="rounded-lg border border-line px-6 py-3 text-[14.5px] font-medium transition-colors hover:border-accent hover:text-accent"
+                className="rounded-lg bg-sunk px-6 py-3 text-[14.5px] font-medium transition-colors hover:text-accent"
               >
                 See the published work
               </Link>

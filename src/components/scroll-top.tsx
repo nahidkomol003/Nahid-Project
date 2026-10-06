@@ -44,7 +44,7 @@ export function ScrollTop() {
       aria-label="Back to top"
       tabIndex={shown ? 0 : -1}
       aria-hidden={!shown}
-      className={`group fixed bottom-5 left-4 z-40 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-muted shadow-[var(--lift)] transition-all duration-300 ease-out hover:border-accent hover:text-accent motion-reduce:transition-none sm:bottom-6 sm:left-6 ${
+      className={`group fixed bottom-5 left-4 z-40 grid h-11 w-11 place-items-center rounded-full bg-surface text-muted shadow-[var(--lift-hover)] transition-all duration-300 ease-out hover:text-accent motion-reduce:transition-none sm:bottom-6 sm:left-6 ${
         shown ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

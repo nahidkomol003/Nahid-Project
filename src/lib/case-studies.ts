@@ -380,27 +380,136 @@ export const caseStudies: CaseStudy[] = [
     slug: "bricksfly",
     path: "bricksfly-organic-growth-from-zero-to-689",
     brand: "BricksFly.com",
-    kind: "WordPress product site",
+    kind: "WordPress product site, launched from zero",
     hue: "#f0791f",
     headline: "0 to 689",
-    headlineLabel: "clicks from a standing start",
-    summary: "A WordPress product site launched from zero to 689 clicks and a 7.2% CTR in three months.",
-    source: "Google Search Console",
-    bigNumbers: [
-      { value: "689", label: "Clicks", detail: "from zero" },
-      { value: "9.57K", label: "Impressions", detail: "up from 7" },
-      { value: "7.2%", label: "Average CTR", detail: "from a standing start" },
+    headlineLabel: "organic clicks",
+    summary:
+      "A Bricks Builder toolkit launched into a category nobody owned, from no domain history to 689 clicks and a 7.2% CTR in three months.",
+    source: "Google Search Console, plus the launch week sales report",
+
+    glance: [
+      { label: "Client", value: "BricksFly, a Wealcoder product" },
+      { label: "Industry", value: "WordPress, Bricks Builder toolkit" },
+      { label: "Audience", value: "Bricks Builder designers and agencies" },
+      { label: "Engagement", value: "Launch GTM, content, SEO and documentation" },
+      { label: "Timeframe", value: "July 2026 launch, ongoing" },
+      {
+        label: "Services",
+        value: "Keyword and competitor strategy, foundation and comparison pages, documentation, launch distribution, partner and influencer outreach, sales attribution",
+      },
+      { label: "Tools", value: "Search Console, GA4, a Claude research workflow" },
     ],
+
+    bigNumbers: [
+      { value: "689", label: "Organic clicks", detail: "from a standing start, in three months" },
+      { value: "9.57K", label: "Impressions", detail: "up from 7" },
+      { value: "7.2%", label: "Average CTR", detail: "well above category norms" },
+    ],
+
+    client:
+      "BricksFly is a toolkit for Bricks Builder: ready-made sections, full website templates, extensions and no-code GSAP animation. It launched in July 2026 into a category with at least six established competitors and no search presence of its own. The product was ready. The domain had no history, no rankings and nothing published, which is the hardest version of this job: there is no existing traffic to fix, only a launch date and a category someone else already occupies.",
+
+    challenge: [
+      "A brand new domain with no history, no backlinks and nothing ranking",
+      "Six established competitors already in the category, several of them direct",
+      "A fixed launch date, so the content had to exist before the product did, not after",
+      "Buyers evaluate by compatibility and by comparison, which no single page can answer",
+      "Attribution was unreliable from day one, so the first read of launch week was wrong",
+    ],
+
+    diagnosis: [
+      {
+        title: "Nobody actually owned the category head terms.",
+        body: "61 targeted searches across all six competitors showed that none of them ranked for the terms that define the category. 'bricks builder addons' at 210 a month and 'bricks addons' at 170 were being won by directories, not by products. The incumbents had the market and had not claimed the search.",
+      },
+      {
+        title: "The decision pages had to ship before launch day.",
+        body: "This buyer compares before they install: which builder it works with, what it costs against the alternative, what it actually includes. Publishing those pages after launch would have meant the comparison happened on a competitor's page during the only week the product had attention.",
+      },
+      {
+        title: "The launch data could not be trusted as it stood.",
+        body: "Test transactions were counted as real sales, development and staging domains were leaking into the traffic reports, one partner appeared under three different source names, and 64 paid sessions carried no campaign tag at all. Every one of those had to be found before a single conclusion was drawn.",
+      },
+    ],
+
+    phases: [
+      {
+        title: "Map the category before writing anything",
+        body: "A keyword and competitor strategy built from a live Search Console baseline and real SERP checks rather than a tool's estimate, so the plan targeted gaps that were actually open.",
+        items: [
+          "137 keyword strategy, clustered by funnel stage and intent",
+          "Clusters mapped per pillar: add-ons, templates, sections, animation",
+          "61 targeted searches run against each competitor to find who really ranks",
+          "A documented split between what was verified and what was estimated",
+        ],
+      },
+      {
+        title: "Ship the foundation and comparison pages first",
+        body: "The pages a buyer needs in order to decide, live before the product launched rather than after it.",
+        items: [
+          "/what-is-bricksfly/ and /bricksfly-faq/",
+          "/bricks-builder-addons/, /bricks-builder-templates/, /bricks-builder-sections/",
+          "/gsap-animation-for-bricks/ for the animation pillar",
+          "Feature comparison and pricing comparison pages against the named alternatives",
+        ],
+      },
+      {
+        title: "Documentation as a ranking asset",
+        body: "Roughly 50 documentation pages written to be found, not filed, so the product answers its own post-install questions in search.",
+        items: [
+          "Install, import and starter template guides",
+          "A page per feature, each one its own entry point",
+          "Written alongside the launch rather than catching up afterwards",
+        ],
+      },
+      {
+        title: "Launch distribution and partnerships",
+        body: "A fixed launch date only works if the distribution is built before it. Partner selection was done by competitive risk, not by reach.",
+        items: [
+          "Product Hunt assets and launch sequence",
+          "Launch email plus the lifecycle automations behind it",
+          "Lifetime deal landing page and affiliate content",
+          "40 plugin partnership targets, scored by audience overlap and competitor risk",
+          "A do-not-approach list, so direct competitors were never pitched",
+          "A YouTube shortlist built from verified sponsorship evidence, not follower counts",
+        ],
+      },
+    ],
+
     table: [
       { metric: "Clicks", before: "0", after: "689", change: "From zero" },
       { metric: "Impressions", before: "7", after: "9.57K", change: "+136,000%" },
-      { metric: "Average CTR", before: "0%", after: "7.2%", change: "Top tier CTR" },
+      { metric: "Average CTR", before: "0%", after: "7.2%", change: "Top tier" },
     ],
-    delivered: [
-      "Launch content strategy",
-      "Product documentation",
-      "Landing page copy",
-      "Blog architecture",
+
+    product: {
+      label: "Launch week, the lifetime deal",
+      note: "Seven days, 27 July to 1 August 2026, from the sales attribution report. Figures exclude three test transactions worth $17.55 that were initially counted as real sales.",
+      rows: [
+        { value: "$1,218", label: "Real revenue", detail: "from 8 confirmed sales in 7 days" },
+        { value: "803", label: "Paid and partner sessions", detail: "which produced zero sales" },
+        { value: "$895", label: "From the site's own popup", detail: "5 sales from 124 sessions" },
+        { value: "4.03%", label: "Conversion, owned surface", detail: "against 0% on every rented one" },
+      ],
+    },
+
+    takeaways: [
+      {
+        title: "Publish the category pages before the product launches",
+        body: "The terms that define a category are often held by directories rather than by the products themselves. That gap closes the moment someone claims it, and launch week is the only week you have attention to spend on claiming it.",
+      },
+      {
+        title: "Owned surfaces beat rented ones, by a lot",
+        body: "803 sessions of Google Ads, partner email, affiliate networks and deal marketplaces produced zero sales that week. 124 sessions from a popup on the product's own site produced five sales and $895. Same offer, same campaign, same seven days.",
+      },
+      {
+        title: "Fix the measurement before you buy the traffic",
+        body: "Test transactions inflating sales, staging domains in the reports, one partner split across three names and 64 untagged paid sessions. Every one of those would have led to a wrong decision about where to spend next.",
+      },
     ],
+
+    pending:
+      "This is a seven day window and eight sales, so the channel read is a strong signal rather than a settled conclusion. The affiliate and partner channels were still unproven at that point, and the cross-promotion from a sister product converted nothing despite 104 sessions. The organic figures are the three month console comparison and keep compounding; the sales figures are one week.",
   },
 ];

@@ -22,7 +22,7 @@ export function Logo({
       aria-label="Nahid Komol, home"
       className={`group inline-flex items-center gap-2.5 ${className}`}
     >
-      <span className="block h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line transition-transform duration-300 group-hover:scale-105">
+      <span className="block h-9 w-9 shrink-0 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105">
         <Image
           src="/me/avatar.jpg"
           alt=""

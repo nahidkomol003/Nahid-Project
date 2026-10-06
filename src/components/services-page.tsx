@@ -104,7 +104,7 @@ export function ServicesPage() {
                   href={contactDetails.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                  className={`${t} inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
                 >
                   <WhatsAppGlyph />
                   {c.hero.whatsapp}
@@ -129,7 +129,7 @@ export function ServicesPage() {
                     "radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%)",
                 }}
               />
-              <div className="relative overflow-hidden rounded-[22px] border border-line">
+              <div className="relative overflow-hidden rounded-[22px] ">
                 <Image
                   src="/me/desk.jpg"
                   alt={c.hero.imageAlt}
@@ -259,7 +259,7 @@ export function ServicesPage() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {c.mentorship.cards.map((card) => (
             <Tilt key={card.title}>
-              <div className="spotlight h-full rounded-2xl border border-line bg-surface p-6 sm:p-7">
+              <div className="spotlight h-full rounded-2xl bg-surface shadow-[var(--lift)] p-6 sm:p-7">
                 <h3 className={`${t} text-[19px] font-semibold leading-snug tracking-tight`}>
                   {card.title}
                 </h3>
@@ -367,7 +367,7 @@ export function ServicesPage() {
                 href={contactDetails.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                className={`${t} inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
               >
                 <WhatsAppGlyph />
                 {c.contact.whatsappLabel}
@@ -377,7 +377,7 @@ export function ServicesPage() {
               </a>
               <a
                 href={`mailto:${contactDetails.email}`}
-                className={`${t} inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+                className={`${t} inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent`}
               >
                 {c.contact.emailLabel}
               </a>
@@ -420,7 +420,7 @@ function LangToggle({
         <div
           role="group"
           aria-label="Language"
-          className="ml-auto flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5"
+          className="ml-auto flex items-center gap-0.5 rounded-full bg-surface p-0.5"
         >
           {(["bn", "en"] as const).map((option) => {
             const active = option === lang;
@@ -514,7 +514,7 @@ function ConnectPopup({
             : "pointer-events-none scale-95 opacity-0"
         }`}
       >
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.35)]">
+        <div className="relative overflow-hidden rounded-2xl bg-surface p-5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.35)]">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full opacity-[0.16] blur-2xl"
@@ -548,7 +548,7 @@ function ConnectPopup({
                 width={80}
                 height={80}
                 sizes="40px"
-                className="h-10 w-10 rounded-full border border-line object-cover"
+                className="h-10 w-10 rounded-full object-cover"
               />
               <div className="min-w-0">
                 <p className={`${t} text-[15px] font-semibold leading-tight tracking-tight`}>
@@ -574,7 +574,7 @@ function ConnectPopup({
             <a
               href={`tel:${contactDetails.phoneDial}`}
               tabIndex={expanded ? 0 : -1}
-              className={`${t} mt-2 flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-2.5 text-[13.5px] font-semibold transition-colors hover:border-accent hover:text-accent`}
+              className={`${t} mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold transition-colors hover:border-accent hover:text-accent`}
             >
               {lang === "bn" ? "কল করুন" : "Call"}
               <span className="font-mono text-[12.5px] opacity-70">

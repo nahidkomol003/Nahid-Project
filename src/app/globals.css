@@ -16,8 +16,8 @@
   --accent-ink: #ffffff;
   --accent-soft: #eef3ff;
   /* Card lift, used instead of heavy borders. */
-  --lift: 0 1px 2px rgba(16, 26, 51, 0.04), 0 8px 24px -12px rgba(16, 26, 51, 0.12);
-  --lift-hover: 0 2px 4px rgba(16, 26, 51, 0.05), 0 16px 40px -16px rgba(16, 26, 51, 0.2);
+  --lift: 0 1px 2px rgba(16, 26, 51, 0.05), 0 6px 16px -8px rgba(16, 26, 51, 0.1), 0 20px 44px -24px rgba(16, 26, 51, 0.14);
+  --lift-hover: 0 2px 6px rgba(16, 26, 51, 0.07), 0 14px 28px -10px rgba(16, 26, 51, 0.14), 0 34px 70px -30px rgba(16, 26, 51, 0.22);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -467,8 +467,9 @@ body {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: 14px;
+  /* No outline. A hairline box around everything is what makes a layout read
+     as a template; depth and a background shift separate these instead. */
   box-shadow: var(--lift);
   transition: box-shadow 0.25s ease, transform 0.25s ease;
 }

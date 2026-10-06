@@ -26,7 +26,7 @@ function initials(name: string) {
 
 function Card({ item }: { item: Testimonial }) {
   return (
-    <figure className="flex w-[330px] shrink-0 flex-col rounded-xl border border-line bg-paper p-6 sm:w-[380px]">
+    <figure className="flex w-[330px] shrink-0 flex-col rounded-xl bg-paper shadow-[var(--lift)] p-6 sm:w-[380px]">
       <span aria-hidden="true" className="font-display text-[34px] leading-none text-accent">
         &ldquo;
       </span>
@@ -109,7 +109,7 @@ export function TestimonialGrid({ items }: { items: Testimonial[] }) {
         <figure
           key={item.name}
           data-quote
-          className="flex flex-col rounded-xl border border-line bg-surface p-7"
+          className="flex flex-col rounded-xl bg-surface shadow-[var(--lift)] p-7"
         >
           <blockquote className="flex-1 text-[15px] leading-relaxed">
             {item.short}

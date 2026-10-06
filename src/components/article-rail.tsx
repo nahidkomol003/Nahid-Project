@@ -136,7 +136,7 @@ export function TableOfContents({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between rounded-lg border border-line bg-surface px-4 py-3 text-left"
+          className="flex w-full items-center justify-between rounded-lg bg-sunk px-4 py-3 text-left"
         >
           <span className="label">Contents, {toc.length} sections</span>
           <svg
@@ -198,7 +198,7 @@ export function GrowthProof() {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--lift)] transition-shadow duration-300 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none"
+      className="relative shrink-0 overflow-hidden rounded-xl bg-surface shadow-[var(--lift)] transition-shadow duration-300 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none"
     >
       <div
         aria-hidden="true"
@@ -263,7 +263,7 @@ export function GrowthProof() {
 
 export function RailCTA({ email }: { email: string }) {
   return (
-    <div className="shrink-0 rounded-xl border border-line bg-sunk p-4">
+    <div className="shrink-0 rounded-xl bg-sunk p-4">
       <p className="text-[13.5px] font-semibold leading-snug tracking-tight">
         Want numbers like these on your product?
       </p>

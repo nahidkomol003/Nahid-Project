@@ -94,7 +94,7 @@ export function PostFilter({ posts }: Props) {
           }`}
         >
           {lead.image && (
-            <div className="overflow-hidden rounded-lg border border-line bg-sunk">
+            <div className="overflow-hidden rounded-lg bg-sunk">
               <Image
                 src={lead.image.url}
                 alt={lead.image.alt}
@@ -139,7 +139,7 @@ export function PostFilter({ posts }: Props) {
               <article key={post.id}>
                 <Link href={`/blog/${post.slug}`} className="group block">
                   {post.image && (
-                    <div className="mb-4 overflow-hidden rounded-lg border border-line bg-sunk">
+                    <div className="mb-4 overflow-hidden rounded-lg bg-sunk">
                       <Image
                         src={post.image.url}
                         alt={post.image.alt}

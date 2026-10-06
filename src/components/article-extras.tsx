@@ -29,10 +29,10 @@ const NETWORK_ICONS = {
 } as const;
 
 const iconClass =
-  "grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-[color:var(--accent-ink)] focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "grid h-9 w-9 place-items-center rounded-full  text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-[color:var(--accent-ink)] focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 const pillClass =
-  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3.5 text-[12.5px] font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 /**
  * Article sharing. Unlike the quote sharing on Product Thinking, a post is a
@@ -181,7 +181,7 @@ export function SummariseWithAI({ title, url }: { title: string; url: string }) 
   return (
     <section
       aria-label="Summarise this article with an AI assistant"
-      className="mt-14 rounded-xl border border-line bg-sunk p-5 sm:p-6"
+      className="mt-14 rounded-xl bg-sunk p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <div>
@@ -202,7 +202,7 @@ export function SummariseWithAI({ title, url }: { title: string; url: string }) 
             href={tool.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[13.5px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-lg bg-surface shadow-[var(--lift)] px-4 py-2 text-[13.5px] font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             {tool.name}
             <svg
@@ -247,7 +247,7 @@ export function AuthorCard({
   return (
     <section
       aria-label={`About ${name}`}
-      className="mt-14 rounded-xl border border-line bg-surface p-5 sm:p-6"
+      className="mt-14 rounded-xl bg-surface shadow-[var(--lift)] p-5 sm:p-6"
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:gap-6">
         <Image
@@ -256,7 +256,7 @@ export function AuthorCard({
           width={128}
           height={128}
           sizes="72px"
-          className="h-16 w-16 shrink-0 rounded-full border border-line object-cover sm:h-[72px] sm:w-[72px]"
+          className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-[72px] sm:w-[72px]"
         />
         <div className="min-w-0">
           <p className="label text-faint">Written by</p>
@@ -268,7 +268,7 @@ export function AuthorCard({
             {credentials.map((item) => (
               <li
                 key={item}
-                className="rounded-lg border border-line px-2.5 py-1 text-[12px] text-muted"
+                className="rounded-lg px-2.5 py-1 text-[12px] text-muted"
               >
                 {item}
               </li>
@@ -327,7 +327,7 @@ export function ArticleCTA({ email }: { email: string }) {
   return (
     <div
       ref={ref}
-      className={`group relative mt-16 overflow-hidden rounded-2xl border border-line bg-ink p-7 text-paper transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10 ${
+      className={`group relative mt-16 overflow-hidden rounded-2xl bg-ink p-7 text-paper transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10 ${
         shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       }`}
     >
@@ -364,7 +364,7 @@ export function ArticleCTA({ email }: { email: string }) {
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${email}?subject=${enc("About your article")}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-paper px-5 py-2.5 text-[14px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-lg bg-paper shadow-[var(--lift)] px-5 py-2.5 text-[14px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Email me
             <svg

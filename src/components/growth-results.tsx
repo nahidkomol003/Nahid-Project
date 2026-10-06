@@ -52,7 +52,7 @@ function ResultCard({
   return (
     <article
       ref={ref}
-      className={`group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--lift)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+      className={`group relative overflow-hidden rounded-2xl bg-surface shadow-[var(--lift)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
         shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}

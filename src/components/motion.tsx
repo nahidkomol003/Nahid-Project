@@ -455,7 +455,7 @@ export function HoverWorkList({ items }: { items: HoverItem[] }) {
       <div
         ref={preview}
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-20 hidden h-[220px] w-[340px] overflow-hidden rounded-lg border border-line opacity-0 shadow-2xl lg:block"
+        className="pointer-events-none absolute left-0 top-0 z-20 hidden h-[220px] w-[340px] overflow-hidden rounded-lg opacity-0 shadow-2xl lg:block"
       >
         {active !== null && (
           <Image
@@ -755,7 +755,7 @@ export function FloatingContact({
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 rounded-full border border-line px-5 py-3 text-center text-[14px] font-medium transition-colors hover:border-ink sm:flex-none"
+          className="flex-1 rounded-full px-5 py-3 text-center text-[14px] font-medium transition-colors hover:text-accent sm:flex-none"
         >
           {whatsappText}
         </a>

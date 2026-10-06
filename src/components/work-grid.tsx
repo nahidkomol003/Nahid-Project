@@ -9,7 +9,7 @@ export function WorkCard({ item, priority = false }: { item: WorkItem; priority?
       rel="noopener noreferrer"
       className="group flex flex-col"
     >
-      <div className="overflow-hidden rounded-lg border border-line bg-sunk">
+      <div className="overflow-hidden rounded-lg bg-sunk">
         <Image
           src={item.image}
           alt={`${item.brand}: ${item.title}`}
@@ -56,7 +56,7 @@ export function ArchiveCard({
       rel="noopener noreferrer"
       className="group flex flex-col"
     >
-      <div className="overflow-hidden rounded-lg border border-line bg-sunk">
+      <div className="overflow-hidden rounded-lg bg-sunk">
         {item.image ? (
           <Image
             src={item.image}

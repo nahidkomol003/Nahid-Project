@@ -77,7 +77,7 @@ export function SiteHeader() {
   const inResources = resources.some((item) => isCurrent(item.href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-[color:var(--paper)]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-[color:var(--paper)]/85 shadow-[0_1px_0_rgba(16,26,51,0.05),0_6px_20px_-14px_rgba(16,26,51,0.2)] backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex items-center justify-between gap-4 py-3.5">
           <Logo showName={false} />
@@ -169,7 +169,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="site-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-line transition-colors hover:border-accent hover:text-accent lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-lg bg-sunk transition-colors hover:text-accent lg:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -191,7 +191,7 @@ export function SiteHeader() {
           and the links stay out of the tab order while it is shut. */}
       <div
         id="site-menu"
-        className={`grid overflow-hidden border-t border-line bg-paper transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
+        className={`grid overflow-hidden bg-paper transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] border-transparent opacity-0"
         }`}
       >

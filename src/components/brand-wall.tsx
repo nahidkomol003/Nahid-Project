@@ -54,7 +54,7 @@ function BrandTile({ brand }: { brand: Brand }) {
   );
 
   const shell =
-    "relative flex h-full flex-col justify-center rounded-xl border border-line bg-surface p-4 text-center transition-all duration-200";
+    "relative flex h-full flex-col justify-center rounded-xl bg-surface p-4 shadow-[var(--lift)] text-center transition-all duration-200";
 
   if (!brand.url) {
     return <div className={shell}>{inner}</div>;
@@ -65,7 +65,7 @@ function BrandTile({ brand }: { brand: Brand }) {
       href={brand.url}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className={`${shell} hover:-translate-y-0.5 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+      className={`${shell} hover:-translate-y-0.5 hover:shadow-[var(--lift-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
     >
       {inner}
     </a>

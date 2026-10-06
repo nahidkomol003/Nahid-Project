@@ -106,7 +106,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 width={72}
                 height={72}
                 sizes="36px"
-                className="h-9 w-9 rounded-full border border-line object-cover"
+                className="h-9 w-9 rounded-full object-cover"
               />
               <span className="text-[14px] font-medium">{profile.name}</span>
             </div>
@@ -124,7 +124,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             height={post.image.height}
             priority
             sizes="(max-width: 1024px) calc(100vw - 40px), 1180px"
-            className="mt-9 w-full rounded-xl border border-line object-cover"
+            className="mt-9 w-full rounded-xl object-cover"
           />
         )}
 

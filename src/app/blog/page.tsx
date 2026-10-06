@@ -43,7 +43,7 @@ export default async function BlogIndex() {
       {/* ---------------- write for the site ---------------- */}
       <section
         aria-label="Write for nahidkomol.com"
-        className="mt-24 overflow-hidden rounded-2xl border border-line bg-sunk p-6 sm:p-10"
+        className="mt-24 overflow-hidden rounded-2xl bg-sunk p-6 sm:p-10"
       >
         <div className="grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-12">
           <div>
@@ -73,7 +73,7 @@ export default async function BlogIndex() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+          <div className="rounded-xl bg-surface shadow-[var(--lift)] p-5 sm:p-6">
             <p className="label text-faint">Send it here</p>
             <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent("Guest post pitch for nahidkomol.com")}`}

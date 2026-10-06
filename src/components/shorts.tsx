@@ -26,7 +26,7 @@ function ShortCard({ short }: { short: Short }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <figure className="overflow-hidden rounded-2xl bg-surface shadow-[var(--lift)]">
       {/* 9:16, the shape the video was shot in. */}
       <div className="relative aspect-[9/16] w-full bg-sunk">
         {playing ? (

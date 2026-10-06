@@ -39,7 +39,7 @@ export function VideoReel({
 
   if (playing) {
     return (
-      <div ref={frame} className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-sunk">
+      <div ref={frame} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-sunk">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
@@ -54,7 +54,7 @@ export function VideoReel({
   return (
     <div
       ref={frame}
-      className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-sunk"
+      className="relative aspect-video w-full overflow-hidden rounded-2xl bg-sunk"
     >
       <Image
         src={`/video/${id}.jpg`}

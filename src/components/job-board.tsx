@@ -83,7 +83,7 @@ function JobCard({ job }: { job: Job }) {
   return (
     <article
       id={job.id}
-      className="group scroll-mt-24 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent sm:p-6"
+      className="group scroll-mt-24 rounded-xl bg-surface p-5 shadow-[var(--lift)] transition-shadow hover:shadow-[var(--lift-hover)] sm:p-6"
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -105,7 +105,7 @@ function JobCard({ job }: { job: Job }) {
             {job.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-line px-2.5 py-1 text-[12px] text-muted"
+                className="rounded-lg px-2.5 py-1 text-[12px] text-muted"
               >
                 {tag}
               </span>
@@ -158,7 +158,7 @@ function JobCard({ job }: { job: Job }) {
  */
 function EmptyBoard({ email }: { email: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-sunk p-7 text-center sm:p-12">
+    <div className="rounded-2xl bg-sunk p-7 text-center sm:p-12">
       <p className="label text-accent">No roles listed yet</p>
       <h2 className="font-display mx-auto mt-4 max-w-[22ch] text-[22px] font-extrabold leading-[1.2] tracking-[-0.025em] text-balance sm:text-[28px]">
         This board is new. The first roles go up shortly.
@@ -176,7 +176,7 @@ function EmptyBoard({ email }: { email: string }) {
         </a>
         <a
           href={`mailto:${email}?subject=${encodeURIComponent("Tell me when roles are posted")}`}
-          className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 rounded-lg bg-sunk px-5 py-2.5 text-[14px] font-medium transition-colors hover:text-accent"
         >
           Tell me when roles go up
         </a>

@@ -111,7 +111,7 @@ export default async function Home() {
                 </a>
                 <Link
                   href={"/case-studies" as Route}
-                  className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent"
                 >
                   See the case studies
                 </Link>
@@ -352,7 +352,7 @@ export default async function Home() {
           <div className="mt-10 text-center">
             <Link
               href={"/blog" as Route}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3 text-[14.5px] font-semibold transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3 text-[14.5px] font-semibold transition-colors hover:border-accent hover:text-accent"
             >
               All articles
               <span aria-hidden="true">&rarr;</span>
@@ -384,7 +384,7 @@ export default async function Home() {
               </a>
               <Link
                 href={"/portfolio" as Route}
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:text-accent"
               >
                 See the work
               </Link>

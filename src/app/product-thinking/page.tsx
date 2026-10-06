@@ -81,7 +81,7 @@ export default async function ProductThinkingPage() {
             <Magnetic className="inline-block">
               <Link
                 href="/blog"
-                className="inline-block rounded-lg border border-line bg-surface px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-ink"
+                className="inline-block rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-medium transition-colors hover:text-accent"
               >
                 Read the long versions
               </Link>
@@ -95,7 +95,7 @@ export default async function ProductThinkingPage() {
 
           <Reveal delay={0.4}>
             <div className="mx-auto max-w-[320px] lg:max-w-none">
-              <div className="overflow-hidden rounded-2xl border border-line">
+              <div className="overflow-hidden rounded-2xl">
                 <Image
                   src="/me/portrait.jpg"
                   alt="Nahid Komol"
@@ -259,7 +259,7 @@ export default async function ProductThinkingPage() {
                 href={channel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-lg bg-sunk px-5 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 More on YouTube
                 <span aria-hidden="true">&rarr;</span>
@@ -375,7 +375,7 @@ export default async function ProductThinkingPage() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-line px-8 py-4 text-[15px] font-medium transition-colors hover:border-ink"
+                  className="inline-block rounded-full px-8 py-4 text-[15px] font-medium transition-colors hover:text-accent"
                 >
                   LinkedIn
                 </a>

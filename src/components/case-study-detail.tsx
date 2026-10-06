@@ -27,7 +27,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
       {/* -------- at a glance + the three numbers -------- */}
       <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:gap-12">
         <div className="order-2 lg:order-1">
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-3">
             {item.bigNumbers.map((big) => (
               <div key={big.label} className="bg-surface p-5">
                 <p className="label text-faint">{big.label}</p>
@@ -77,7 +77,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
         {/* The glance box. Sits first on a phone, beside the numbers above it. */}
         {item.glance && (
           <aside className="order-1 lg:order-2">
-            <div className="rounded-2xl border border-line bg-sunk p-5">
+            <div className="rounded-2xl bg-sunk p-5">
               <p className="label" style={{ color: hue }}>
                 At a glance
               </p>
@@ -102,7 +102,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           </SectionHeading>
           <div className="mt-6 grid gap-5 lg:grid-cols-3">
             {item.diagnosis.map((finding, i) => (
-              <div key={finding.title} className="rounded-2xl border border-line bg-surface p-5">
+              <div key={finding.title} className="rounded-2xl bg-surface shadow-[var(--lift)] p-5">
                 <span
                   className="font-display text-[13px] font-extrabold tracking-[0.08em]"
                   style={{ color: hue }}
@@ -127,7 +127,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           </SectionHeading>
           <ol className="mt-6 space-y-5">
             {item.phases.map((phase, i) => (
-              <li key={phase.title} className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              <li key={phase.title} className="rounded-2xl bg-surface shadow-[var(--lift)] p-5 sm:p-6">
                 <div className="grid gap-5 sm:grid-cols-[1fr_1fr] sm:gap-8">
                   <div>
                     <span
@@ -188,7 +188,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
             The results
           </SectionHeading>
 
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+          <div className="mt-6 overflow-x-auto rounded-2xl ">
             <table className="w-full min-w-[34rem] border-collapse text-left">
               <thead>
                 <tr className="bg-sunk">
@@ -216,7 +216,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           {item.monthly && (
             <div className="mt-8">
               <p className="label text-faint">{item.monthly.label}</p>
-              <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+              <div className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-3">
                 {item.monthly.rows.map((row) => (
                   <div key={row.metric} className="bg-surface p-5">
                     <p className="label text-faint">{row.metric}</p>
@@ -272,7 +272,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           {item.product && (
             <div className="mt-8">
               <p className="label text-faint">{item.product.label}</p>
-              <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
                 {item.product.rows.map((row) => (
                   <div key={row.label} className="bg-surface p-5">
                     <p
@@ -307,7 +307,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           </SectionHeading>
           <div className="mt-6 grid gap-5 lg:grid-cols-3">
             {item.takeaways.map((take) => (
-              <div key={take.title} className="rounded-2xl border border-line bg-sunk p-5">
+              <div key={take.title} className="rounded-2xl bg-sunk p-5">
                 <p className="text-[15.5px] font-semibold leading-snug tracking-tight text-balance">
                   {take.title}
                 </p>

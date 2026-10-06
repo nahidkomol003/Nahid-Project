@@ -93,7 +93,7 @@ export function WorkLibrary({
             rel="noopener noreferrer"
             className="group flex flex-col"
           >
-            <div className="overflow-hidden rounded-lg border border-line bg-sunk">
+            <div className="overflow-hidden rounded-lg bg-sunk">
               <Image
                 src={item.image}
                 alt={item.title}
@@ -117,7 +117,7 @@ export function WorkLibrary({
           <button
             type="button"
             onClick={() => setShown((n) => n + STEP * 2)}
-            className="rounded-full border border-line px-7 py-3.5 text-[14px] font-medium transition-colors hover:border-ink"
+            className="rounded-full px-7 py-3.5 text-[14px] font-medium transition-colors hover:text-accent"
           >
             Show more ({filtered.length - shown} left)
           </button>
