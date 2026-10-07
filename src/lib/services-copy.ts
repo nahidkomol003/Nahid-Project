@@ -41,6 +41,11 @@ export type ServicesCopy = {
     heading: string;
     cards: { title: string; body: string }[];
   };
+  /**
+   * No longer rendered. The "Who I have worked with" list came off the page on
+   * 2026-10-07 because /case-studies and /portfolio already carry this proof.
+   * Kept here so putting it back is one block in services-page.tsx.
+   */
   work: {
     eyebrow: string;
     note: string;

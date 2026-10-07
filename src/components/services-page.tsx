@@ -265,30 +265,10 @@ export function ServicesPage() {
           ))}
         </div>
 
-        {/* ---------------- work ---------------- */}
-        <div className="mt-20">
-          <Reveal>
-            <p className={`label ${t}`}>{c.work.eyebrow}</p>
-          </Reveal>
-          <RevealGroup className="mt-9 grid gap-x-8 gap-y-9 sm:grid-cols-2">
-            {c.work.items.map((item) => (
-              <div key={item.org} className="border-t border-line pt-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="text-[16px] font-semibold tracking-tight">{item.org}</h3>
-                  <span className={`label ${t} text-faint`}>{item.stage}</span>
-                </div>
-                <p className={`${t} mt-0.5 text-[12.5px] text-faint`}>{item.kind}</p>
-                <p className={`${t} mt-3.5 text-[17px] font-semibold text-accent`}>{item.metric}</p>
-                <p className={`${t} mt-2.5 text-[14.5px] leading-relaxed text-muted`}>{item.detail}</p>
-              </div>
-            ))}
-          </RevealGroup>
-          <Reveal>
-            <p className={`${t} mt-10 max-w-2xl text-[13.5px] leading-relaxed text-faint`}>
-              {c.work.note}
-            </p>
-          </Reveal>
-        </div>
+        {/* The "Who I have worked with" list was removed from this page. The
+            same proof lives on /case-studies and /portfolio, where it is not
+            competing with the services above it. Its copy is still in
+            services-copy.ts under `work` if it is ever wanted back. */}
       </section>
 
       {/* ---------------- steps ---------------- */}
