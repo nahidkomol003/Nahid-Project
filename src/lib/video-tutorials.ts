@@ -1,19 +1,24 @@
 /**
- * Video tutorials Nahid scripted and produced for client brands.
+ * Video tutorials Nahid scripted and produced.
  *
- * Every one of these is published on the client's own YouTube channel, not on
- * his, which is the point: the work shipped under their name. Titles and
- * channels were read from YouTube's oEmbed record for each id, so nothing here
- * is typed from memory. Thumbnails live in public/tutorials rather than being
- * hotlinked, so the page does not call YouTube until someone presses play.
+ * They are kept in two lists because where a video is published is the whole
+ * claim being made. `videoTutorials` went out on the client's own channel,
+ * under their name. `ownChannelTutorials` are on his. Mixing them would make
+ * the section's own heading untrue, so the page shows them separately.
  *
- * To add one: append the id, title and brand, then save <id>.jpg alongside.
+ * Titles and channels were read from YouTube's oEmbed record for each id, so
+ * nothing here is typed from memory. Thumbnails live in public/tutorials at
+ * 960x540 rather than being hotlinked, so the page does not call YouTube until
+ * someone presses play.
+ *
+ * To add one: append the id, title and brand to the right list, then save
+ * <id>.jpg alongside at 960x540.
  */
 
 export type VideoTutorial = {
   id: string;
   title: string;
-  /** The channel it is published on, which is the client's. */
+  /** The product the tutorial teaches. For the client list it is also the channel. */
   brand: string;
 };
 
@@ -52,6 +57,25 @@ export const videoTutorials: VideoTutorial[] = [
     id: "Z5kZtpoQXdg",
     title: "How to Add BuddyPress Module Profile Fields with WP User Frontend Pro",
     brand: "weDevs",
+  },
+];
+
+/**
+ * Published on Nahid's own channel. Same job, products he works on, but the
+ * byline is his rather than the client's.
+ */
+export const ownChannelTutorials: VideoTutorial[] = [
+  {
+    id: "qNXsqlKbKPQ",
+    title: "How to Add GSAP Animations in WordPress with MotionKit (No Code)",
+    brand: "MotionKit",
+  },
+  {
+    // YouTube's own title ends with a stray colon. Trimmed here so it does not
+    // render as "(MCP Setup):" mid-card.
+    id: "G--WGTUge7I",
+    title: "How to Connect Claude to WordPress with Novamira (MCP Setup)",
+    brand: "Novamira",
   },
 ];
 

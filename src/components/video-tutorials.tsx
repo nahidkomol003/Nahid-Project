@@ -11,9 +11,18 @@ import { videoUrl, type VideoTutorial } from "@/lib/video-tutorials";
  * embeds would cost several megabytes of third-party script on a page most
  * visitors come to for the written list.
  */
-export function VideoTutorials({ items }: { items: VideoTutorial[] }) {
+export function VideoTutorials({
+  items,
+  columns = 3,
+}: {
+  items: VideoTutorial[];
+  /** Widest column count. A two-item row looks wrong with a hole in it. */
+  columns?: 2 | 3;
+}) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      className={`grid gap-6 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
+    >
       {items.map((video) => (
         <VideoCard key={video.id} video={video} />
       ))}

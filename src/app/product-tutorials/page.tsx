@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion";
 import { WorkLibrary } from "@/components/work-library";
 import { tutorialBrands, tutorialCount, tutorials } from "@/lib/tutorials";
 import { VideoTutorials } from "@/components/video-tutorials";
-import { videoTutorials } from "@/lib/video-tutorials";
+import { ownChannelTutorials, videoTutorials } from "@/lib/video-tutorials";
 import { profile } from "@/lib/career";
 
 export const metadata: Metadata = {
@@ -76,6 +76,28 @@ export default function ProductTutorialsPage() {
 
         <div className="mt-11">
           <VideoTutorials items={videoTutorials} />
+        </div>
+
+        {/* Kept apart from the list above on purpose. That one's whole claim is
+            that the work went out under the client's name, and these did not. */}
+        <div className="mt-16 border-t border-line pt-14">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="label text-faint">And on mine</p>
+              <h3 className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[30px]">
+                Two I published <span className="tone">myself</span>
+              </h3>
+              <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
+                Same job, products I work on, my own channel. Both are the kind
+                of tutorial someone searches for after they have already
+                installed the thing.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mx-auto mt-10 max-w-4xl">
+            <VideoTutorials items={ownChannelTutorials} columns={2} />
+          </div>
         </div>
       </section>
 
