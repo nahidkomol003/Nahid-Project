@@ -14,7 +14,9 @@ import { shortUrl, type Short } from "@/lib/shorts";
  */
 export function ShortsRow({ items }: { items: Short[] }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+    // Four across on a wide screen, which is what the current set fills
+    // exactly. Two across from `sm` up keeps the cards readable on a tablet.
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
       {items.map((short) => (
         <ShortCard key={short.id} short={short} />
       ))}
@@ -49,7 +51,7 @@ function ShortCard({ short }: { short: Short }) {
               alt=""
               width={720}
               height={1280}
-              sizes="(max-width: 640px) 90vw, 420px"
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 250px"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span

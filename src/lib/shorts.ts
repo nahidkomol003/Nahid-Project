@@ -6,10 +6,15 @@
  * rather than hotlinked, which keeps the page off YouTube's servers until a
  * viewer actually presses play.
  *
- * To add one: append the id and its title, and save <id>.jpg in public/shorts.
- * YouTube usually serves a true 1080x1920 frame at oardefault.jpg. When it does
- * not, maxresdefault carries the vertical frame pillarboxed inside 16:9, and the
- * centre 9:16 column is the one to crop.
+ * To add one: append the id and its title, and save <id>.jpg in public/shorts,
+ * resized to 720x1280 to match the others.
+ *
+ * Finding the vertical frame, in the order worth trying:
+ *  1. oardefault.jpg, a true 1080x1920 frame. Often 404s.
+ *  2. oar2.jpg, the same thing under a different name. Try this before giving
+ *     up: it has carried the full-bleed frame where oardefault did not.
+ *  3. maxresdefault.jpg, which holds the vertical frame pillarboxed inside 16:9
+ *     behind a darkened blur. Crop the centre 9:16 column out of it.
  */
 
 export type Short = {
@@ -23,6 +28,7 @@ export const shorts: Short[] = [
   { id: "vUB6JFwolU4", title: "The biggest product marketing mistake nobody talks about" },
   { id: "y4OSJgEGS3U", title: "Everyone is building products, but who is the buyer?" },
   { id: "SdKsQVd-YWo", title: "Product Manager vs Product Marketer in 30 seconds" },
+  { id: "-EmvMjEcgGk", title: "Good vs great product marketers, the real difference" },
 ];
 
 export const shortUrl = (id: string) => `https://youtube.com/shorts/${id}`;
