@@ -12,6 +12,7 @@ import { profile } from "@/lib/career";
  */
 
 const pages: { href: Route; label: string }[] = [
+  { href: "/services", label: "Services" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/product-thinking", label: "Product Thinking" },
