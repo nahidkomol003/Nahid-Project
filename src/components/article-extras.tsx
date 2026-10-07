@@ -380,8 +380,8 @@ export function ArticleCTA({ email }: { email: string }) {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          {/* Deliberately not /digital-services: that page is kept out of
-              Google, and a link from every indexed post would surface it. */}
+          {/* Deliberately not /services: that page is kept out of Google, and
+              a link from every indexed post would surface it. */}
           <Link
             href="/portfolio"
             className="rounded-lg border px-5 py-2.5 text-[14px] font-medium transition-colors duration-200"

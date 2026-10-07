@@ -18,29 +18,25 @@ import { contactDetails, servicesCopy, type Lang } from "@/lib/services-copy";
 
 /**
  * The whole page renders on the client because the language toggle has to swap
- * every string at once. Bangla is what the server sends, so a visitor with
- * JavaScript off still gets the page the way it was originally written.
+ * every string at once. English is what the server sends, so a visitor with
+ * JavaScript off gets English, and Bangla is one tap away.
  */
 export function ServicesPage() {
-  const [lang, setLang] = useState<Lang>("bn");
+  const [lang, setLang] = useState<Lang>("en");
   const c = servicesCopy[lang];
 
-  // Language is decided after mount so the server and client agree on the first
-  // render. A stored choice wins; otherwise a browser that is not set to
-  // Bengali gets English, since that visitor probably cannot read the default.
+  // English is the default for everyone. The only thing read after mount is a
+  // choice this visitor made before, so returning in Bangla still works.
+  // Browser locale is deliberately not sniffed: a Bengali-language browser is
+  // a weak signal, and silently serving a different page than the one the link
+  // promised is worse than one tap.
   useEffect(() => {
-    let chosen: Lang | null = null;
     try {
       const saved = window.localStorage.getItem("services-lang");
-      if (saved === "bn" || saved === "en") chosen = saved;
+      if (saved === "bn" || saved === "en") setLang(saved);
     } catch {
-      // Private mode. Fall through to language detection.
+      // Private mode. English stands.
     }
-    if (!chosen) {
-      const nav = navigator.language || "";
-      chosen = /^bn\b/i.test(nav) ? "bn" : "en";
-    }
-    setLang(chosen);
   }, []);
 
   function choose(next: Lang) {
@@ -422,7 +418,7 @@ function LangToggle({
           aria-label="Language"
           className="ml-auto flex items-center gap-0.5 rounded-full bg-surface p-0.5"
         >
-          {(["bn", "en"] as const).map((option) => {
+          {(["en", "bn"] as const).map((option) => {
             const active = option === lang;
             return (
               <button

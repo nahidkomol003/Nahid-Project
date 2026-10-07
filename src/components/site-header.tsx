@@ -12,7 +12,8 @@ import { services } from "@/lib/services";
  *
  * The bar carries only the pages someone buying decides on. Services and the
  * reading pages each sit under one dropdown, which keeps the row short enough
- * that it never competes with the call to action.
+ * that it never competes with the call to action. Services leads with the
+ * overview page, so nothing in the nav points at the same thing twice.
  *
  * Below `lg` the whole thing moves into a panel behind a menu button, with each
  * group shown as a labelled list rather than a second nested tap.
@@ -21,14 +22,16 @@ import { services } from "@/lib/services";
 type Item = { href: Route; label: string; note?: string };
 
 const primary: Item[] = [
-  { href: "/digital-services" as Route, label: "My Core Expertise" },
   { href: "/case-studies" as Route, label: "Case Studies" },
   { href: "/portfolio" as Route, label: "Portfolio" },
 ];
 
 // Built from the service list so the nav cannot drift from the pages.
 const serviceItems: Item[] = [
-  { href: "/services" as Route, label: "All services" },
+  // The overview page, which used to live at /digital-services under this
+  // label. Services and Digital Services said the same thing twice, so there
+  // is now one entry point.
+  { href: "/services" as Route, label: "My Core Expertise" },
   ...services.map((item) => ({
     href: `/services/${item.slug}` as Route,
     label: item.name,

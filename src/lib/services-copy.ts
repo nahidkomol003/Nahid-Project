@@ -1,10 +1,12 @@
 /**
- * Bilingual copy for /digital-services.
+ * Bilingual copy for /services.
  *
  * The page was written in Bangla first, for people in Dhaka who would rather
  * not read marketing English. That Bangla is his and is kept verbatim here.
  * The English is not a literal translation: it says the same thing the way he
  * would say it to someone abroad, in the same plain, direct register.
+ *
+ * English is now what the page loads with; Bangla is one tap away.
  *
  * Every string the page renders lives here, so switching language cannot leave
  * half a section in the wrong one.

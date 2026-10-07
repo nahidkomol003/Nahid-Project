@@ -13,8 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/product-marketing-jobs`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
   ];
 
-  // /digital-services is deliberately absent: it stays noindex and is listed in
-  // ALWAYS_PRIVATE in robots.ts, even though it now appears in the nav.
+  // /services is deliberately absent: it stays noindex and is listed in
+  // ALWAYS_PRIVATE in robots.ts, even though it appears in the nav. The
+  // /services/<slug> pages are absent until each one has scope and pricing.
 
   const posts = await getPostSummaries();
 
