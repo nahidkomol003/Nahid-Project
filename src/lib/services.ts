@@ -43,6 +43,16 @@ export const services: Service[] = [
   { slug: "fractional-head-of-marketing", name: "Fractional Head of Marketing" },
 ];
 
+/**
+ * Services that are linked from the nav and from other service pages.
+ *
+ * Only pages with a written summary qualify. A nav full of "this page is still
+ * being written" pages reads as an unfinished site, so the empty ones are not
+ * advertised. They still build and stay reachable by URL (and noindexed), and
+ * each one joins the nav on its own the moment its `summary` is filled in.
+ */
+export const listedServices = services.filter((item) => Boolean(item.summary));
+
 /** Short qualifier shown next to the name where one applies. */
 export const serviceNotes: Record<string, string> = {
   "growth-audit": "Entry offer",

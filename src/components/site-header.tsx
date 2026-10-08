@@ -5,7 +5,7 @@ import type { Route } from "next";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
-import { services } from "@/lib/services";
+import { listedServices } from "@/lib/services";
 
 /**
  * Sticky site header.
@@ -26,16 +26,16 @@ const primary: Item[] = [
   { href: "/portfolio" as Route, label: "Portfolio" },
 ];
 
-// Built from the service list so the nav cannot drift from the pages.
+// Built from the service list so the nav cannot drift from the pages. Only
+// services with written copy are listed; see `listedServices`.
 const serviceItems: Item[] = [
-  // The overview page, which used to live at /digital-services under this
-  // label. Services and Digital Services said the same thing twice, so there
-  // is now one entry point.
-  { href: "/services" as Route, label: "My Core Expertise" },
-  ...services.map((item) => ({
+  { href: "/services" as Route, label: "All services" },
+  ...listedServices.map((item) => ({
     href: `/services/${item.slug}` as Route,
     label: item.name,
   })),
+  // The Bangla courses sit on the services page. `?lang=bn` opens it in Bangla.
+  { href: "/services?lang=bn#courses" as Route, label: "Courses (বাংলা)" },
 ];
 
 const resources: Item[] = [
@@ -101,7 +101,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex items-center justify-between gap-4 py-3.5">
-          <Logo showName={false} />
+          <Logo showName className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
 
           <nav aria-label="Main" className="hidden items-center gap-x-7 text-[14px] lg:flex">
             {primary.map((item) => (

@@ -15,6 +15,7 @@ import {
 } from "@/components/motion";
 import { VideoReel } from "@/components/video-reel";
 import { contactDetails, servicesCopy, type Lang } from "@/lib/services-copy";
+import { courses, coursesAsOf, formatDuration, formatNumber, totalLearners } from "@/lib/courses";
 
 /**
  * The whole page renders on the client because the language toggle has to swap
@@ -31,6 +32,18 @@ export function ServicesPage() {
   // a weak signal, and silently serving a different page than the one the link
   // promised is worse than one tap.
   useEffect(() => {
+    // A link can ask for a language (`/services?lang=bn#courses` from the nav).
+    // That is an explicit choice, so it wins over what was saved before.
+    const asked = new URLSearchParams(window.location.search).get("lang");
+    if (asked === "bn" || asked === "en") {
+      setLang(asked);
+      if (window.location.hash) {
+        // The section moves once the language swaps, so scroll after paint.
+        const id = window.location.hash.slice(1);
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      }
+      return;
+    }
     try {
       const saved = window.localStorage.getItem("services-lang");
       if (saved === "bn" || saved === "en") setLang(saved);
@@ -269,6 +282,126 @@ export function ServicesPage() {
             same proof lives on /case-studies and /portfolio, where it is not
             competing with the services above it. Its copy is still in
             services-copy.ts under `work` if it is ever wanted back. */}
+      </section>
+
+      {/* ---------------- courses ---------------- */}
+      <section id="courses" className="scroll-mt-28 border-t border-line">
+        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6 sm:py-24">
+          <Reveal>
+            <p className={`label ${t}`}>{c.courses.eyebrow}</p>
+          </Reveal>
+          <LineHeading
+            key={lang}
+            className={`${t} font-display mt-5 max-w-[22ch] text-[28px] font-extrabold leading-[1.3] sm:text-[42px]`}
+          >
+            {c.courses.heading}
+          </LineHeading>
+          <Reveal>
+            <p className={`${t} mt-5 max-w-2xl text-[15.5px] leading-relaxed text-muted`}>
+              {c.courses.intro}
+            </p>
+          </Reveal>
+          <Reveal>
+            <p className={`${t} mt-6 inline-flex items-baseline gap-2 rounded-full bg-sunk px-4 py-2 text-[14px]`}>
+              {c.courses.totalBefore && <span className="text-muted">{c.courses.totalBefore}</span>}
+              <span className="font-display text-[18px] font-extrabold text-accent">
+                {formatNumber(totalLearners, lang)}
+              </span>
+              <span className="text-muted">{c.courses.totalAfter}</span>
+            </p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {courses.map((course) => (
+              <Tilt key={course.slug}>
+                <a
+                  href={course.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-[var(--lift)]"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image
+                      src={course.image}
+                      alt={course.titleEn}
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 768px) 92vw, 470px"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                    <span className="bn absolute left-3 top-3 rounded-md bg-[color:var(--paper)]/90 px-2.5 py-1 text-[12px] font-semibold backdrop-blur">
+                      {course.level[lang]}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    {/* The course itself is in Bangla, so its real title always shows. */}
+                    <h3 className="bn text-[19px] font-semibold leading-snug tracking-tight">
+                      {course.title}
+                    </h3>
+                    {lang === "en" && (
+                      <p className="mt-1.5 text-[13.5px] font-medium text-faint">{course.titleEn}</p>
+                    )}
+                    <p className={`${t} mt-3.5 text-[14.5px] leading-relaxed text-muted`}>
+                      {course.summary[lang]}
+                    </p>
+
+                    <dl className={`${t} mt-5 grid grid-cols-3 gap-3 border-y border-line py-4 text-[13px]`}>
+                      <div>
+                        <dt className="sr-only">{c.courses.learners}</dt>
+                        <dd>
+                          <span className="block font-display text-[18px] font-extrabold text-ink">
+                            {formatNumber(course.learners, lang)}
+                          </span>
+                          <span className="text-faint">{c.courses.learners}</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="sr-only">{c.courses.lessons}</dt>
+                        <dd>
+                          <span className="block font-display text-[18px] font-extrabold text-ink">
+                            {formatNumber(course.lessons, lang)}
+                          </span>
+                          <span className="text-faint">{c.courses.lessons}</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="sr-only">{c.courses.minutes}</dt>
+                        <dd title={formatDuration(course, lang)}>
+                          <span className="block font-display text-[18px] font-extrabold text-ink">
+                            {formatNumber(course.duration.hours * 60 + course.duration.minutes, lang)}
+                          </span>
+                          <span className="text-faint">{c.courses.minutes}</span>
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <p className={`${t} text-[12px] text-faint`}>{c.courses.fee}</p>
+                        <p className="bn font-display text-[22px] font-extrabold leading-tight">
+                          ৳{formatNumber(course.fee, lang)}
+                        </p>
+                        <p className={`${t} mt-0.5 text-[12px] text-accent`}>{c.courses.free}</p>
+                      </div>
+                      <span
+                        className={`${t} inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none`}
+                      >
+                        {c.courses.cta}
+                        <span aria-hidden="true">&#8599;</span>
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </Tilt>
+            ))}
+          </div>
+
+          <Reveal>
+            <p className={`${t} mt-6 text-[12.5px] text-faint`}>
+              {c.courses.asOf} · {coursesAsOf[lang]}
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* ---------------- steps ---------------- */}

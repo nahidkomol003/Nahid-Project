@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -160,7 +161,7 @@ export default async function Home() {
                 <p className="text-[20px] font-bold leading-none tracking-[-0.02em] text-accent">
                   {totalPieces}
                 </p>
-                <p className="mt-1 text-[12px] text-muted">published pieces</p>
+                <p className="mt-1 text-[12px] text-muted">live pieces, linked</p>
               </div>
             </div>
           </Reveal>
@@ -206,7 +207,7 @@ export default async function Home() {
                 className="grid h-11 w-11 place-items-center rounded-xl"
                 style={{ background: `color-mix(in srgb, ${service.hue} 14%, transparent)` }}
               >
-                <span className="h-3.5 w-3.5 rounded-[4px]" style={{ background: service.hue }} />
+                <ServiceIcon name={service.icon} color={service.hue} />
               </span>
               <h3 className="mt-5 text-[17.5px] font-semibold tracking-[-0.015em]">{service.title}</h3>
               <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">{service.body}</p>
@@ -268,7 +269,7 @@ export default async function Home() {
             />
           </Reveal>
 
-          <RevealGroup className="mt-11 grid gap-5 lg:grid-cols-3">
+          <RevealGroup className="mt-11 grid gap-5 md:grid-cols-2">
             {caseStudies.map((item) => (
               <Link
                 key={item.slug}
@@ -393,5 +394,67 @@ export default async function Home() {
         </Reveal>
       </section>
     </main>
+  );
+}
+
+/**
+ * Line icons for the six service cards. Drawn inline so they take the card's
+ * hue and cost no requests. Each one is a plain picture of the job: a target
+ * for positioning, a magnifier for search, stacked layers for content systems,
+ * a wrench for technical fixes, a rocket for launches, a spark for AI.
+ */
+function ServiceIcon({ name, color }: { name: string; color: string }) {
+  const paths: Record<string, ReactNode> = {
+    target: (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+      </>
+    ),
+    search: (
+      <>
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4.5 4.5" />
+      </>
+    ),
+    layers: (
+      <>
+        <path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z" />
+        <path d="m3.5 12 8.5 4.5 8.5-4.5" />
+        <path d="m3.5 16 8.5 4.5 8.5-4.5" />
+      </>
+    ),
+    wrench: (
+      <path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6a6 6 0 0 1-7.6.9l-6.2 6.2a2 2 0 0 1-2.9-2.9l6.2-6.2a6 6 0 0 1 .9-7.6l1.3 1.3a4 4 0 0 0 0 2z" />
+    ),
+    rocket: (
+      <>
+        <path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1z" />
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+        <path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" />
+      </>
+    ),
+    spark: (
+      <>
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+        <path d="m12 8 1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4z" />
+      </>
+    ),
+  };
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-[22px] w-[22px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ color }}
+    >
+      {paths[name] ?? paths.spark}
+    </svg>
   );
 }

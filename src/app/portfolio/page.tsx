@@ -26,9 +26,12 @@ export default function PortfolioPage() {
           <Reveal>
             <p className="label">Portfolio</p>
             <h1 className="mt-5 max-w-3xl text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[52px]">
-              {totalPieces} published pieces across{" "}
+              {/* "Company websites", not "brands": 23 counts every site the work
+                  is published on, while the brand wall below counts the 15
+                  products marketed. Two numbers, two different things. */}
+              {totalPieces} published pieces, live on{" "}
               <span className="text-accent">
-                {brandCount} SaaS and WordPress brands.
+                {brandCount} company websites.
               </span>
             </h1>
             <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-muted">

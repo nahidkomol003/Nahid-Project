@@ -33,6 +33,8 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
+    // Personal posts stay reachable but out of search. See PERSONAL_CATEGORIES.
+    robots: post.personal ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",
       title: post.title,

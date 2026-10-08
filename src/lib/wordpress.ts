@@ -31,7 +31,23 @@ export type PostSummary = {
 export type Post = PostSummary & {
   content: string;
   readingMinutes: number;
+  /** Personal, off-topic post. Still reachable by its URL, but kept out of search. */
+  personal: boolean;
 };
+
+/**
+ * Categories that are not product marketing: coffee, melatonin, quotations,
+ * photography. They came over from the old WordPress blog. They are kept so
+ * their URLs keep working, but they are left out of the blog index, the home
+ * page, related posts and the sitemap, and they are noindexed, because a buyer
+ * reading a product marketer's blog should not land on a health article, and
+ * they dilute the site's topical focus.
+ */
+const PERSONAL_CATEGORIES = new Set(["life hack", "random thoughts"]);
+
+function isPersonal(raw: StoredPost): boolean {
+  return (raw.categories ?? []).some((c) => PERSONAL_CATEGORIES.has(toPlainText(c.name).toLowerCase()));
+}
 
 type StoredPost = {
   id: number;
@@ -126,7 +142,10 @@ function summarise(raw: StoredPost): PostSummary {
 }
 
 export async function getPostSummaries(limit = 100): Promise<PostSummary[]> {
-  return readAll().slice(0, limit).map(summarise);
+  return readAll()
+    .filter((post) => !isPersonal(post))
+    .slice(0, limit)
+    .map(summarise);
 }
 
 export async function getAllSlugs(): Promise<string[]> {
@@ -135,7 +154,7 @@ export async function getAllSlugs(): Promise<string[]> {
 
 export async function getRelatedPosts(excludeSlug: string, limit = 3): Promise<PostSummary[]> {
   return readAll()
-    .filter((post) => post.slug !== excludeSlug)
+    .filter((post) => post.slug !== excludeSlug && !isPersonal(post))
     .slice(0, limit)
     .map(summarise);
 }
@@ -150,5 +169,6 @@ export async function getPost(slug: string): Promise<Post | null> {
     ...summarise(raw),
     content: raw.content,
     readingMinutes: Math.max(1, Math.round(words / 225)),
+    personal: isPersonal(raw),
   };
 }

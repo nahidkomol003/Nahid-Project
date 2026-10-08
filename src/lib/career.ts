@@ -196,36 +196,42 @@ export const education = {
 export const homeServices = [
   {
     title: "Positioning and messaging",
+    icon: "target",
     body: "Work out why someone picks you over the cheaper option, then say it in words a buyer would use.",
     proof: "Owned positioning at three SaaS companies",
     hue: "#2563eb",
   },
   {
     title: "SEO and AI search",
+    icon: "search",
     body: "Technical, on-page and topical authority, built for AI answers as well as the ten blue links.",
     proof: "500+ articles ranked, 20+ featured snippets",
     hue: "#16a06a",
   },
   {
     title: "Content systems",
+    icon: "layers",
     body: "Topic clusters mapped to what a buyer types at each stage, run as a system rather than a backlog.",
     proof: "+169% organic clicks for ShopiDevs",
     hue: "#f0791f",
   },
   {
     title: "Technical fixes that unblock growth",
+    icon: "wrench",
     body: "Index hygiene, cannibalization, schema and Core Web Vitals, specified and shipped with your developers.",
     proof: "Full Core Web Vitals pass for Themewinter",
     hue: "#8b5cf6",
   },
   {
     title: "Launch and GTM campaigns",
+    icon: "rocket",
     body: "An offer, a story, a landing page and a sequence, all pointed at one number. Not an announcement.",
     proof: "$100K from one January campaign",
     hue: "#e0397a",
   },
   {
     title: "AI marketing workflows",
+    icon: "spark",
     body: "Research, briefs, audits and first drafts automated, so a small team ships like a large one.",
     proof: "Search Console wired straight into the workflow",
     hue: "#0ea5a5",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { VideoReel } from "@/components/video-reel";
 import { Reveal } from "@/components/motion";
-import { services, serviceNotes } from "@/lib/services";
+import { listedServices, services, serviceNotes } from "@/lib/services";
 import { profile } from "@/lib/career";
 
 /**
@@ -144,18 +145,21 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section aria-label="Other services" className="mt-14">
         <p className="label text-faint">Other services</p>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {services
-            .filter((other) => other.slug !== item.slug)
-            .map((other) => (
-              <li key={other.slug}>
-                <Link
-                  href={`/services/${other.slug}`}
-                  className="inline-flex rounded-lg bg-sunk px-3.5 py-2 text-[13.5px] text-muted transition-colors hover:text-accent"
-                >
-                  {other.name}
-                </Link>
-              </li>
-            ))}
+          {[
+            { slug: "", name: "All services", href: "/services" },
+            ...listedServices
+              .filter((other) => other.slug !== item.slug)
+              .map((other) => ({ ...other, href: `/services/${other.slug}` })),
+          ].map((other) => (
+            <li key={other.href}>
+              <Link
+                href={other.href as Route}
+                className="inline-flex rounded-lg bg-sunk px-3.5 py-2 text-[13.5px] text-muted transition-colors hover:text-accent"
+              >
+                {other.name}
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </main>

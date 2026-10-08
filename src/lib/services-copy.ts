@@ -41,6 +41,22 @@ export type ServicesCopy = {
     heading: string;
     cards: { title: string; body: string }[];
   };
+  /** The Prayogik courses. Course facts live in courses.ts; this is the framing. */
+  courses: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    /** Prefix and suffix around the total learner count. */
+    totalBefore: string;
+    totalAfter: string;
+    learners: string;
+    lessons: string;
+    minutes: string;
+    fee: string;
+    free: string;
+    cta: string;
+    asOf: string;
+  };
   /**
    * No longer rendered. The "Who I have worked with" list came off the page on
    * 2026-10-07 because /case-studies and /portfolio already carry this proof.
@@ -169,6 +185,20 @@ const bn: ServicesCopy = {
         body: "যে সিনিয়র মার্কেটিং হেডকে আপনি এখনো নিয়োগ দেননি, আমি সেই জায়গা থেকে কাজ করি। স্ট্র্যাটেজি, কোনটা আগে করবেন, টিম যা বানাচ্ছে তার রিভিউ, আর বাজেট কোথায় যাবে সেই শক্ত সিদ্ধান্তগুলো।",
       },
     ],
+  },
+  courses: {
+    eyebrow: "কোর্স",
+    heading: "যে কাজ ক্লায়েন্টের জন্য করি, সেটাই শেখাই",
+    intro: "প্রায়োগিকে আমার দুটো কোর্স আছে, পুরোটা বাংলায়। ক্লায়েন্টের কাজে প্রতিদিন যে পদ্ধতি ব্যবহার করি, সেটাই ধাপে ধাপে দেখিয়েছি। থিওরি কম, হাতে-কলমে বেশি।",
+    totalBefore: "এখন পর্যন্ত",
+    totalAfter: "জন শিক্ষার্থী",
+    learners: "জন শিক্ষার্থী",
+    lessons: "টি লেসন",
+    minutes: "মিনিটের ভিডিও",
+    fee: "কোর্স ফি",
+    free: "প্রায়োগিক সাবস্ক্রাইবারদের জন্য ফ্রি",
+    cta: "কোর্সটি দেখুন",
+    asOf: "শিক্ষার্থীর সংখ্যা প্রায়োগিক থেকে নেওয়া",
   },
   work: {
     eyebrow: "যাদের সাথে কাজ করেছি",
@@ -390,6 +420,20 @@ const en: ServicesCopy = {
         body: "I work as the senior marketing head you have not hired yet. Strategy, what to do first, review of what the team is building, and the hard calls about where the budget goes.",
       },
     ],
+  },
+  courses: {
+    eyebrow: "Courses",
+    heading: "I teach what I do for clients",
+    intro: "Two courses on Prayogik, taught in Bangla. The same methods I use on client work every day, shown step by step. Light on theory, heavy on doing.",
+    totalBefore: "",
+    totalAfter: "learners so far",
+    learners: "learners",
+    lessons: "lessons",
+    minutes: "minutes of video",
+    fee: "Course fee",
+    free: "Free for Prayogik subscribers",
+    cta: "View the course",
+    asOf: "Learner counts from Prayogik",
   },
   work: {
     eyebrow: "Who I have worked with",
