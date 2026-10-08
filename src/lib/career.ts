@@ -66,17 +66,6 @@ export const experience = [
     ],
   },
   {
-    role: "Product Marketer",
-    org: "ZOYEQ",
-    meta: "On-site · Mar 2025–Jun 2026",
-    points: [
-      "Led an end-to-end January campaign generating $100K in sales and engaging 2,000+ customers.",
-      "Owned product positioning and messaging, translating feature detail into value propositions that drive acquisition and retention.",
-      "Built and managed all website copy, landing pages and product content across every touchpoint.",
-      "Built AI-powered content workflows that cut production time without losing output quality.",
-    ],
-  },
-  {
     role: "Senior Content Marketer & Strategist",
     org: "FunnelKit",
     meta: "Remote · 2024–2025",
@@ -110,6 +99,18 @@ export const experience = [
 
 export const consulting = [
   {
+    org: "ZOYEQ",
+    kind: "AI eCommerce platform · Consulting",
+    period: "Mar 2025–Jun 2026",
+    headline: "$100K from one campaign",
+    points: [
+      "Led an end-to-end January campaign generating $100K in sales and engaging 2,000+ customers.",
+      "Owned product positioning and messaging, translating feature detail into value propositions that drive acquisition and retention.",
+      "Built and managed all website copy, landing pages and product content across every touchpoint.",
+      "Built AI-powered content workflows that cut production time without losing output quality.",
+    ],
+  },
+  {
     org: "Arraytics",
     kind: "WordPress & SaaS · Contract",
     period: "Apr 2025–Jan 2026",
@@ -124,8 +125,9 @@ export const consulting = [
     org: "Shopidevs",
     kind: "eCommerce SaaS · Consulting",
     period: "2026",
-    headline: "~50% organic click increase",
+    headline: "+169% organic clicks",
     points: [
+      "Grew organic clicks 169% in three months, measured in Search Console.",
       "Restructured topic clusters and mapped content to buyer intent stages.",
       "Reduced technical SEO errors: crawl issues, broken links, indexability blockers.",
     ],

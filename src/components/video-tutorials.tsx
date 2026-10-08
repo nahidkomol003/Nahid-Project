@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import type { Route } from "next";
 import { videoUrl, type VideoTutorial } from "@/lib/video-tutorials";
 
 /**
@@ -14,23 +16,26 @@ import { videoUrl, type VideoTutorial } from "@/lib/video-tutorials";
 export function VideoTutorials({
   items,
   columns = 3,
+  onOwnChannel = false,
 }: {
   items: VideoTutorial[];
   /** Widest column count. A two-item row looks wrong with a hole in it. */
   columns?: 2 | 3;
+  /** These went out on Nahid's channel, so the link cannot name the brand's. */
+  onOwnChannel?: boolean;
 }) {
   return (
     <div
       className={`grid gap-6 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
     >
       {items.map((video) => (
-        <VideoCard key={video.id} video={video} />
+        <VideoCard key={video.id} video={video} onOwnChannel={onOwnChannel} />
       ))}
     </div>
   );
 }
 
-function VideoCard({ video }: { video: VideoTutorial }) {
+function VideoCard({ video, onOwnChannel }: { video: VideoTutorial; onOwnChannel: boolean }) {
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -74,17 +79,31 @@ function VideoCard({ video }: { video: VideoTutorial }) {
         <p className="mt-2 text-[15.5px] font-semibold leading-snug tracking-[-0.015em] text-balance">
           {video.title}
         </p>
-        <a
-          href={videoUrl(video.id)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-accent"
-        >
-          Watch on {video.brand}&apos;s channel
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M7 17 17 7M9 7h8v8" />
-          </svg>
-        </a>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <a
+            href={videoUrl(video.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-accent"
+          >
+            {onOwnChannel ? "Watch on YouTube" : `Watch on ${video.brand}'s channel`}
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+
+          {video.readMore && (
+            <Link
+              href={video.readMore.href as Route}
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent transition-opacity hover:opacity-75"
+            >
+              {video.readMore.label}
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          )}
+        </div>
       </figcaption>
     </figure>
   );

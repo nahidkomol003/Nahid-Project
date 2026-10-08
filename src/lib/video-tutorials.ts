@@ -20,6 +20,8 @@ export type VideoTutorial = {
   title: string;
   /** The product the tutorial teaches. For the client list it is also the channel. */
   brand: string;
+  /** A post on this site covering the same ground, where one exists. */
+  readMore?: { href: string; label: string };
 };
 
 export const videoTutorials: VideoTutorial[] = [
@@ -76,6 +78,10 @@ export const ownChannelTutorials: VideoTutorial[] = [
     id: "G--WGTUge7I",
     title: "How to Connect Claude to WordPress with Novamira (MCP Setup)",
     brand: "Novamira",
+    readMore: {
+      href: "/blog/connect-claude-to-wordpress-novamira",
+      label: "Read the written version",
+    },
   },
 ];
 

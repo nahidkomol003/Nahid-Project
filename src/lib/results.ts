@@ -133,8 +133,10 @@ export const priorResults: PriorResult[] = [
   {
     slug: "zoyeq",
     brand: "ZOYEQ",
-    kind: "SaaS, in house",
-    period: "Jan 2025",
+    kind: "AI eCommerce platform, consulting",
+    // The engagement span, which is what every other card here shows. The
+    // campaign month stays in `detail` where it belongs.
+    period: "Mar 2025 to Jun 2026",
     headline: "$100K",
     detail: "in sales from one January campaign",
     proof: ["2,000+ customers engaged", "Owned positioning and messaging", "Built the AI content workflow"],

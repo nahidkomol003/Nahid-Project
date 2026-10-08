@@ -96,7 +96,7 @@ export default function ProductTutorialsPage() {
           </Reveal>
 
           <div className="mx-auto mt-10 max-w-4xl">
-            <VideoTutorials items={ownChannelTutorials} columns={2} />
+            <VideoTutorials items={ownChannelTutorials} columns={2} onOwnChannel />
           </div>
         </div>
       </section>
