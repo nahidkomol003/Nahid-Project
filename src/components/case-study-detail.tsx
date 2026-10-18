@@ -1,4 +1,5 @@
 import type { CaseStudy } from "@/lib/case-studies";
+import { VideoReel } from "@/components/video-reel";
 
 /**
  * The body of one case study. A server component: nothing here is interactive,
@@ -42,6 +43,18 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
             ))}
           </div>
           <p className="mt-3 text-[11.5px] text-faint">Source: {item.source}</p>
+
+          {/* The walkthrough sits directly under the figures it explains, so
+              anyone who would rather be shown the console than read about it
+              does not have to scroll the whole study first. */}
+          {item.video && (
+            <figure className="mt-10">
+              <VideoReel id={item.video.id} title={item.video.title} playLabel="Play the walkthrough" />
+              <figcaption className="mt-3 text-[13px] leading-relaxed text-faint">
+                A walkthrough of the Search Console data behind this case study.
+              </figcaption>
+            </figure>
+          )}
 
           {item.client && (
             <div className="mt-10">

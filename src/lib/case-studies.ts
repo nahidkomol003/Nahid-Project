@@ -57,6 +57,12 @@ export type CaseStudy = {
   };
   /** An honest note about what is not on the page yet. */
   pending?: string;
+  /**
+   * A walkthrough of the same engagement, on Nahid's channel. The thumbnail
+   * must be saved at public/video/<id>.jpg; nothing loads from YouTube until
+   * someone presses play.
+   */
+  video?: { id: string; title: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -72,6 +78,11 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A Shopify app company with 10,000+ customers, 1.54K unindexed URLs and a blog that collected impressions without earning clicks.",
     source: "Google Search Console, compare mode, 92 day windows",
+
+    video: {
+      id: "CR51nZbvxwk",
+      title: "SEO Analysis Walkthrough: 169% Organic Click Growth in 92 Days",
+    },
 
     glance: [
       { label: "Client", value: "ShopiDevs" },
