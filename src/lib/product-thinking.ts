@@ -83,6 +83,11 @@ export type Thought = {
  */
 export const thoughts: Thought[] = [
   {
+    date: "2026-10-19",
+    title: "Data gives you numbers. Storytelling turns those numbers into decisions.",
+    body: "Raw data is like a pile of LEGO bricks. First, you collect the data. Then, you organize it, find patterns, and visualize it. But the real value comes when you turn those pieces into a story. As a product marketer, your job isn't just to present numbers. It's to explain what they mean, why they matter, and what to do next.",
+  },
+  {
     date: "2026-10-06",
     title: "Every extra pricing tier is one more reason to leave",
     body: "Pricing pages get built by committee. Sales wants a tier for enterprise, support wants one for the people who keep asking, and someone always wants a middle option to make the top one look reasonable. Seven columns later nobody can choose. A buyer who cannot decide does not quietly pick the cheap one. They close the tab and tell themselves they will come back to it, and they do not. The test I use is simple: can someone say the whole of your pricing out loud, on a call, in one breath, without opening the page? If it needs a table to explain, it needs a table to compare, and comparing is exactly what you want them to stop doing. Three options is usually one too many. Two, and a clear reason to pick one of them, converts better than a grid that covers every case.",
