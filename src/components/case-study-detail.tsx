@@ -344,7 +344,7 @@ function Detail({ item, email }: { item: CaseStudy; email: string }) {
           className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[14px] font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           style={{ background: hue }}
         >
-          Book a call
+          Let&apos;s look at yours
           <span aria-hidden="true">&rarr;</span>
         </a>
       </div>

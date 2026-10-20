@@ -97,7 +97,7 @@ export function ConsultPopup() {
   return (
     <div
       role="dialog"
-      aria-label="Book a product growth call with Nahid Komol"
+      aria-label="Talk to Nahid Komol about your product growth"
       aria-hidden={!open}
       className={`fixed bottom-4 right-4 z-40 w-[min(21rem,calc(100vw-2rem))] transition-all duration-500 ease-out motion-reduce:transition-none sm:bottom-6 sm:right-6 ${
         open
@@ -165,8 +165,8 @@ export function ConsultPopup() {
             Stuck on product growth?
           </p>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-            Book a call. Thirty minutes on your positioning, your traffic and
-            the one thing holding the funnel back. No pitch deck.
+            Send me the site. Thirty minutes on your positioning, your
+            traffic and the one thing holding the funnel back. No pitch deck.
           </p>
 
           <div className="mt-4 grid grid-cols-3 gap-2 border-y border-line py-3">
@@ -185,7 +185,7 @@ export function ConsultPopup() {
 
           <a
             href={`${contactDetails.whatsapp}?text=${encodeURIComponent(
-              "Hi Nahid, I read one of your articles. I would like to book a call about my product growth.",
+              "Hi Nahid, I read one of your articles. I would like to talk through my product growth.",
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -196,7 +196,7 @@ export function ConsultPopup() {
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-2.9-.6-2.25-1-3.69-3.35-3.8-3.5-.11-.16-.91-1.25-.91-2.38 0-1.13.59-1.68.8-1.91.21-.24.45-.3.6-.3.15 0 .3 0 .43.01.14.01.32-.05.5.38.19.46.64 1.6.7 1.71.06.11.1.25.02.4-.08.16-.15.25-.3.4-.15.15-.24.24-.35.4-.11.15-.22.31-.1.55.12.23.56.95 1.2 1.53.82.74 1.47.98 1.7 1.1.23.12.37.1.5-.06.14-.15.6-.7.76-.94.16-.24.32-.2.53-.12.21.08 1.35.64 1.58.76.23.12.38.17.44.27.05.1.05.6-.19 1.28Z" />
             </svg>
-            Book a call on WhatsApp
+            Message me on WhatsApp
           </a>
 
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -209,7 +209,7 @@ export function ConsultPopup() {
               Call now
             </a>
             <a
-              href={`mailto:${contactDetails.email}?subject=${encodeURIComponent("Product growth call")}`}
+              href={`mailto:${contactDetails.email}?subject=${encodeURIComponent("Product growth")}`}
               onClick={acted}
               tabIndex={open ? 0 : -1}
               className="flex items-center justify-center rounded-xl bg-sunk px-3 py-2.5 text-[13px] font-semibold transition-colors hover:text-accent"

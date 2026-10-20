@@ -143,7 +143,7 @@ export function SiteHeader() {
               href="mailto:nahidsharif626@gmail.com"
               className="shrink-0 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-[13px] font-semibold text-[color:var(--accent-ink)] transition-opacity hover:opacity-90"
             >
-              Book a call
+              Let&apos;s talk
             </a>
 
             <button

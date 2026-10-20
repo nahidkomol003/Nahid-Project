@@ -104,10 +104,10 @@ export default async function Home() {
             <Reveal delay={0.3}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent("Growth help")}`}
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent("A look at my growth")}`}
                   className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)] shadow-[0_8px_24px_-10px_color-mix(in_srgb,var(--accent)_70%,transparent)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  Work with me
+                  Let&apos;s look at your growth
                   <span aria-hidden="true">&rarr;</span>
                 </a>
                 <Link
@@ -154,7 +154,7 @@ export default async function Home() {
 
               <div className="card absolute -left-4 top-10 flex items-center gap-2 px-3 py-2 sm:-left-7">
                 <span className="h-2 w-2 rounded-full" style={{ background: "#16a06a" }} />
-                <span className="text-[12.5px] font-semibold">Available for consulting</span>
+                <span className="text-[12.5px] font-semibold">Open to a conversation</span>
               </div>
 
               <div className="card absolute -bottom-5 -right-2 px-4 py-3 sm:-right-6">
@@ -377,10 +377,10 @@ export default async function Home() {
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent("Growth help")}`}
+                href={`mailto:${profile.email}?subject=${encodeURIComponent("Something is stuck")}`}
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Book a call
+                Let&apos;s look at it
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <Link
