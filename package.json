@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "prebuild": "node scripts/check-content.mjs"
+    "prebuild": "node scripts/check-content.mjs",
+    "stage": "node scripts/publish.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
