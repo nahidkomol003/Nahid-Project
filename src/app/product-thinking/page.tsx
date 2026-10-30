@@ -15,6 +15,8 @@ import { PullQuote } from "@/components/testimonials";
 import { ShareNote } from "@/components/share";
 import { intro, positions, principles, thoughtSlug, thoughts } from "@/lib/product-thinking";
 import { ShortsRow } from "@/components/shorts";
+import { VideoTutorials } from "@/components/video-tutorials";
+import { videoTalks } from "@/lib/video-tutorials";
 import { channel, shorts } from "@/lib/shorts";
 import { testimonials } from "@/lib/testimonials";
 import { profile, stats } from "@/lib/career";
@@ -269,6 +271,22 @@ export default async function ProductThinkingPage() {
 
           <div className="mx-auto mt-14 max-w-5xl">
             <ShortsRow items={shorts} />
+          </div>
+
+          {/* The long versions. Same arguments, room to actually make them. */}
+          <div className="mt-16 border-t border-line pt-14">
+            <Reveal>
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="label text-faint">At length</p>
+                <h3 className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[30px]">
+                  When a minute is <span className="tone">not enough</span>
+                </h3>
+              </div>
+            </Reveal>
+
+            <div className="mt-10">
+              <VideoTutorials items={videoTalks} onOwnChannel />
+            </div>
           </div>
         </div>
       </section>

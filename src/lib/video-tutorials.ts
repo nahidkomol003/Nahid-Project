@@ -83,6 +83,45 @@ export const ownChannelTutorials: VideoTutorial[] = [
       label: "Read the written version",
     },
   },
+  {
+    id: "vHj35eFncwU",
+    title: "How a Product Marketer Audits Landing Page UX Copy: FuseBase Teardown",
+    brand: "FuseBase",
+  },
+  {
+    id: "YCmEwZ9bDK4",
+    title: "PreepX Walkthrough: Prepare, Practice and Get Hired with AI",
+    brand: "PreepX",
+  },
+  {
+    id: "aeuprYHMKYk",
+    title: "Is This Image AI? I tested Google's SynthID Detector on 4 images",
+    brand: "SynthID",
+  },
+];
+
+/**
+ * Talks rather than tutorials: the long-form versions of what the shorts argue
+ * in sixty seconds. Shown on /product-thinking, under the shorts row.
+ *
+ * `brand` carries the topic here, since there is no client channel to name.
+ */
+export const videoTalks: VideoTutorial[] = [
+  {
+    id: "PM6I492AM2U",
+    title: "The PMM Playbook: Position, Launch, Scale",
+    brand: "Product marketing",
+  },
+  {
+    id: "m8eQLQt5T5I",
+    title: "Why Your SaaS Needs an Explainer Video, a 60 second breakdown",
+    brand: "SaaS",
+  },
+  {
+    id: "mGVtcIzSfaI",
+    title: "Is WordPress Dying? A future estimation, and how to rescue it",
+    brand: "WordPress",
+  },
 ];
 
 export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;

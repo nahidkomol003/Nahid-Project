@@ -29,6 +29,12 @@ export const shorts: Short[] = [
   { id: "y4OSJgEGS3U", title: "Everyone is building products, but who is the buyer?" },
   { id: "SdKsQVd-YWo", title: "Product Manager vs Product Marketer in 30 seconds" },
   { id: "-EmvMjEcgGk", title: "Good vs great product marketers, the real difference" },
+  { id: "ZZ6pYK8O9bI", title: "Customers do not buy features, they buy progress" },
+  { id: "u3dJGPh1GOM", title: "How to break into product marketing, do this for one week" },
+  { id: "GszWQADYjt4", title: "Competitive analysis is not feature comparison" },
+  { id: "MwtE77JWcOM", title: "Why customers leave your product, your feedback already told you" },
+  { id: "faacgn8OQ3M", title: "Why your SaaS needs an explainer video" },
+  { id: "FSOMg4f-1vw", title: "Stop buying traffic, fix your funnel first" },
 ];
 
 export const shortUrl = (id: string) => `https://youtube.com/shorts/${id}`;
