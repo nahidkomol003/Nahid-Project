@@ -98,6 +98,20 @@ export const ownChannelTutorials: VideoTutorial[] = [
     title: "Is This Image AI? I tested Google's SynthID Detector on 4 images",
     brand: "SynthID",
   },
+  {
+    id: "KOP0FPCR6FQ",
+    title: "Stop Mass Applying: How to Use HireKey to Land the Right Job",
+    brand: "HireKey",
+    readMore: {
+      href: "/blog/hirekey-review",
+      label: "Read the written review",
+    },
+  },
+  {
+    id: "C2IAYsxi9go",
+    title: "FramioCam: Free Chrome Screen Recorder with Auto Zoom on Every Click",
+    brand: "FramioCam",
+  },
 ];
 
 /**

@@ -85,7 +85,7 @@ export default function ProductTutorialsPage() {
             <div className="mx-auto max-w-2xl text-center">
               <p className="label text-faint">And on mine</p>
               <h3 className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[30px]">
-                Two I published <span className="tone">myself</span>
+                The ones I published <span className="tone">myself</span>
               </h3>
               <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
                 Same job, products I work on, my own channel. Both are the kind
@@ -95,8 +95,8 @@ export default function ProductTutorialsPage() {
             </div>
           </Reveal>
 
-          <div className="mx-auto mt-10 max-w-4xl">
-            <VideoTutorials items={ownChannelTutorials} columns={2} onOwnChannel />
+          <div className="mt-10">
+            <VideoTutorials items={ownChannelTutorials} onOwnChannel />
           </div>
         </div>
       </section>

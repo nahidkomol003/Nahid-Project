@@ -35,6 +35,8 @@ export const shorts: Short[] = [
   { id: "MwtE77JWcOM", title: "Why customers leave your product, your feedback already told you" },
   { id: "faacgn8OQ3M", title: "Why your SaaS needs an explainer video" },
   { id: "FSOMg4f-1vw", title: "Stop buying traffic, fix your funnel first" },
+  { id: "Q5KGH6pcWPg", title: "1,000 signups, only 10 paying, is that growth?" },
+  { id: "yi_kBkOpbD4", title: "A free mentorship community for every industry" },
 ];
 
 export const shortUrl = (id: string) => `https://youtube.com/shorts/${id}`;
