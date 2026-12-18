@@ -55,7 +55,7 @@ export const positions: Position[] = [
     number: "06",
     title: "A launch is not a campaign",
     body: "A launch is a date. A campaign is an offer, a story, a landing page, a sequence and a follow-up, all pointed at one number. Teams announce features and wonder why revenue did not move. Announcing is not selling.",
-    evidence: "Led a $100K campaign end to end, engaging 2,000+ customers",
+    evidence: "Led a BDT 150K+ campaign end to end, engaging 2,000+ customers in one month",
   },
 ];
 

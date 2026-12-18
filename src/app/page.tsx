@@ -125,7 +125,7 @@ export default async function Home() {
                 {[
                   { v: "+169%", l: "ShopiDevs clicks" },
                   { v: "+3,164%", l: "MotionKit clicks" },
-                  { v: "$100K", l: "campaign led" },
+                  { v: "BDT 150K+", l: "campaign led" },
                 ].map((item) => (
                   <span key={item.l} className="flex items-baseline gap-2 whitespace-nowrap">
                     <span className="text-[19px] font-bold tracking-[-0.02em] text-accent">{item.v}</span>

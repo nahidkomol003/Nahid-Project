@@ -56,7 +56,7 @@ export const brands: Brand[] = [
     url: "https://www.zoyeq.com",
     logo: "/brands/zoyeq.svg",
     kind: "AI eCommerce platform",
-    result: "$100K campaign",
+    result: "BDT 150K+ campaign",
   },
   {
     slug: "flywp",

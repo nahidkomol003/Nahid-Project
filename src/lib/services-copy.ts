@@ -119,7 +119,7 @@ const bn: ServicesCopy = {
     play: "ভিডিও চালান",
   },
   proof: [
-    { value: 100, prefix: "$", suffix: "K", label: "একটা ক্যাম্পেইন থেকে বিক্রি" },
+    { value: 150, prefix: "", suffix: " হাজার+ টাকা", label: "একটা ক্যাম্পেইন থেকে বিক্রি" },
     { value: 83, suffix: "%", label: "গুগল ক্লিক বেড়েছে, ৪.১ হাজার থেকে ৭.৫ হাজার" },
     { value: 500, suffix: "+", label: "লেখা গুগলের প্রথম পাতায় আছে" },
     { value: 10, suffix: "+", label: "বছর ধরে এই কাজটাই করছি" },
@@ -224,7 +224,7 @@ const bn: ServicesCopy = {
         org: "ZOYEQ",
         kind: "ই-কমার্স প্ল্যাটফর্ম",
         stage: "গ্রোথ",
-        metric: "১ লাখ ডলারের ক্যাম্পেইন",
+        metric: "১.৫ লাখ+ টাকার ক্যাম্পেইন",
         detail:
           "জানুয়ারির একটা ক্যাম্পেইন শুরু থেকে শেষ পর্যন্ত আমি চালিয়েছি। অফার ঠিক করা, কী বলা হবে সেটা লেখা, ল্যান্ডিং পেজ, অ্যাডস, সব। দুই হাজারের বেশি ক্রেতা এতে যুক্ত হয়েছে।",
       },
@@ -354,7 +354,7 @@ const en: ServicesCopy = {
     play: "Play the video",
   },
   proof: [
-    { value: 100, prefix: "$", suffix: "K", label: "in sales from one campaign" },
+    { value: 150, prefix: "BDT ", suffix: "K+", label: "in sales from one campaign" },
     { value: 83, suffix: "%", label: "more Google clicks, 4.1K to 7.5K" },
     { value: 500, suffix: "+", label: "articles ranking on Google" },
     { value: 10, suffix: "+", label: "years doing exactly this" },
@@ -459,7 +459,7 @@ const en: ServicesCopy = {
         org: "ZOYEQ",
         kind: "eCommerce platform",
         stage: "Growth",
-        metric: "$100K campaign",
+        metric: "BDT 150K+ campaign",
         detail:
           "I ran one January campaign end to end. The offer, the messaging, the landing pages, the ads, all of it. More than two thousand customers took part.",
       },

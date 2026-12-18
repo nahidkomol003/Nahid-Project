@@ -19,7 +19,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 100, prefix: "$", suffix: "K", label: "Campaign revenue led at ZOYEQ" },
+  { value: 150, prefix: "BDT ", suffix: "K+", label: "Campaign sales led at ZOYEQ" },
   { value: 700, suffix: "+", label: "Technical articles published" },
   { value: 500, suffix: "+", label: "Articles ranked on Google" },
   { value: 10, suffix: "+", label: "Years in SaaS & WordPress" },
@@ -102,9 +102,9 @@ export const consulting = [
     org: "ZOYEQ",
     kind: "AI eCommerce platform · Consulting",
     period: "Mar 2025–Jun 2026",
-    headline: "$100K from one campaign",
+    headline: "BDT 150K+ from one campaign",
     points: [
-      "Led an end-to-end January campaign generating $100K in sales and engaging 2,000+ customers.",
+      "Led an end-to-end January campaign generating BDT 150K+ in sales and engaging 2,000+ customers in one month.",
       "Owned product positioning and messaging, translating feature detail into value propositions that drive acquisition and retention.",
       "Built and managed all website copy, landing pages and product content across every touchpoint.",
       "Built AI-powered content workflows that cut production time without losing output quality.",
@@ -145,7 +145,7 @@ export const consulting = [
 ];
 
 export const achievements = [
-  "Led a $100K January sales campaign end-to-end, engaging 2,000+ customers",
+  "Led a BDT 150K+ January sales campaign end-to-end, engaging 2,000+ customers in one month",
   "Grew organic clicks 83% (4.1K → 7.5K) at Arraytics",
   "$1K from a single launch blog; $2K from a single content piece, direct attribution",
   "Full Core Web Vitals pass for Themewinter, down from 2s+ page load",
@@ -226,7 +226,7 @@ export const homeServices = [
     title: "Launch and GTM campaigns",
     icon: "rocket",
     body: "An offer, a story, a landing page and a sequence, all pointed at one number. Not an announcement.",
-    proof: "$100K from one January campaign",
+    proof: "BDT 150K+ from one January campaign",
     hue: "#e0397a",
   },
   {
@@ -244,5 +244,5 @@ export const glance = [
   { value: "700+", label: "Articles published" },
   { value: "500+", label: "Ranked on Google" },
   { value: "15", label: "Brands marketed" },
-  { value: "$100K", label: "Campaign revenue led" },
+  { value: "BDT 150K+", label: "Campaign sales led" },
 ];

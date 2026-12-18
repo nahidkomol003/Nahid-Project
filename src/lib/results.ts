@@ -103,7 +103,7 @@ export const railProof = [
   { slug: "motionkit", brand: "MotionKit.io", hue: "#2f7df6", headline: "+3,164%", detail: "clicks, June to September", context: "SaaS product site" },
   { slug: "shopidevs", brand: "Shopidevs.com", hue: "#16a06a", headline: "+169%", detail: "clicks in 3 months", context: "Scaled an existing site" },
   { slug: "bricksfly", brand: "BricksFly.com", hue: "#f0791f", headline: "0 to 689", detail: "clicks from a standing start", context: "Built from zero" },
-  { slug: "zoyeq", brand: "ZOYEQ", hue: "#8b5cf6", headline: "$100K", detail: "from one January campaign", context: "2,000+ customers engaged" },
+  { slug: "zoyeq", brand: "ZOYEQ", hue: "#8b5cf6", headline: "BDT 150K+", detail: "from one January campaign", context: "2,000+ customers in one month" },
   { slug: "arraytics", brand: "Arraytics", hue: "#e0397a", headline: "+83%", detail: "organic clicks, 4.1K to 7.5K", context: "$1K from one launch post" },
   { slug: "flywp", brand: "FlyWP", hue: "#0ea5a5", headline: "+45%", detail: "organic growth in 6 months", context: "25+ content pieces" },
 ];
@@ -137,7 +137,7 @@ export const priorResults: PriorResult[] = [
     // The engagement span, which is what every other card here shows. The
     // campaign month stays in `detail` where it belongs.
     period: "Mar 2025 to Jun 2026",
-    headline: "$100K",
+    headline: "BDT 150K+",
     detail: "in sales from one January campaign",
     proof: ["2,000+ customers engaged", "Owned positioning and messaging", "Built the AI content workflow"],
   },
