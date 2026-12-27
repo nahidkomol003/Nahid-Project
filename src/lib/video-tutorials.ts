@@ -112,6 +112,31 @@ export const ownChannelTutorials: VideoTutorial[] = [
     title: "FramioCam: Free Chrome Screen Recorder with Auto Zoom on Every Click",
     brand: "FramioCam",
   },
+  {
+    id: "zlP1QSFQjdA",
+    title: "How to Use FramioCam: Record, Edit and Share Screen Videos in Chrome",
+    brand: "FramioCam",
+  },
+  {
+    id: "MsY2i0V7lCk",
+    title: "MicFlow Review: Free Wispr Flow Alternative for Voice Typing, No Word Limit",
+    brand: "MicFlow",
+  },
+  {
+    id: "hdLNgoAuAhY",
+    title: "I Built My Own AI Video Studio: Raw Recording to Finished Video",
+    brand: "AI video studio",
+  },
+  {
+    id: "FUbb6eSj1MA",
+    title: "How to Build a Next.js Site with Claude",
+    brand: "Next.js",
+  },
+  {
+    id: "cgxecu8qOIE",
+    title: "Claude SEO Tutorial: How I Update WordPress Posts With 0 Clicks",
+    brand: "Claude SEO",
+  },
 ];
 
 /**
@@ -135,6 +160,41 @@ export const videoTalks: VideoTutorial[] = [
     id: "mGVtcIzSfaI",
     title: "Is WordPress Dying? A future estimation, and how to rescue it",
     brand: "WordPress",
+  },
+  {
+    id: "Ek6uQgDH4AE",
+    title: "Product Marketing A to Z: From Zero to Job-Ready PMM (SaaS and WordPress)",
+    brand: "Product marketing",
+  },
+  {
+    id: "Xlz8yAChkQg",
+    title: "Beyond Keywords: Winning AI Content Strategy for 2025-2026",
+    brand: "AI content strategy",
+  },
+  {
+    id: "I9R2-hzJrfo",
+    title: "AI Content Works Better This Way",
+    brand: "AI content",
+  },
+  {
+    id: "F__JI39GCrc",
+    title: "How I Think About AI",
+    brand: "AI",
+  },
+  {
+    id: "sxBakLNq54s",
+    title: "MCP vs Simple Search, Explained in 60 Seconds",
+    brand: "MCP",
+  },
+  {
+    id: "9x6wD_oVnZw",
+    title: "AI and Jobs in 2027: What the Research Really Says",
+    brand: "AI and work",
+  },
+  {
+    id: "Ng57GDStUN8",
+    title: "6 Marketing Shifts for 2027 That Decide Who Gets Picked",
+    brand: "Marketing",
   },
 ];
 

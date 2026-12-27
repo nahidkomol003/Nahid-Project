@@ -12,15 +12,37 @@ import { shortUrl, type Short } from "@/lib/shorts";
  * third-party script, and a page that autoloads two of them is slower for every
  * visitor who never watches either.
  */
-export function ShortsRow({ items }: { items: Short[] }) {
+export function ShortsRow({ items, initial = 8 }: { items: Short[]; initial?: number }) {
+  // Twenty tall cards is a very long scroll, so the newest few show first and
+  // the rest sit behind a button. The list is ordered newest first for this.
+  const [all, setAll] = useState(false);
+  const hidden = Math.max(0, items.length - initial);
+  const shown = all ? items : items.slice(0, initial);
+
   return (
-    // Four across on a wide screen, which is what the current set fills
-    // exactly. Two across from `sm` up keeps the cards readable on a tablet.
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-      {items.map((short) => (
-        <ShortCard key={short.id} short={short} />
-      ))}
-    </div>
+    <>
+      {/* Four across on a wide screen. Two across from `sm` up keeps the cards
+          readable on a tablet. */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {shown.map((short) => (
+          <ShortCard key={short.id} short={short} />
+        ))}
+      </div>
+
+      {hidden > 0 && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setAll((v) => !v)}
+            aria-expanded={all}
+            className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3 text-[14.5px] font-semibold transition-colors hover:text-accent"
+          >
+            {all ? "Show fewer shorts" : `Show all ${items.length} shorts`}
+            <span aria-hidden="true">{all ? "\u2191" : "\u2193"}</span>
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 
