@@ -146,6 +146,63 @@
 .pv-hscroll::-webkit-scrollbar { display: none; }
 .pv-hide { opacity: 0; }
 
+/* ---------- skills: marquee + bento ---------- */
+.pv-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.pv-marquee-track { display: flex; gap: 12px; width: max-content; animation: pv-scroll 46s linear infinite; }
+.pv-marquee-track.rev { animation-direction: reverse; animation-duration: 54s; }
+.pv-marquee:hover .pv-marquee-track { animation-play-state: paused; }
+.pv-chip-lg {
+  display: inline-block; white-space: nowrap; border-radius: 999px; padding: 15px 28px;
+  background: var(--pv-surface-2); color: var(--pv-ink); font-size: 19px; font-weight: 600;
+  transition: background .25s ease, color .25s ease, transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.pv-chip-lg:hover { background: var(--pv-lime); color: #06090f; transform: translateY(-3px) rotate(-1.5deg); }
+@keyframes pv-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.pv-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+.pv-skill {
+  position: relative; overflow: hidden; border-radius: 32px; padding: 32px 32px 30px;
+  background: var(--pv-surface);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), background .4s ease;
+}
+.pv-skill::before {
+  content: ""; position: absolute; width: 380px; height: 380px; right: -140px; top: -170px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 52%, transparent), transparent 66%);
+  opacity: .55; transition: opacity .4s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.pv-skill:hover { transform: translateY(-6px); background: var(--pv-surface-2); }
+.pv-skill:hover::before { opacity: 1; transform: scale(1.18); }
+.pv-skill > * { position: relative; }
+.pv-skill-n {
+  position: absolute !important; right: 26px; top: 12px; font-size: 96px; line-height: 1;
+  color: rgba(255,255,255,.07); pointer-events: none;
+}
+.pv-skill-lime { background: var(--pv-lime); color: #06090f; }
+.pv-skill-lime:hover { background: #cdf55f; }
+.pv-skill-lime::before { background: radial-gradient(circle, rgba(255,255,255,.55), transparent 66%); }
+.pv-skill-lime .pv-chip { background: rgba(6,9,15,.1); color: #06090f; }
+.pv-skill-lime .pv-chip:hover { background: #06090f; color: var(--pv-lime); }
+.pv-skill-lime .pv-skill-n { color: rgba(6,9,15,.08); }
+
+/* ---------- systems: flow rows, split bar ---------- */
+.pv-flow { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0; }
+.pv-step { position: relative; display: flex; align-items: center; gap: 16px; padding: 13px 0; font-size: 17px; font-weight: 500; line-height: 1.3; }
+/* The line between two numbers runs from the bottom of one circle to the top of the next. */
+.pv-step + .pv-step::before {
+  content: ""; position: absolute; left: 14.5px; top: -13px; width: 3px; height: 26px;
+  background: var(--pv-lime); border-radius: 2px;
+}
+.pv-step-n {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%;
+  background: var(--pv-lime); color: #06090f; font-size: 14px; font-weight: 800;
+  box-shadow: 0 3px 0 var(--pv-lime-deep);
+}
+.pv-flow-lg .pv-step { font-size: 19px; padding: 15px 0; }
+.pv-flow-lg .pv-step + .pv-step::before { top: -15px; height: 30px; }
+
+.pv-split { display: flex; height: 76px; border-radius: 22px; overflow: hidden; font-weight: 800; }
+.pv-split > div { display: flex; align-items: center; padding: 0 22px; font-size: 22px; white-space: nowrap; }
+
 /* ---------- small screens ----------
    On a phone the stage becomes a column: name, portrait, then the copy beneath
    it, so nothing is ever drawn on top of his face. */
@@ -171,11 +228,17 @@
   .pv-copy { position: relative; left: auto; bottom: auto; max-width: none; margin: -40px 0 0; padding: 22px 16px 0; background: var(--pv-bg); }
   .pv-proof { display: none; }
   .pv-hero::after { display: none; }
+  .pv-skill { grid-column: 1 / -1 !important; padding: 26px 24px; }
+  .pv-skill-n { font-size: 72px; }
+  .pv-chip-lg { font-size: 16px; padding: 12px 22px; }
+  .pv-split > div { padding: 0 14px; font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-bubble { animation: none; }
   .pv-par { transition: none; transform: none; }
   .pv-btn, .pv-card, .pv-chip { transition: none; }
+  .pv-marquee-track { animation: none; }
+  .pv-skill, .pv-skill::before { transition: none; }
   .pv-hide { opacity: 1; }
 }

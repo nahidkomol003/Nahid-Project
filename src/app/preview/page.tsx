@@ -4,11 +4,14 @@ import Link from "next/link";
 import { Archivo_Black } from "next/font/google";
 import "./preview.css";
 import { Hero } from "@/components/preview/hero";
+import { Flow } from "@/components/preview/flow";
 import { Journey, type Beat } from "@/components/preview/journey";
 import { caseStudies } from "@/lib/case-studies";
 import { priorResults, results } from "@/lib/results";
-import { channel, shortUrl, shorts } from "@/lib/shorts";
-import { profile, skills } from "@/lib/career";
+import { channel } from "@/lib/shorts";
+import { topLong, topShorts, watchUrl } from "@/lib/channel-top";
+import { agents, explainerSplit, studio, videoFacts } from "@/lib/systems";
+import { aiSystems, profile, skills } from "@/lib/career";
 
 /**
  * A preview of the next home page. It lives at /preview so nothing public
@@ -74,9 +77,27 @@ const proof = [
   { value: zoyeq.headline, label: "ZOYEQ campaign sales" },
 ];
 
+const AI_GROUP = { group: "AI and agents", items: aiSystems.stack };
+const byName = (name: string) => skills.find((g) => g.group === name)!;
+
+// Order, width (out of 12) and accent for each card in the bento grid.
+const bento = [
+  { ...byName("Core"), span: 7, color: "#2f7df6" },
+  { ...AI_GROUP, span: 5, color: "#bef23b", lime: true },
+  { ...byName("SEO"), span: 4, color: "#16a06a" },
+  { ...byName("Analytics"), span: 4, color: "#f0791f" },
+  { ...byName("Stack"), span: 4, color: "#8b5cf6" },
+  { ...byName("Paid & Social"), span: 6, color: "#e0397a" },
+  { ...byName("Design & Video"), span: 6, color: "#0ea5a5" },
+];
+const skillTotal = bento.reduce((sum, card) => sum + card.items.length, 0);
+const rowOne = [...AI_GROUP.items, ...byName("Core").items, ...byName("Paid & Social").items];
+const rowTwo = [...byName("SEO").items, ...byName("Analytics").items, ...byName("Stack").items, ...byName("Design & Video").items];
+
 const links = [
   ["Journey", "#journey"],
   ["Work", "#work"],
+  ["Systems", "#systems"],
   ["Videos", "#videos"],
   ["Skills", "#skills"],
   ["Contact", "#contact"],
@@ -153,12 +174,110 @@ export default function PreviewHome() {
           </div>
         </section>
 
-        {/* ---------- videos ---------- */}
+        {/* ---------- systems ---------- */}
+        <section id="systems" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Systems</p>
+          <h2 className="pv-display mt-4 max-w-5xl text-[clamp(36px,6vw,92px)]">Agents I build</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">{aiSystems.lede}</p>
+
+          <div className="mt-14 space-y-5">
+            {agents.map((agent) => (
+              <article key={agent.n} className="pv-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+                <div>
+                  <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-lime)]">
+                    <span className="pv-display text-[26px] tracking-normal text-white/30">{agent.n}</span>
+                    {agent.kicker}
+                  </p>
+                  <h3 className="pv-display mt-4 text-[clamp(26px,3vw,44px)] !leading-[1.04]">{agent.title}</h3>
+                  <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[var(--pv-muted)]">{agent.note}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {agent.tools.map((tool) => (
+                      <li key={tool} className="rounded-full bg-[var(--pv-surface-2)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--pv-muted)]">
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                  {agent.proof && (
+                    agent.proof.external ? (
+                      <a href={agent.proof.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--pv-lime)] transition-transform hover:translate-x-1">
+                        {agent.proof.label} <span aria-hidden="true">&#8599;</span>
+                      </a>
+                    ) : (
+                      <Link href={agent.proof.href as Route} className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--pv-lime)] transition-transform hover:translate-x-1">
+                        {agent.proof.label} <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    )
+                  )}
+                </div>
+                <div className="flex items-center">
+                  <Flow steps={agent.steps} />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* ---- videos I make ---- */}
+          <h2 className="pv-display mt-28 max-w-5xl text-[clamp(36px,6vw,92px)] sm:mt-40">Videos I make</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">
+            Tutorials, explainers, product launches and shorts. A studio I built turns a raw recording into a finished video.
+          </p>
+
+          <article className="pv-card mt-14 grid gap-10 p-7 sm:p-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div className="flex flex-col justify-between gap-10">
+              <h3 className="pv-display text-[clamp(28px,3.6vw,54px)] !leading-[1.02]">{studio.title}</h3>
+              <div>
+                <p className="pv-display text-[clamp(30px,4vw,60px)] text-[var(--pv-lime)]">&ldquo;{studio.quote}&rdquo;</p>
+                <a href={studio.proof.href} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-lime mt-8">
+                  {studio.proof.label}
+                </a>
+              </div>
+            </div>
+            <Flow steps={studio.steps} large />
+          </article>
+
+          <article className="pv-card mt-5 p-7 sm:p-12">
+            <h3 className="pv-display text-[clamp(28px,3.6vw,54px)] !leading-[1.02]">{explainerSplit.title}</h3>
+            <div className="pv-split mt-9" role="img" aria-label={`${explainerSplit.human.share} percent human, ${explainerSplit.ai.share} percent AI`}>
+              <div style={{ width: `${explainerSplit.human.share}%`, background: "var(--pv-lime)", color: "#06090f" }}>
+                {explainerSplit.human.share}% {explainerSplit.human.label}
+              </div>
+              <div style={{ width: `${explainerSplit.ai.share}%`, background: "var(--pv-blue)", color: "#fff" }}>
+                {explainerSplit.ai.share}% {explainerSplit.ai.label}
+              </div>
+            </div>
+            <div className="mt-6 grid gap-6 sm:grid-cols-[20fr_80fr]">
+              <ul className="space-y-1.5 text-[15px] text-[var(--pv-muted)]">
+                {explainerSplit.human.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px] text-[var(--pv-muted)] sm:pl-4">
+                {explainerSplit.ai.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {videoFacts.map((fact) => (
+              <div key={fact.value} className="pv-card p-7 sm:p-9">
+                <p className="pv-display text-[clamp(44px,5vw,76px)] text-[var(--pv-lime)]">{fact.value}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--pv-muted)]">{fact.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- videos: the most watched ---------- */}
         <section id="videos" className="scroll-mt-20 py-20 sm:py-32">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-5 sm:px-10">
             <div>
               <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Videos</p>
-              <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">On camera</h2>
+              <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">Most watched</h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--pv-muted)]">
+                Ranked by views on my YouTube channel. Watch these first.
+              </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href={"/product-thinking" as Route} className="pv-btn pv-btn-ghost">
@@ -170,11 +289,43 @@ export default function PreviewHome() {
             </div>
           </div>
 
-          <ul className="pv-hscroll mt-14 flex scroll-pl-5 gap-5 overflow-x-auto px-5 pb-6 sm:scroll-pl-10 sm:px-10">
-            {shorts.slice(0, 8).map((short) => (
+          <div className="mx-auto mt-14 grid max-w-[1440px] gap-5 px-5 sm:px-10 lg:grid-cols-4">
+            {topLong.map((video, index) => (
+              <a
+                key={video.id}
+                href={watchUrl(video.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group relative block overflow-hidden rounded-[28px] bg-[var(--pv-surface)] ${index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
+              >
+                <div className="relative aspect-video overflow-hidden">
+                  <Image
+                    src={video.thumb}
+                    alt=""
+                    width={index === 0 ? 1280 : 960}
+                    height={index === 0 ? 720 : 540}
+                    sizes={index === 0 ? "(min-width: 1024px) 720px, 94vw" : "(min-width: 1024px) 340px, 94vw"}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span aria-hidden="true" className={`absolute grid place-items-center rounded-full bg-[var(--pv-lime)] text-[#06090f] shadow-[0_5px_0_var(--pv-lime-deep)] transition-transform duration-300 group-hover:scale-110 ${index === 0 ? "bottom-5 right-5 h-16 w-16" : "bottom-3 right-3 h-11 w-11"}`}>
+                    <svg viewBox="0 0 24 24" className={index === 0 ? "h-7 w-7" : "h-5 w-5"} fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14Z" /></svg>
+                  </span>
+                </div>
+                <div className={index === 0 ? "p-7 sm:p-9" : "p-5"}>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-lime)]">{index === 0 ? "Most watched, " : ""}{video.tag}</p>
+                  <p className={`pv-display mt-2.5 !leading-[1.08] ${index === 0 ? "text-[clamp(24px,2.6vw,40px)]" : "text-[17px]"}`}>{video.title}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-20 max-w-[1440px] px-5 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)] sm:px-10">In under a minute</p>
+          <ul className="pv-hscroll mt-6 flex scroll-pl-5 gap-5 overflow-x-auto px-5 pb-6 sm:scroll-pl-10 sm:px-10">
+            {topShorts.map((short) => (
               <li key={short.id} className="w-[210px] shrink-0 snap-start sm:w-[250px]">
-                <a href={shortUrl(short.id)} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[26px] bg-[var(--pv-surface)] transition-transform duration-300 hover:-translate-y-2">
-                  <Image src={`/shorts/${short.id}.jpg`} alt="" width={720} height={1280} sizes="250px" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <a href={watchUrl(short.id)} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[26px] bg-[var(--pv-surface)] transition-transform duration-300 hover:-translate-y-2">
+                  <Image src={short.thumb} alt="" width={720} height={1280} sizes="250px" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 p-4 text-[14px] font-semibold leading-snug">{short.title}</span>
                 </a>
@@ -184,21 +335,46 @@ export default function PreviewHome() {
         </section>
 
         {/* ---------- skills ---------- */}
-        <section id="skills" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Skills</p>
-          <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">What I work with</h2>
-          <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {skills.map((group) => (
-              <div key={group.group}>
-                <h3 className="text-[15px] font-semibold text-[var(--pv-lime)]">{group.group}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2.5">
-                  {group.items.map((item) => (
+        <section id="skills" className="scroll-mt-20 py-20 sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Skills</p>
+            <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">{skillTotal} tools and skills, one job: growth.</h2>
+          </div>
+
+          <div className="mt-14 space-y-3" aria-hidden="true">
+            {[rowOne, rowTwo].map((row, index) => (
+              <div key={index} className="pv-marquee">
+                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`}>
+                  {[...row, ...row].map((item, i) => (
+                    <span key={i} className="pv-chip-lg">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="pv-bento mx-auto mt-16 max-w-[1440px] px-5 sm:px-10">
+            {bento.map((card, index) => (
+              <article
+                key={card.group}
+                className={`pv-skill ${"lime" in card ? "pv-skill-lime" : ""}`}
+                style={{ gridColumn: `span ${card.span}`, ["--c" as string]: card.color }}
+              >
+                <span className="pv-skill-n pv-display" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] opacity-70">{card.items.length} skills</p>
+                <h3 className="pv-display mt-3 text-[clamp(30px,3.2vw,52px)]">{card.group}</h3>
+                <ul className="mt-7 flex flex-wrap gap-2.5">
+                  {card.items.map((item) => (
                     <li key={item} className="pv-chip">
                       {item}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
         </section>
