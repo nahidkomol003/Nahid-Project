@@ -49,6 +49,7 @@ export const aiSystems = {
   stack: [
     "Claude Skills", "Claude Code", "Agentic GPTs", "n8n", "Composio",
     "Perplexity", "Gamma", "Genspark", "NotebookLM", "Krea",
+    "Microsoft Copilot", "Ollama",
   ],
 };
 
@@ -168,15 +169,23 @@ export const skills = [
   },
   {
     group: "Stack",
-    items: ["WordPress", "WooCommerce", "Gutenberg", "Bricks", "Elementor", "FluentCRM"],
+    items: ["WordPress", "WooCommerce", "Gutenberg", "Bricks", "Elementor", "Astro", "Next.js", "GitHub", "VS Code"],
   },
   {
     group: "Paid & Social",
-    items: ["Google Ads", "Meta Ads", "CoSchedule", "Buffer", "Typefully"],
+    items: ["Google Ads", "Meta Ads", "CoSchedule", "Buffer", "Typefully", "Hootsuite"],
   },
   {
     group: "Design & Video",
-    items: ["Figma", "Adobe XD", "Canva AI", "ScreenFlow", "Tella"],
+    items: ["Figma", "Adobe XD", "Canva AI", "ScreenFlow", "Tella", "Screely", "Openscreen", "Recordly", "OpenShot", "OBS", "Shottr", "Remotion", "Synthesia"],
+  },
+  {
+    group: "Email",
+    items: ["Email marketing", "Email automation", "Brevo", "FluentCRM"],
+  },
+  {
+    group: "Projects and office",
+    items: ["Jira", "Trello", "Slack", "Microsoft 365", "Microsoft Office", "Microsoft Teams", "Zoom", "Fireflies", "Keynote"],
   },
 ];
 

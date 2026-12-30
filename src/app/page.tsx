@@ -89,12 +89,20 @@ const bento = [
   { ...byName("SEO"), span: 4, color: "#16a06a" },
   { ...byName("Analytics"), span: 4, color: "#f0791f" },
   { ...byName("Stack"), span: 4, color: "#8b5cf6" },
-  { ...byName("Paid & Social"), span: 6, color: "#e0397a" },
-  { ...byName("Design & Video"), span: 6, color: "#0ea5a5" },
+  { ...byName("Email"), span: 4, color: "#f5b700" },
+  { ...byName("Paid & Social"), span: 4, color: "#e0397a" },
+  { ...byName("Projects and office"), span: 4, color: "#38bdf8" },
+  { ...byName("Design & Video"), span: 12, color: "#0ea5a5" },
 ];
 const skillTotal = bento.reduce((sum, card) => sum + card.items.length, 0);
-const rowOne = [...AI_GROUP.items, ...byName("Core").items, ...byName("Paid & Social").items];
-const rowTwo = [...byName("SEO").items, ...byName("Analytics").items, ...byName("Stack").items, ...byName("Design & Video").items];
+const rowOne = [...AI_GROUP.items, ...byName("Core").items, ...byName("Email").items, ...byName("Paid & Social").items];
+const rowTwo = [
+  ...byName("SEO").items,
+  ...byName("Analytics").items,
+  ...byName("Stack").items,
+  ...byName("Design & Video").items,
+  ...byName("Projects and office").items,
+];
 
 const links = [
   ["Journey", "#journey"],
@@ -358,7 +366,7 @@ export default async function Home() {
           <div className="mt-14 space-y-3" aria-hidden="true">
             {[rowOne, rowTwo].map((row, index) => (
               <div key={index} className="pv-marquee">
-                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`}>
+                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`} style={{ animationDuration: `${Math.round(row.length * 1.7)}s` }}>
                   {[...row, ...row].map((item, i) => (
                     <span key={i} className="pv-chip-lg">
                       {item}

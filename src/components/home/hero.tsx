@@ -31,7 +31,13 @@ type Bubble = {
 const bubbles: Bubble[] = [
   { src: "/brands/motionkit.webp", alt: "MotionKit", size: 122, pos: { left: "27%", top: "42%" }, depth: 26, delay: "0s", mobile: "max-sm:!left-[5%] max-sm:!top-[36%]" },
   { src: "/brands/flywp.svg", alt: "FlyWP", size: 104, pos: { right: "25%", top: "47%" }, depth: 30, delay: "-4s", mobile: "max-sm:!right-[5%] max-sm:!top-[43%]" },
+  { src: "/brands/wedevs.png", alt: "weDevs", size: 96, pos: { left: "5%", top: "30%" }, depth: 34, delay: "-5s", mobile: "max-sm:!left-[5%] max-sm:!top-[53%]" },
+  { src: "/brands/happyaddons.png", alt: "Happy Addons", size: 104, pos: { left: "15%", top: "43%" }, depth: 22, delay: "-2.5s", mobile: "max-sm:!left-auto max-sm:!right-[5%] max-sm:!top-[56%]" },
   { src: "/brands/bricksfly.png", alt: "BricksFly", size: 124, pos: { right: "8%", top: "33%" }, depth: 20, delay: "-1s", desktopOnly: true },
+  { src: "/brands/shopidevs.svg", alt: "ShopiDevs", size: 90, pos: { right: "21%", top: "27%" }, depth: 18, delay: "-3.5s", desktopOnly: true },
+  { src: "/brands/dokan.svg", alt: "Dokan", size: 94, pos: { right: "2%", top: "52%" }, depth: 36, delay: "-6s", desktopOnly: true },
+  { src: "/brands/zoyeq.svg", alt: "ZOYEQ", size: 98, pos: { right: "14%", top: "62%" }, depth: 28, delay: "-1.5s", desktopOnly: true },
+  { src: "/brands/wperp.png", alt: "WP ERP", size: 84, pos: { right: "29%", top: "66%" }, depth: 46, delay: "-7s", desktopOnly: true },
   { src: "/brands/funnelkit.svg", alt: "FunnelKit", size: 92, pos: { left: "39%", top: "75%" }, depth: 38, delay: "-2s", desktopOnly: true },
   { src: "/brands/eventin.webp", alt: "Eventin", size: 84, pos: { right: "37%", top: "77%" }, depth: 44, delay: "-3s", desktopOnly: true },
 ];
