@@ -203,6 +203,54 @@
 .pv-split { display: flex; height: 76px; border-radius: 22px; overflow: hidden; font-weight: 800; }
 .pv-split > div { display: flex; align-items: center; padding: 0 22px; font-size: 22px; white-space: nowrap; }
 
+/* ---------- the career walk ---------- */
+.pv-walk { position: relative; padding-left: 104px; }
+.pv-walk-track { position: absolute; left: 30px; top: 0; bottom: 0; width: 10px; border-radius: 999px; background: var(--pv-surface-2); }
+.pv-walk-fill {
+  position: absolute; inset: 0; border-radius: 999px; transform-origin: top; transform: scaleY(0);
+  background: linear-gradient(to bottom, var(--pv-lime), #8fbf1d); box-shadow: 4px 5px 0 var(--pv-lime-deep);
+}
+.pv-walk-avatar {
+  position: absolute; left: 0; top: 0; z-index: 4; width: 70px; height: 70px; border-radius: 50%; overflow: hidden;
+  background: var(--pv-surface); box-shadow: 0 0 0 4px var(--pv-lime), 0 6px 0 4px var(--pv-lime-deep), 0 18px 30px rgba(0,0,0,.55);
+  will-change: transform;
+}
+.pv-walk-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.pv-stop { position: relative; padding-bottom: clamp(72px, 13vh, 150px); }
+.pv-stop:last-child { padding-bottom: 0; }
+.pv-dot {
+  position: absolute; left: -80px; top: 26px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--pv-bg); box-shadow: 0 0 0 5px var(--pv-surface-2); transition: background .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.pv-stop.is-on .pv-dot { background: var(--pv-lime); box-shadow: 0 0 0 5px var(--pv-lime-deep), 0 0 26px 6px rgba(190,242,59,.45); transform: scale(1.12); }
+
+.pv-year {
+  font-size: clamp(64px, 10vw, 150px); color: #1b2438; transition: color .6s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transform: translateX(-14px);
+}
+.pv-stop.is-on .pv-year { color: #fff; transform: none; }
+
+.pv-stop-card {
+  margin-top: 8px; max-width: 760px; border-radius: 30px; padding: clamp(24px, 3.4vw, 40px);
+  background: var(--pv-surface); opacity: .45; transform: translateY(18px);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1), background .3s ease;
+}
+.pv-stop.is-on .pv-stop-card { opacity: 1; transform: none; }
+.pv-stop-card:hover { background: var(--pv-surface-2); }
+
+.pv-now {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 14px 6px 12px;
+  background: var(--pv-lime); color: #06090f; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.pv-now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #06090f; animation: pv-pulse 1.6s ease-in-out infinite; }
+@keyframes pv-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: .4; } }
+
+/* The panel opens by animating its row from 0 to its natural height. */
+.pv-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+.pv-more > div { overflow: hidden; min-height: 0; }
+.pv-more[data-open="true"] { grid-template-rows: 1fr; }
+
 /* ---------- small screens ----------
    On a phone the stage becomes a column: name, portrait, then the copy beneath
    it, so nothing is ever drawn on top of his face. */
@@ -228,6 +276,11 @@
   .pv-copy { position: relative; left: auto; bottom: auto; max-width: none; margin: -40px 0 0; padding: 22px 16px 0; background: var(--pv-bg); }
   .pv-proof { display: none; }
   .pv-hero::after { display: none; }
+  .pv-walk { padding-left: 66px; }
+  .pv-walk-track { left: 17px; width: 8px; }
+  .pv-walk-avatar { width: 44px; height: 44px; left: 0; box-shadow: 0 0 0 3px var(--pv-lime), 0 4px 0 3px var(--pv-lime-deep), 0 12px 20px rgba(0,0,0,.55); }
+  .pv-dot { left: -58px; width: 18px; height: 18px; top: 20px; }
+  .pv-year { font-size: 64px; }
   .pv-skill { grid-column: 1 / -1 !important; padding: 26px 24px; }
   .pv-skill-n { font-size: 72px; }
   .pv-chip-lg { font-size: 16px; padding: 12px 22px; }
@@ -240,5 +293,8 @@
   .pv-btn, .pv-card, .pv-chip { transition: none; }
   .pv-marquee-track { animation: none; }
   .pv-skill, .pv-skill::before { transition: none; }
+  .pv-stop-card, .pv-year, .pv-more { transition: none; }
+  .pv-stop-card { opacity: 1; transform: none; }
+  .pv-now::before { animation: none; }
   .pv-hide { opacity: 1; }
 }

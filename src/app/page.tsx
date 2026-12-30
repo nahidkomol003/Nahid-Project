@@ -6,12 +6,16 @@ import "./home.css";
 import { Hero } from "@/components/home/hero";
 import { Flow } from "@/components/home/flow";
 import { Journey, type Beat } from "@/components/home/journey";
+import { Walk } from "@/components/home/walk";
 import { caseStudies } from "@/lib/case-studies";
 import { priorResults, results } from "@/lib/results";
-import { channel } from "@/lib/shorts";
+import { channel, shorts } from "@/lib/shorts";
 import { topLong, topShorts, watchUrl } from "@/lib/channel-top";
+import { ownChannelTutorials, videoTalks } from "@/lib/video-tutorials";
 import { agents, explainerSplit, studio, videoFacts } from "@/lib/systems";
-import { aiSystems, profile, skills } from "@/lib/career";
+import { achievements, aiSystems, profile, skills } from "@/lib/career";
+import { serviceNotes, services } from "@/lib/services";
+import { stops } from "@/lib/timeline";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
 /**
@@ -104,12 +108,30 @@ const rowTwo = [
   ...byName("Projects and office").items,
 ];
 
+// Topics he talks about, each pointing at one video that shows it. Titles are
+// looked up so they cannot drift from the video lists.
+const titleOf = (id: string) =>
+  [...videoTalks, ...ownChannelTutorials, ...topShorts, ...topLong, ...shorts].find((v) => v.id === id)!.title;
+const topics = [
+  { topic: "Product marketing and GTM", id: "y4OSJgEGS3U" },
+  { topic: "SEO with Claude", id: "cgxecu8qOIE" },
+  { topic: "AI agents and MCP", id: "G--WGTUge7I" },
+  { topic: "WordPress", id: "mGVtcIzSfaI" },
+  { topic: "Where marketing is heading", id: "Ng57GDStUN8" },
+  { topic: "AI and the job market", id: "9x6wD_oVnZw" },
+  { topic: "Explainer videos", id: "m8eQLQt5T5I" },
+  { topic: "Customer feedback and retention", id: "MwtE77JWcOM" },
+];
+
+const featured = services[0];
+const otherServices = services.slice(1);
+
 const links = [
-  ["Journey", "#journey"],
-  ["Work", "#work"],
-  ["Systems", "#systems"],
-  ["Videos", "#videos"],
+  ["Walk", "#walk"],
   ["Skills", "#skills"],
+  ["Help", "#help"],
+  ["Work", "#work"],
+  ["Videos", "#videos"],
   ["Writing", "#writing"],
   ["Contact", "#contact"],
 ] as const;
@@ -152,13 +174,131 @@ export default async function Home() {
       <main>
         <Hero proof={proof} email={profile.email} />
 
-        {/* ---------- journey ---------- */}
-        <section id="journey" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-28 sm:px-10 sm:py-40">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Journey</p>
+        {/* ---------- walk ---------- */}
+        <section id="walk" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-28 sm:px-10 sm:py-40">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Career</p>
+          <h2 className="pv-display mt-4 max-w-5xl text-[clamp(36px,6vw,92px)]">Ten years, one stop at a time.</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">
+            Scroll to walk through it. Open any stop to see what I did there.
+          </p>
+          <div className="mt-20 sm:mt-28">
+            <Walk stops={stops} />
+          </div>
+        </section>
+
+        {/* ---------- skills ---------- */}
+        <section id="skills" className="scroll-mt-20 py-20 sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Skills</p>
+            <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">{skillTotal} tools and skills, one job: growth.</h2>
+          </div>
+
+          <div className="mt-14 space-y-3" aria-hidden="true">
+            {[rowOne, rowTwo].map((row, index) => (
+              <div key={index} className="pv-marquee">
+                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`} style={{ animationDuration: `${Math.round(row.length * 1.7)}s` }}>
+                  {[...row, ...row].map((item, i) => (
+                    <span key={i} className="pv-chip-lg">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="pv-bento mx-auto mt-16 max-w-[1440px] px-5 sm:px-10">
+            {bento.map((card, index) => (
+              <article
+                key={card.group}
+                className={`pv-skill ${"lime" in card ? "pv-skill-lime" : ""}`}
+                style={{ gridColumn: `span ${card.span}`, ["--c" as string]: card.color }}
+              >
+                <span className="pv-skill-n pv-display" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] opacity-70">{card.items.length} skills</p>
+                <h3 className="pv-display mt-3 text-[clamp(30px,3.2vw,52px)]">{card.group}</h3>
+                <ul className="mt-7 flex flex-wrap gap-2.5">
+                  {card.items.map((item) => (
+                    <li key={item} className="pv-chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- help ---------- */}
+        <section id="help" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Support</p>
+          <h2 className="pv-display mt-4 max-w-5xl text-[clamp(36px,6vw,92px)]">How I can help</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">
+            Seven ways to work together, from a one-off audit to running marketing for you.
+          </p>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Link href={`/services/${featured.slug}` as Route} className="pv-card group flex flex-col justify-between p-8 sm:p-10 lg:col-span-2 lg:row-span-1">
+              <div>
+                <span className="pv-now !normal-case !tracking-normal">{serviceNotes[featured.slug]}</span>
+                <h3 className="pv-display mt-6 text-[clamp(30px,3.6vw,56px)] !leading-[1.02]">{featured.name}</h3>
+                <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-[var(--pv-muted)]">{featured.summary}</p>
+              </div>
+              <div className="mt-8 flex items-end justify-between gap-4">
+                <p className="text-[13.5px] text-[var(--pv-muted)]">Done for {featured.proof}.</p>
+                <span aria-hidden="true" className="pv-pill grid h-12 w-12 shrink-0 place-items-center text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">&#8599;</span>
+              </div>
+            </Link>
+
+            {otherServices.map((service, index) => (
+              <Link key={service.slug} href={`/services/${service.slug}` as Route} className="pv-card group flex min-h-[210px] flex-col justify-between p-7">
+                <span className="pv-display text-[34px] text-white/25">{String(index + 2).padStart(2, "0")}</span>
+                <div>
+                  {serviceNotes[service.slug] && (
+                    <span className="mb-3 inline-block rounded-full bg-[var(--pv-surface-2)] px-3 py-1 text-[12px] font-semibold text-[var(--pv-lime)]">{serviceNotes[service.slug]}</span>
+                  )}
+                  <h3 className="pv-display text-[clamp(20px,1.8vw,28px)] !leading-[1.1]">{service.name}</h3>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--pv-lime)] transition-transform duration-300 group-hover:translate-x-1">
+                    Learn more <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {[
+              ["Mentor", "NonAcademy", "Digital Marketing Mastery: Meta ads, SEO and AI"],
+              ["Trainer", "Prayogik", "Marketing courses for Bangladeshi learners"],
+              ["Community", "Around the Product", "A free learning community, run by me"],
+            ].map(([role, org, line]) => (
+              <div key={org} className="pv-card p-7">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-lime)]">{role}</p>
+                <p className="pv-display mt-3 text-[26px]">{org}</p>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--pv-muted)]">{line}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- achievements ---------- */}
+        <section id="achievements" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-28 sm:px-10 sm:py-40">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Achievements</p>
           <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">Four results, with the starting point beside each.</h2>
           <div className="mt-20 sm:mt-28">
             <Journey beats={beats} />
           </div>
+
+          <ul className="mt-24 grid gap-x-12 gap-y-5 sm:mt-32 md:grid-cols-2">
+            {achievements.map((line) => (
+              <li key={line} className="grid grid-cols-[28px_1fr] gap-2 border-t border-white/[0.07] pt-5 text-[16.5px] leading-relaxed">
+                <span aria-hidden="true" className="text-[var(--pv-lime)]">&#10003;</span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ---------- work ---------- */}
@@ -356,47 +496,21 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* ---------- skills ---------- */}
-        <section id="skills" className="scroll-mt-20 py-20 sm:py-32">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Skills</p>
-            <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">{skillTotal} tools and skills, one job: growth.</h2>
-          </div>
-
-          <div className="mt-14 space-y-3" aria-hidden="true">
-            {[rowOne, rowTwo].map((row, index) => (
-              <div key={index} className="pv-marquee">
-                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`} style={{ animationDuration: `${Math.round(row.length * 1.7)}s` }}>
-                  {[...row, ...row].map((item, i) => (
-                    <span key={i} className="pv-chip-lg">
-                      {item}
-                    </span>
-                  ))}
+        {/* ---------- topics ---------- */}
+        <section id="topics" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Topics</p>
+          <h2 className="pv-display mt-4 max-w-5xl text-[clamp(36px,6vw,92px)]">What I talk about</h2>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {topics.map(({ topic, id }) => (
+              <a key={topic} href={watchUrl(id)} target="_blank" rel="noopener noreferrer" className="pv-card group flex min-h-[210px] flex-col justify-between p-7">
+                <h3 className="pv-display text-[clamp(22px,2vw,30px)] !leading-[1.08]">{topic}</h3>
+                <div>
+                  <p className="text-[13.5px] leading-snug text-[var(--pv-muted)]">{titleOf(id)}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--pv-lime)] transition-transform duration-300 group-hover:translate-x-1">
+                    Watch <span aria-hidden="true">&#8599;</span>
+                  </span>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pv-bento mx-auto mt-16 max-w-[1440px] px-5 sm:px-10">
-            {bento.map((card, index) => (
-              <article
-                key={card.group}
-                className={`pv-skill ${"lime" in card ? "pv-skill-lime" : ""}`}
-                style={{ gridColumn: `span ${card.span}`, ["--c" as string]: card.color }}
-              >
-                <span className="pv-skill-n pv-display" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] opacity-70">{card.items.length} skills</p>
-                <h3 className="pv-display mt-3 text-[clamp(30px,3.2vw,52px)]">{card.group}</h3>
-                <ul className="mt-7 flex flex-wrap gap-2.5">
-                  {card.items.map((item) => (
-                    <li key={item} className="pv-chip">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              </a>
             ))}
           </div>
         </section>
