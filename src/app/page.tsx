@@ -1,460 +1,504 @@
-import type { ReactNode } from "react";
+import type { Metadata, Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
-import type { Route } from "next";
-import { Reveal, RevealGroup } from "@/components/motion";
-import { GrowthResults } from "@/components/growth-results";
-import { TestimonialWall } from "@/components/testimonials";
-import { testimonials } from "@/lib/testimonials";
-import { brands } from "@/lib/brands";
+import { Archivo_Black } from "next/font/google";
+import "./home.css";
+import { Hero } from "@/components/home/hero";
+import { Flow } from "@/components/home/flow";
+import { Journey, type Beat } from "@/components/home/journey";
 import { caseStudies } from "@/lib/case-studies";
-import { glance, homeServices, profile } from "@/lib/career";
-import { totalPieces } from "@/lib/work";
+import { priorResults, results } from "@/lib/results";
+import { channel } from "@/lib/shorts";
+import { topLong, topShorts, watchUrl } from "@/lib/channel-top";
+import { agents, explainerSplit, studio, videoFacts } from "@/lib/systems";
+import { aiSystems, profile, skills } from "@/lib/career";
 import { formatDate, getPostSummaries } from "@/lib/wordpress";
 
+/**
+ * The home page. Every figure on it is read from the same data files the rest
+ * of the site uses, so the two cannot disagree. The previous home page is kept
+ * at /classic.
+ */
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.role}`,
   description: profile.summary,
   alternates: { canonical: "/" },
 };
 
-/** The logos that read clearly at trust-bar size. */
-// Wordmarks only: a square app mark shrinks to an illegible dot at this height.
-const TRUST = ["funnelkit", "flywp", "motionkit", "shopidevs", "bricksfly", "happyaddons", "wperp", "eventin"];
+const archivoBlack = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-archivo-black" });
 
-/* ------------------------------------------------------------- heading */
+const digits = (value: string) => Number(value.replace(/[^0-9.]/g, ""));
+const result = (slug: string) => results.find((item) => item.slug === slug)!;
 
-/**
- * The section heading used throughout: a plain sentence with one word in the
- * accent colour, centred over a supporting line. This replaces the
- * display type that made every section look like the same template.
- */
-function SectionHeading({
-  eyebrow,
-  lead,
-  tone,
-  tail,
-  body,
-  align = "center",
-}: {
-  eyebrow?: string;
-  lead: string;
-  tone: string;
-  tail?: string;
-  body?: string;
-  align?: "center" | "left";
-}) {
-  const centred = align === "center";
-  return (
-    <div className={centred ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && <p className="label text-accent">{eyebrow}</p>}
-      <h2 className="mt-2 text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[36px]">
-        {lead} <span className="tone">{tone}</span>
-        {tail}
-      </h2>
-      {body && (
-        <p className={`mt-4 text-[16px] leading-relaxed text-muted ${centred ? "mx-auto" : ""}`}>{body}</p>
-      )}
-    </div>
-  );
-}
+const motionkit = result("motionkit");
+const shopidevs = result("shopidevs");
+const bricksfly = result("bricksfly");
+const zoyeq = priorResults.find((item) => item.slug === "zoyeq")!;
 
-/* ---------------------------------------------------------------- page */
+const beats: Beat[] = [
+  {
+    kicker: "MotionKit, 3 months",
+    logo: "/brands/motionkit.webp",
+    prefix: "+",
+    to: digits(motionkit.metrics[0].delta),
+    suffix: "%",
+    caption: "Organic clicks on a SaaS product site",
+    detail: `${motionkit.metrics[0].from} to ${motionkit.metrics[0].value} clicks, read straight from Search Console. Run on an AI content workflow.`,
+  },
+  {
+    kicker: "ShopiDevs, 3 months",
+    logo: "/brands/shopidevs.svg",
+    prefix: "+",
+    to: digits(shopidevs.metrics[0].delta),
+    suffix: "%",
+    caption: "Organic clicks on a site that was already running",
+    detail: `${shopidevs.metrics[0].from} to ${shopidevs.metrics[0].value} clicks, and ${shopidevs.metrics[1].value} impressions, up from ${shopidevs.metrics[1].from}.`,
+  },
+  {
+    kicker: "BricksFly, built from zero",
+    logo: "/brands/bricksfly.png",
+    lead: "0 to ",
+    to: digits(bricksfly.metrics[0].value),
+    caption: "Clicks for a product that did not exist yet",
+    detail: `${bricksfly.metrics[1].value} impressions in the same window, up from ${bricksfly.metrics[1].from}. Launch content, docs and landing copy.`,
+  },
+  {
+    kicker: "ZOYEQ, one January campaign",
+    logo: "/brands/zoyeq.svg",
+    prefix: "BDT ",
+    to: 150,
+    suffix: "K+",
+    caption: "In sales from a single campaign",
+    detail: `${zoyeq.proof[0]} in one month. Positioning, website copy and the campaign itself, owned end to end.`,
+  },
+];
+
+const proof = [
+  { value: motionkit.metrics[0].delta, label: "MotionKit clicks" },
+  { value: shopidevs.metrics[0].delta, label: "ShopiDevs clicks" },
+  { value: zoyeq.headline, label: "ZOYEQ campaign sales" },
+];
+
+const AI_GROUP = { group: "AI and agents", items: aiSystems.stack };
+const byName = (name: string) => skills.find((g) => g.group === name)!;
+
+// Order, width (out of 12) and accent for each card in the bento grid.
+const bento = [
+  { ...byName("Core"), span: 7, color: "#2f7df6" },
+  { ...AI_GROUP, span: 5, color: "#bef23b", lime: true },
+  { ...byName("SEO"), span: 4, color: "#16a06a" },
+  { ...byName("Analytics"), span: 4, color: "#f0791f" },
+  { ...byName("Stack"), span: 4, color: "#8b5cf6" },
+  { ...byName("Paid & Social"), span: 6, color: "#e0397a" },
+  { ...byName("Design & Video"), span: 6, color: "#0ea5a5" },
+];
+const skillTotal = bento.reduce((sum, card) => sum + card.items.length, 0);
+const rowOne = [...AI_GROUP.items, ...byName("Core").items, ...byName("Paid & Social").items];
+const rowTwo = [...byName("SEO").items, ...byName("Analytics").items, ...byName("Stack").items, ...byName("Design & Video").items];
+
+const links = [
+  ["Journey", "#journey"],
+  ["Work", "#work"],
+  ["Systems", "#systems"],
+  ["Videos", "#videos"],
+  ["Skills", "#skills"],
+  ["Writing", "#writing"],
+  ["Contact", "#contact"],
+] as const;
+
+/** Where the rest of the site is reached from, since this page has no header of its own. */
+const sitePages: [string, string][] = [
+  ["Case studies", "/case-studies"],
+  ["Portfolio", "/portfolio"],
+  ["Services", "/services"],
+  ["Blog", "/blog"],
+  ["Product thinking", "/product-thinking"],
+  ["Product tutorials", "/product-tutorials"],
+];
 
 export default async function Home() {
   const posts = await getPostSummaries(3);
-  const logos = TRUST.map((slug) => brands.find((b) => b.slug === slug)).filter(
-    (b): b is NonNullable<typeof b> => Boolean(b?.logo),
-  );
+  const mail = `mailto:${profile.email}?subject=${encodeURIComponent("Something is stuck")}`;
 
   return (
-    <main>
-      {/* ================= hero ================= */}
-      <section className="relative overflow-hidden">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-          style={{
-            background:
-              "radial-gradient(60% 70% at 70% 10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%)",
-          }}
-        />
+    <div className={`pv ${archivoBlack.variable}`}>
+      {/* ---------- nav ---------- */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-4 pt-4 sm:px-10">
+        <a href="#top" className="pv-pill pointer-events-auto px-5 py-3 text-[15px] font-bold">
+          Nahid Komol
+        </a>
+        <div className="pointer-events-auto flex items-center gap-2">
+          <nav aria-label="Sections" className="pv-pill hidden items-center gap-1 px-2 py-1.5 text-[14px] font-semibold sm:flex">
+            {links.map(([label, href]) => (
+              <a key={href} href={href} className="rounded-full px-3 py-2 transition-colors hover:bg-[#e9edf6]">
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a href={mail} className="pv-btn pv-btn-lime !px-5 !py-3 !text-[14px]">
+            Let&apos;s talk
+          </a>
+        </div>
+      </header>
 
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
-          <div>
-            <Reveal>
-              <p className="label text-accent">{profile.role}</p>
-            </Reveal>
+      <main>
+        <Hero proof={proof} email={profile.email} />
 
-            <Reveal delay={0.1}>
-              <h1 className="mt-4 max-w-[20ch] text-[34px] font-bold leading-[1.14] tracking-[-0.025em] sm:text-[42px] lg:text-[46px]">
-                I build content systems that <span className="tone">compound</span> into pipeline
-              </h1>
-            </Reveal>
+        {/* ---------- journey ---------- */}
+        <section id="journey" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-28 sm:px-10 sm:py-40">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Journey</p>
+          <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">Four results, with the starting point beside each.</h2>
+          <div className="mt-20 sm:mt-28">
+            <Journey beats={beats} />
+          </div>
+        </section>
 
-            <Reveal delay={0.2}>
-              <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-muted sm:text-[17.5px]">
-                Ten years marketing SaaS and WordPress products. I own positioning,
-                run the SEO and content engine, and ship the technical fixes that
-                unblock it. Every number on this site comes from a console export.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent("A look at my growth")}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)] shadow-[0_8px_24px_-10px_color-mix(in_srgb,var(--accent)_70%,transparent)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                >
-                  Let&apos;s look at your growth
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-                <Link
-                  href={"/case-studies" as Route}
-                  className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-accent hover:text-accent"
-                >
-                  See the case studies
-                </Link>
-              </div>
-            </Reveal>
-
-            {/* The small proof card, the way a product site states its scale. */}
-            <Reveal delay={0.4}>
-              <div className="card mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 px-5 py-4 sm:inline-flex sm:flex-nowrap">
-                {[
-                  { v: "+169%", l: "ShopiDevs clicks" },
-                  { v: "+3,164%", l: "MotionKit clicks" },
-                  { v: "BDT 150K+", l: "campaign led" },
-                ].map((item) => (
-                  <span key={item.l} className="flex items-baseline gap-2 whitespace-nowrap">
-                    <span className="text-[19px] font-bold tracking-[-0.02em] text-accent">{item.v}</span>
-                    <span className="text-[13px] text-muted">{item.l}</span>
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+        {/* ---------- work ---------- */}
+        <section id="work" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Work</p>
+              <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">Case studies</h2>
+            </div>
+            <Link href={"/case-studies" as Route} className="pv-btn pv-btn-ghost">
+              All case studies
+            </Link>
           </div>
 
-          {/* Portrait with brand chips floating off it, so the first screen
-              carries proof as well as a face. */}
-          <Reveal delay={0.25}>
-            <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
-              <div className="card overflow-hidden p-0">
-                <Image
-                  src="/me/portrait.jpg"
-                  alt={profile.name}
-                  width={900}
-                  height={1199}
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 440px"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {caseStudies.map((study) => (
+              <Link key={study.slug} href={`/case-studies/${study.path}` as Route} className="pv-card group flex min-h-[320px] flex-col justify-between p-7 sm:p-9">
+                <div>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--pv-muted)]">{study.kind}</p>
+                  <p className="pv-display mt-5 text-[clamp(56px,8vw,112px)]" style={{ color: study.hue }}>
+                    {study.headline}
+                  </p>
+                  <p className="mt-2 text-[17px] font-semibold">
+                    {study.brand}, {study.headlineLabel}
+                  </p>
+                </div>
+                <div className="mt-8 flex items-end justify-between gap-6">
+                  <p className="max-w-md text-[14.5px] leading-relaxed text-[var(--pv-muted)]">{study.summary}</p>
+                  <span aria-hidden="true" className="pv-pill grid h-12 w-12 shrink-0 place-items-center text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    &#8599;
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-              <div className="card absolute -left-4 top-10 flex items-center gap-2 px-3 py-2 sm:-left-7">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#16a06a" }} />
-                <span className="text-[12.5px] font-semibold">Open to a conversation</span>
-              </div>
+        {/* ---------- systems ---------- */}
+        <section id="systems" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Systems</p>
+          <h2 className="pv-display mt-4 max-w-5xl text-[clamp(36px,6vw,92px)]">Agents I build</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">{aiSystems.lede}</p>
 
-              <div className="card absolute -bottom-5 -right-2 px-4 py-3 sm:-right-6">
-                <p className="text-[20px] font-bold leading-none tracking-[-0.02em] text-accent">
-                  {totalPieces}
-                </p>
-                <p className="mt-1 text-[12px] text-muted">live pieces, linked</p>
+          <div className="mt-14 space-y-5">
+            {agents.map((agent) => (
+              <article key={agent.n} className="pv-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+                <div>
+                  <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-lime)]">
+                    <span className="pv-display text-[26px] tracking-normal text-white/30">{agent.n}</span>
+                    {agent.kicker}
+                  </p>
+                  <h3 className="pv-display mt-4 text-[clamp(26px,3vw,44px)] !leading-[1.04]">{agent.title}</h3>
+                  <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-[var(--pv-muted)]">{agent.note}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {agent.tools.map((tool) => (
+                      <li key={tool} className="rounded-full bg-[var(--pv-surface-2)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--pv-muted)]">
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                  {agent.proof && (
+                    agent.proof.external ? (
+                      <a href={agent.proof.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--pv-lime)] transition-transform hover:translate-x-1">
+                        {agent.proof.label} <span aria-hidden="true">&#8599;</span>
+                      </a>
+                    ) : (
+                      <Link href={agent.proof.href as Route} className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--pv-lime)] transition-transform hover:translate-x-1">
+                        {agent.proof.label} <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    )
+                  )}
+                </div>
+                <div className="flex items-center">
+                  <Flow steps={agent.steps} />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* ---- videos I make ---- */}
+          <h2 className="pv-display mt-28 max-w-5xl text-[clamp(36px,6vw,92px)] sm:mt-40">Videos I make</h2>
+          <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-[var(--pv-muted)]">
+            Tutorials, explainers, product launches and shorts. A studio I built turns a raw recording into a finished video.
+          </p>
+
+          <article className="pv-card mt-14 grid gap-10 p-7 sm:p-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div className="flex flex-col justify-between gap-10">
+              <h3 className="pv-display text-[clamp(28px,3.6vw,54px)] !leading-[1.02]">{studio.title}</h3>
+              <div>
+                <p className="pv-display text-[clamp(30px,4vw,60px)] text-[var(--pv-lime)]">&ldquo;{studio.quote}&rdquo;</p>
+                <a href={studio.proof.href} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-lime mt-8">
+                  {studio.proof.label}
+                </a>
               </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
+            <Flow steps={studio.steps} large />
+          </article>
 
-      {/* ================= trust bar ================= */}
-      <section className="border-y border-line bg-sunk">
-        <div className="mx-auto max-w-6xl px-6 py-9">
-          <p className="text-center text-[13.5px] text-faint">
-            Hired by the teams behind these products
-          </p>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-            {logos.map((brand) => (
-              <li key={brand.slug}>
-                <Image
-                  src={brand.logo as string}
-                  alt={`${brand.name} logo`}
-                  width={240}
-                  height={70}
-                  className="h-6 w-auto max-w-[120px] object-contain opacity-60 transition-opacity duration-200 hover:opacity-100 sm:h-7"
-                />
+          <article className="pv-card mt-5 p-7 sm:p-12">
+            <h3 className="pv-display text-[clamp(28px,3.6vw,54px)] !leading-[1.02]">{explainerSplit.title}</h3>
+            <div className="pv-split mt-9" role="img" aria-label={`${explainerSplit.human.share} percent human, ${explainerSplit.ai.share} percent AI`}>
+              <div style={{ width: `${explainerSplit.human.share}%`, background: "var(--pv-lime)", color: "#06090f" }}>
+                {explainerSplit.human.share}% {explainerSplit.human.label}
+              </div>
+              <div style={{ width: `${explainerSplit.ai.share}%`, background: "var(--pv-blue)", color: "#fff" }}>
+                {explainerSplit.ai.share}% {explainerSplit.ai.label}
+              </div>
+            </div>
+            <div className="mt-6 grid gap-6 sm:grid-cols-[20fr_80fr]">
+              <ul className="space-y-1.5 text-[15px] text-[var(--pv-muted)]">
+                {explainerSplit.human.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px] text-[var(--pv-muted)] sm:pl-4">
+                {explainerSplit.ai.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {videoFacts.map((fact) => (
+              <div key={fact.value} className="pv-card p-7 sm:p-9">
+                <p className="pv-display text-[clamp(44px,5vw,76px)] text-[var(--pv-lime)]">{fact.value}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--pv-muted)]">{fact.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- videos: the most watched ---------- */}
+        <section id="videos" className="scroll-mt-20 py-20 sm:py-32">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-5 sm:px-10">
+            <div>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Videos</p>
+              <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">Most watched</h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--pv-muted)]">
+                Ranked by views on my YouTube channel. Watch these first.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href={"/product-thinking" as Route} className="pv-btn pv-btn-ghost">
+                All videos
+              </Link>
+              <a href={channel} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-lime">
+                YouTube channel
+              </a>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-[1440px] gap-5 px-5 sm:px-10 lg:grid-cols-4">
+            {topLong.map((video, index) => (
+              <a
+                key={video.id}
+                href={watchUrl(video.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group relative block overflow-hidden rounded-[28px] bg-[var(--pv-surface)] ${index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
+              >
+                <div className="relative aspect-video overflow-hidden">
+                  <Image
+                    src={video.thumb}
+                    alt=""
+                    width={index === 0 ? 1280 : 960}
+                    height={index === 0 ? 720 : 540}
+                    sizes={index === 0 ? "(min-width: 1024px) 720px, 94vw" : "(min-width: 1024px) 340px, 94vw"}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span aria-hidden="true" className={`absolute grid place-items-center rounded-full bg-[var(--pv-lime)] text-[#06090f] shadow-[0_5px_0_var(--pv-lime-deep)] transition-transform duration-300 group-hover:scale-110 ${index === 0 ? "bottom-5 right-5 h-16 w-16" : "bottom-3 right-3 h-11 w-11"}`}>
+                    <svg viewBox="0 0 24 24" className={index === 0 ? "h-7 w-7" : "h-5 w-5"} fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14Z" /></svg>
+                  </span>
+                </div>
+                <div className={index === 0 ? "p-7 sm:p-9" : "p-5"}>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-lime)]">{index === 0 ? "Most watched, " : ""}{video.tag}</p>
+                  <p className={`pv-display mt-2.5 !leading-[1.08] ${index === 0 ? "text-[clamp(24px,2.6vw,40px)]" : "text-[17px]"}`}>{video.title}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-20 max-w-[1440px] px-5 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)] sm:px-10">In under a minute</p>
+          <ul className="pv-hscroll mt-6 flex scroll-pl-5 gap-5 overflow-x-auto px-5 pb-6 sm:scroll-pl-10 sm:px-10">
+            {topShorts.map((short) => (
+              <li key={short.id} className="w-[210px] shrink-0 snap-start sm:w-[250px]">
+                <a href={watchUrl(short.id)} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[26px] bg-[var(--pv-surface)] transition-transform duration-300 hover:-translate-y-2">
+                  <Image src={short.thumb} alt="" width={720} height={1280} sizes="250px" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-[14px] font-semibold leading-snug">{short.title}</span>
+                </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
 
-      {/* ================= what I do ================= */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <Reveal>
-          <SectionHeading
-            lead="What I"
-            tone="do"
-            body="Six things, each one something a client has actually paid for, with the figure it produced."
-          />
-        </Reveal>
+        {/* ---------- skills ---------- */}
+        <section id="skills" className="scroll-mt-20 py-20 sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Skills</p>
+            <h2 className="pv-display mt-4 max-w-4xl text-[clamp(36px,6vw,92px)]">{skillTotal} tools and skills, one job: growth.</h2>
+          </div>
 
-        <RevealGroup className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {homeServices.map((service) => (
-            <div key={service.title} className="card card-hover p-6">
-              <span
-                className="grid h-11 w-11 place-items-center rounded-xl"
-                style={{ background: `color-mix(in srgb, ${service.hue} 14%, transparent)` }}
-              >
-                <ServiceIcon name={service.icon} color={service.hue} />
-              </span>
-              <h3 className="mt-5 text-[17.5px] font-semibold tracking-[-0.015em]">{service.title}</h3>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">{service.body}</p>
-              <p className="mt-4 border-t border-line pt-3.5 text-[13px] font-semibold" style={{ color: service.hue }}>
-                {service.proof}
-              </p>
-            </div>
-          ))}
-        </RevealGroup>
-      </section>
-
-      {/* ================= glance ================= */}
-      <section className="bg-sunk">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading lead="Nahid at a" tone="glance" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="card mt-10 grid grid-cols-2 gap-y-9 px-6 py-9 sm:grid-cols-3 lg:grid-cols-5">
-              {glance.map((item) => (
-                <div key={item.label} className="text-center">
-                  <p className="text-[30px] font-bold leading-none tracking-[-0.03em] text-accent sm:text-[34px]">
-                    {item.value}
-                  </p>
-                  <p className="mx-auto mt-2.5 max-w-[16ch] text-[13px] leading-snug text-muted">
-                    {item.label}
-                  </p>
+          <div className="mt-14 space-y-3" aria-hidden="true">
+            {[rowOne, rowTwo].map((row, index) => (
+              <div key={index} className="pv-marquee">
+                <div className={`pv-marquee-track ${index === 1 ? "rev" : ""}`}>
+                  {[...row, ...row].map((item, i) => (
+                    <span key={i} className="pv-chip-lg">
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ================= results ================= */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Verified growth"
-            lead="Numbers from the"
-            tone="console"
-            tail=", not from a deck"
-            body="Every figure below is a Google Search Console reading shown with the point it started from."
-          />
-        </Reveal>
-        <div className="mt-11">
-          <GrowthResults />
-        </div>
-      </section>
-
-      {/* ================= case studies ================= */}
-      <section className="bg-sunk">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading
-              lead="The full"
-              tone="case studies"
-              body="What was broken, what I shipped, and what moved. Written from the working record."
-            />
-          </Reveal>
-
-          <RevealGroup className="mt-11 grid gap-5 md:grid-cols-2">
-            {caseStudies.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/case-studies/${item.path}` as Route}
-                className="card card-hover block p-6"
-              >
-                <span
-                  className="inline-block rounded-md px-2.5 py-1 text-[12px] font-semibold"
-                  style={{
-                    background: `color-mix(in srgb, ${item.hue} 12%, transparent)`,
-                    color: item.hue,
-                  }}
-                >
-                  {item.kind}
-                </span>
-                <p className="mt-5 text-[32px] font-bold leading-none tracking-[-0.03em]" style={{ color: item.hue }}>
-                  {item.headline}
-                </p>
-                <p className="mt-1.5 text-[13px] text-faint">{item.headlineLabel}</p>
-                <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.015em]">{item.brand}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted">{item.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent">
-                  Read the case study
-                  <span aria-hidden="true">&rarr;</span>
-                </span>
-              </Link>
+              </div>
             ))}
-          </RevealGroup>
-        </div>
-      </section>
+          </div>
 
-      {/* ================= testimonials ================= */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <Reveal>
-          <SectionHeading
-            lead="What the people who managed this work"
-            tone="say"
-          />
-        </Reveal>
-        <div className="mt-11">
-          <TestimonialWall items={testimonials.slice(0, 6)} />
-        </div>
-      </section>
+          <div className="pv-bento mx-auto mt-16 max-w-[1440px] px-5 sm:px-10">
+            {bento.map((card, index) => (
+              <article
+                key={card.group}
+                className={`pv-skill ${"lime" in card ? "pv-skill-lime" : ""}`}
+                style={{ gridColumn: `span ${card.span}`, ["--c" as string]: card.color }}
+              >
+                <span className="pv-skill-n pv-display" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] opacity-70">{card.items.length} skills</p>
+                <h3 className="pv-display mt-3 text-[clamp(30px,3.2vw,52px)]">{card.group}</h3>
+                <ul className="mt-7 flex flex-wrap gap-2.5">
+                  {card.items.map((item) => (
+                    <li key={item} className="pv-chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      {/* ================= writing ================= */}
-      <section className="bg-sunk">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
-            <SectionHeading lead="Latest" tone="writing" />
-          </Reveal>
+        {/* ---------- writing ---------- */}
+        <section id="writing" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Writing</p>
+              <h2 className="pv-display mt-4 text-[clamp(36px,6vw,92px)]">Latest articles</h2>
+            </div>
+            <Link href={"/blog" as Route} className="pv-btn pv-btn-ghost">
+              All articles
+            </Link>
+          </div>
 
-          <RevealGroup className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
             {posts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}` as Route} className="card card-hover block overflow-hidden">
+              <Link key={post.slug} href={`/blog/${post.slug}` as Route} className="pv-card group flex flex-col overflow-hidden">
                 {post.image && (
                   <Image
                     src={post.image.url}
                     alt=""
                     width={post.image.width}
                     height={post.image.height}
-                    sizes="(max-width: 640px) 90vw, 360px"
-                    className="h-44 w-full border-b border-line object-cover"
+                    sizes="(max-width: 768px) 92vw, 440px"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 )}
-                <div className="p-5">
-                  <p className="label">
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--pv-lime)]">
                     {post.categories[0]?.name ?? "Article"} &middot; {formatDate(post.date)}
                   </p>
-                  <h3 className="mt-2.5 text-[16.5px] font-semibold leading-snug tracking-[-0.015em] text-balance">
-                    {post.title}
-                  </h3>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-accent">
-                    Read more
-                    <span aria-hidden="true">&rarr;</span>
+                  <h3 className="pv-display mt-3 text-[clamp(20px,1.7vw,26px)] !leading-[1.12]">{post.title}</h3>
+                  <span className="mt-5 inline-flex items-center gap-2 pt-1 text-[14px] font-semibold text-[var(--pv-lime)] transition-transform duration-300 group-hover:translate-x-1">
+                    Read more <span aria-hidden="true">&rarr;</span>
                   </span>
                 </div>
               </Link>
             ))}
-          </RevealGroup>
+          </div>
+        </section>
 
-          <div className="mt-10 text-center">
-            <Link
-              href={"/blog" as Route}
-              className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3 text-[14.5px] font-semibold transition-colors hover:border-accent hover:text-accent"
-            >
-              All articles
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
+        {/* ---------- contact ---------- */}
+        <section id="contact" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 pb-16 pt-20 sm:px-10 sm:pb-24 sm:pt-32">
+          <div className="rounded-[36px] bg-[var(--pv-lime)] p-8 text-[#06090f] sm:p-16">
+            <h2 className="pv-display text-[clamp(40px,7.5vw,120px)]">Something stuck? Tell me what.</h2>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed">
+              I will tell you what I would fix first, and whether it is worth paying me for.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={mail} className="pv-btn bg-[#06090f] text-white shadow-[0_6px_0_#3a4a10]">
+                {profile.email}
+              </a>
+              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="pv-btn bg-white text-[#06090f] shadow-[0_6px_0_#7a9a1e]">
+                WhatsApp
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="pv-btn bg-white text-[#06090f] shadow-[0_6px_0_#7a9a1e]">
+                LinkedIn
+              </a>
+              <a href={profile.youtube} target="_blank" rel="noopener noreferrer" className="pv-btn bg-white text-[#06090f] shadow-[0_6px_0_#7a9a1e]">
+                YouTube
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="mx-auto max-w-[1440px] px-5 pb-12 pt-6 sm:px-10">
+        <div className="grid gap-10 border-t border-white/[0.07] pt-12 md:grid-cols-[1.2fr_1fr_1fr]">
+          <div>
+            <p className="pv-display text-[28px]">Nahid Komol</p>
+            <p className="mt-3 max-w-xs text-[14.5px] leading-relaxed text-[var(--pv-muted)]">{profile.role}. SaaS and WordPress, from {profile.location}.</p>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">The rest of the site</p>
+            <ul className="mt-4 space-y-2.5 text-[15px]">
+              {sitePages.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href as Route} className="transition-colors hover:text-[var(--pv-lime)]">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--pv-muted)]">Elsewhere</p>
+            <ul className="mt-4 space-y-2.5 text-[15px]">
+              {[
+                ["LinkedIn", profile.linkedin],
+                ["YouTube", profile.youtube],
+                ["WhatsApp", profile.whatsapp],
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[var(--pv-lime)]">
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={`mailto:${profile.email}`} className="transition-colors hover:text-[var(--pv-lime)]">
+                  Email
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
-
-      {/* ================= cta ================= */}
-      <section className="mx-auto max-w-6xl px-6 pb-20 pt-16">
-        <Reveal>
-          <div className="card grid gap-7 overflow-hidden p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-12">
-            <div>
-              <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[32px]">
-                Want numbers like these on <span className="tone">your</span> product?
-              </h2>
-              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted">
-                Tell me what is stuck. I will tell you what I would fix first,
-                and whether it is worth paying me for.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent("Something is stuck")}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-[15px] font-semibold text-[color:var(--accent-ink)] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                Let&apos;s look at it
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <Link
-                href={"/portfolio" as Route}
-                className="inline-flex items-center gap-2 rounded-lg bg-sunk px-6 py-3.5 text-[15px] font-semibold transition-colors hover:text-accent"
-              >
-                See the work
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-    </main>
-  );
-}
-
-/**
- * Line icons for the six service cards. Drawn inline so they take the card's
- * hue and cost no requests. Each one is a plain picture of the job: a target
- * for positioning, a magnifier for search, stacked layers for content systems,
- * a wrench for technical fixes, a rocket for launches, a spark for AI.
- */
-function ServiceIcon({ name, color }: { name: string; color: string }) {
-  const paths: Record<string, ReactNode> = {
-    target: (
-      <>
-        <circle cx="12" cy="12" r="8" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="12" cy="12" r="0.8" fill="currentColor" />
-      </>
-    ),
-    search: (
-      <>
-        <circle cx="11" cy="11" r="6.5" />
-        <path d="m16 16 4.5 4.5" />
-      </>
-    ),
-    layers: (
-      <>
-        <path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z" />
-        <path d="m3.5 12 8.5 4.5 8.5-4.5" />
-        <path d="m3.5 16 8.5 4.5 8.5-4.5" />
-      </>
-    ),
-    wrench: (
-      <path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6a6 6 0 0 1-7.6.9l-6.2 6.2a2 2 0 0 1-2.9-2.9l6.2-6.2a6 6 0 0 1 .9-7.6l1.3 1.3a4 4 0 0 0 0 2z" />
-    ),
-    rocket: (
-      <>
-        <path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1z" />
-        <path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-        <path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" />
-      </>
-    ),
-    spark: (
-      <>
-        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
-        <path d="m12 8 1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4z" />
-      </>
-    ),
-  };
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-[22px] w-[22px]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ color }}
-    >
-      {paths[name] ?? paths.spark}
-    </svg>
+        <p className="mt-12 text-[13px] text-[var(--pv-muted)]">&copy; 2026 Nahid Komol</p>
+      </footer>
+    </div>
   );
 }

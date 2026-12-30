@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       // Services and Digital Services were the same page twice. The content
       // now lives at /services and this path follows it.
       { source: "/digital-services", destination: "/services", permanent: true },
+      // The preview of the new home became the home page itself.
+      { source: "/preview", destination: "/", permanent: false },
     ];
   },
   images: {
