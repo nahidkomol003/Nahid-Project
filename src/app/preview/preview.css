@@ -1,0 +1,181 @@
+/* The new home, previewed at /preview. Scoped to .pv so nothing leaks into
+   the rest of the site. */
+
+.pv {
+  --pv-bg: #06090f;
+  --pv-surface: #0f1624;
+  --pv-surface-2: #151e30;
+  --pv-ink: #f4f6fb;
+  --pv-muted: #98a3b8;
+  --pv-lime: #bef23b;
+  --pv-lime-deep: #5f8210;
+  --pv-blue: #2f6bff;
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.pv ::selection { background: var(--pv-lime); color: #06090f; }
+
+/* ---------- big display type ---------- */
+.pv-display {
+  font-family: var(--font-archivo-black), var(--font-archivo), sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+/* The name, as a solid white face with a stepped blue extrusion behind it. */
+.pv-word {
+  color: #fff;
+  text-shadow:
+    0.0072em 0.0072em 0 #93a6e0,
+    0.0144em 0.0144em 0 #8b9ed9,
+    0.0216em 0.0216em 0 #8396d2,
+    0.0288em 0.0288em 0 #7b8ecb,
+    0.0360em 0.0360em 0 #7386c4,
+    0.0432em 0.0432em 0 #6b7ebd,
+    0.0504em 0.0504em 0 #6376b6,
+    0.0576em 0.0576em 0 #5b6eaf,
+    0.0648em 0.0648em 0 #5366a8,
+    0.0720em 0.0720em 0 #4b5ea1,
+    0.0792em 0.0792em 0 #43569a,
+    0.0864em 0.0864em 0 #3b4e93,
+    0.0936em 0.0936em 0 #33468c,
+    0.1008em 0.1008em 0 #2b3e85;
+  padding: 0 0.12em 0.16em 0;
+  display: inline-flex;
+  overflow: hidden;
+}
+.pv-letter { display: inline-block; will-change: transform; }
+
+/* ---------- hero stage ---------- */
+.pv-hero { position: relative; min-height: max(100svh, 720px); overflow: hidden; isolation: isolate; }
+
+.pv-words {
+  position: absolute; z-index: 2; left: 0; right: 0;
+  top: clamp(78px, 11vh, 140px);
+  padding: 0 clamp(16px, 2.8vw, 44px);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  font-size: clamp(56px, 10.3vw, 214px);
+}
+
+.pv-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pv-ribbon-tall { display: none; }
+
+.pv-portrait {
+  position: absolute; z-index: 3; left: 50%; bottom: 0;
+  height: min(84%, 860px); aspect-ratio: 525 / 764; margin-left: calc(min(84%, 860px) * 525 / 764 / -2);
+  pointer-events: none;
+}
+.pv-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 30px 50px rgba(0,0,0,.55)); }
+
+/* A soft fade so the figure sits on the stage instead of being cut off. */
+.pv-hero::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 18%; z-index: 4; pointer-events: none;
+  background: linear-gradient(to top, var(--pv-bg), transparent);
+}
+
+.pv-copy { position: absolute; z-index: 6; left: clamp(16px, 2.8vw, 44px); bottom: clamp(28px, 6vh, 64px); max-width: min(400px, 36vw); }
+.pv-proof { position: absolute; z-index: 6; right: clamp(16px, 2.8vw, 44px); bottom: clamp(28px, 6vh, 64px); }
+
+/* ---------- glass bubbles ---------- */
+.pv-par {
+  position: absolute; z-index: 5;
+  transform: translate3d(calc(var(--px, 0) * var(--d, 0) * 1px), calc(var(--py, 0) * var(--d, 0) * 1px), 0);
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+}
+.pv-bubble {
+  width: calc(var(--s) * var(--m, 1) * 1px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,.62), rgba(255,255,255,.10) 34%, transparent 52%),
+    radial-gradient(circle at 70% 82%, rgba(190,242,59,.28), transparent 46%),
+    rgba(14,22,40,.72);
+  box-shadow: inset 0 -10px 22px rgba(0,0,0,.5), inset 0 8px 16px rgba(255,255,255,.12), 0 22px 40px -12px rgba(0,0,0,.7);
+  backdrop-filter: blur(3px);
+  animation: pv-float 7s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.pv-bubble > span {
+  width: 80%; aspect-ratio: 1; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,.12);
+}
+.pv-bubble img { width: 74%; height: 74%; object-fit: contain; }
+@keyframes pv-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* ---------- pills, buttons ---------- */
+.pv-pill { background: #fff; color: #06090f; border-radius: 999px; }
+.pv-btn {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
+  padding: 15px 26px; font-weight: 700; font-size: 15px; line-height: 1;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.pv-btn:hover { transform: translateY(-3px); }
+.pv-btn-lime { background: var(--pv-lime); color: #06090f; box-shadow: 0 6px 0 var(--pv-lime-deep); }
+.pv-btn-lime:hover { box-shadow: 0 10px 0 var(--pv-lime-deep); }
+.pv-btn-ghost { background: #fff; color: #06090f; box-shadow: 0 6px 0 #aab3c7; }
+.pv-btn-ghost:hover { box-shadow: 0 10px 0 #aab3c7; }
+
+/* ---------- journey ---------- */
+.pv-track { position: absolute; inset: 0 auto 0 0; width: 22px; border-radius: 999px; background: var(--pv-surface-2); }
+.pv-fill {
+  position: absolute; inset: 0; border-radius: 999px; transform-origin: top; transform: scaleY(0);
+  background: linear-gradient(to bottom, var(--pv-lime), #8fbf1d);
+  box-shadow: 4px 5px 0 var(--pv-lime-deep);
+}
+
+/* ---------- cards, chips ---------- */
+.pv-card {
+  background: var(--pv-surface); border-radius: 26px;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s ease, box-shadow .35s ease;
+}
+.pv-card:hover { transform: translateY(-8px); background: var(--pv-surface-2); box-shadow: 0 30px 60px -28px rgba(0,0,0,.9); }
+.pv-chip {
+  display: inline-block; background: var(--pv-surface-2); color: var(--pv-ink); border-radius: 999px;
+  padding: 10px 18px; font-size: 14.5px; font-weight: 500;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease;
+}
+.pv-chip:hover { background: var(--pv-lime); color: #06090f; transform: translateY(-3px) rotate(-1.5deg); }
+
+.pv-hscroll { scrollbar-width: none; scroll-snap-type: x proximity; }
+.pv-hscroll::-webkit-scrollbar { display: none; }
+.pv-hide { opacity: 0; }
+
+/* ---------- small screens ----------
+   On a phone the stage becomes a column: name, portrait, then the copy beneath
+   it, so nothing is ever drawn on top of his face. */
+@media (max-width: 760px) {
+  .pv-bubble { --m: 0.62; }
+  .pv-hero { min-height: 0; display: flex; flex-direction: column; padding-bottom: 36px; }
+  .pv-words {
+    position: relative; top: auto; margin-top: 92px; padding: 0 16px;
+    flex-direction: column; align-items: flex-start; font-size: 19.5vw; gap: 0;
+  }
+  .pv-word + .pv-word { align-self: flex-end; margin-top: -0.02em; }
+  /* The portrait joins the page flow here, so its wrapper must stop covering the stage. */
+  .pv-portrait-par { position: relative !important; inset: auto !important; transform: none; }
+  .pv-ribbon-wide { display: none; }
+  .pv-ribbon-tall { display: block; }
+  .pv-portrait {
+    position: relative; left: auto; bottom: auto; margin: -2.05em auto 0;
+    height: 440px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent); width: auto; aspect-ratio: 525 / 764; z-index: 3;
+  }
+  /* A solid backing, so the ribbon never runs underneath the words. */
+  .pv-copy { position: relative; left: auto; bottom: auto; max-width: none; margin: -40px 0 0; padding: 22px 16px 0; background: var(--pv-bg); }
+  .pv-proof { display: none; }
+  .pv-hero::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-bubble { animation: none; }
+  .pv-par { transition: none; transform: none; }
+  .pv-btn, .pv-card, .pv-chip { transition: none; }
+  .pv-hide { opacity: 1; }
+}

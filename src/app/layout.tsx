@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import "lenis/dist/lenis.css";
 import { ScrollProgress, SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollTop } from "@/components/scroll-top";
+import { SiteChrome } from "@/components/site-chrome";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -70,11 +71,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
-        <ScrollProgress />
-        <SiteHeader />
+        <SiteChrome>
+          <ScrollProgress />
+          <SiteHeader />
+        </SiteChrome>
         <div className="flex-1">{children}</div>
-        <SiteFooter />
-        <ScrollTop />
+        <SiteChrome>
+          <SiteFooter />
+          <ScrollTop />
+        </SiteChrome>
       </body>
     </html>
   );
